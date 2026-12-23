@@ -271,6 +271,33 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .fc-side{padding:20px}
   .pager .btn{max-width:49%;font-size:14px;padding:10px 12px}
 }
+
+/* gerçek sınav */
+.exambar{position:sticky;top:var(--toph,60px);z-index:10;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px;margin-bottom:16px;box-shadow:0 4px 14px rgb(0 0 0 / .08)}
+.exambar > div{display:flex;flex-direction:column;line-height:1.15}
+.exambar span{font-size:12px;color:var(--muted);font-weight:600}
+.exambar b{font-family:var(--display);font-size:20px}
+.exambar .eb-time.low b{color:var(--bad)}
+.exambar .btn{margin-left:auto}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt.picked .L{background:var(--accent);color:var(--accent-ink)}
+.exnav{display:flex;gap:8px;margin-top:16px;justify-content:space-between}
+.flagbtn.on{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.qgrid-h{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin:26px 0 8px;max-width:760px}
+.qgrid-h .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+.qgrid-h .lg.ans{background:var(--ink)}.qgrid-h .lg.flag{background:var(--warn)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-width:760px}
+.qgrid button{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums;position:relative}
+.qgrid button.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qgrid button.flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.qgrid button.cur{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:600px){
+  .exambar{gap:10px;padding:6px 8px 6px 12px}
+  .exambar b{font-size:18px}
+  .exambar .btn{padding:8px 12px;font-size:14px}
+  .exnav .btn{flex:1;padding:10px 8px;font-size:14px}
+  .qgrid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+}
 </style>
 </head>
 <body>
@@ -525,7 +552,7 @@ T.push({
   {q:'A CAT II operation is a precision approach with a DH:',o:['below 200 ft but not lower than 100 ft, and RVR not less than 300 m','below 100 ft and RVR not less than 200 m','of 200 ft and RVR 550 m','below 50 ft and RVR 75 m'],e:'CAT II: 100–200 ft, 300 m.'},
   {q:'In a CAT II operation, the decision height is determined by reference to:',o:['the radio altimeter','the barometric altimeter','the outer marker','DME distance'],e:'Bu kadar alçakta barometrik altimetre hassasiyeti yetmez → radyo altimetre.'},
   {q:'A CAT IIIB operation with a fail-operational system may be conducted with an RVR not less than:',o:['75 m','200 m','50 m','125 m'],e:'EU tablosu: CAT IIIB 75 m.'},
-  {q:'The lowest MDH for an NDB approach (current EASA table) is:',o:['350 ft','300 ft','250 ft','400 ft'],e:'Eski JAR’da 300 ft yazıyordu; güncel 350 ft.'},
+  {q:'The lowest MDH for an NDB approach is:',o:['350 ft','300 ft','250 ft','400 ft'],e:'Eski JAR’da 300 ft yazıyordu; güncel 350 ft.'},
   {q:'The lowest MDH for a VOR/DME approach is:',o:['250 ft','300 ft','350 ft','200 ft'],e:'DME mesafe bilgisi verir → VOR’dan bir basamak aşağı.'},
   {q:'If the reported RVR is below the applicable minimum, an instrument approach shall not be continued below:',o:['1 000 ft above the aerodrome or into the final approach segment','the outer marker','500 ft above the aerodrome','the MDA/DA'],e:'Approach ban noktası 1000 ft (DA/MDA 1000 ft’ten yüksekse final segment).'},
   {q:'After passing 1 000 ft above the aerodrome, the reported RVR falls below minimum. The pilot:',o:['may continue the approach to DA/H or MDA/H','must go around immediately','must climb back to 1 000 ft','may continue below DA/H if the runway is in sight within 100 ft'],e:'Ban noktası geçildiyse DA/MDA’ya kadar devam; görsel referans yoksa pas.'},
@@ -649,11 +676,11 @@ T.push({
   {h:'Organised Track System (OTS)', b:`<table><tr><th></th><th>Gündüz sistemi</th><th>Gece sistemi</th></tr><tr><td>Yön</td><td>Batıya (Avrupa → Amerika)</td><td>Doğuya (Amerika → Avrupa)</td></tr><tr><td>Yayınlayan</td><td>Shanwick</td><td>Gander</td></tr><tr><td>30°W’de geçerli</td><td>11:30–19:00 UTC</td><td>01:00–08:00 UTC</td></tr></table><p>Arada <b>changeover</b> dönemleri: 08:01–11:29 ve 19:01–00:59 UTC. Uçuş planında rota “NAT” + track harfi (ör. NATC).</p><div class="why"><b>Mantık:</b> Avrupa’dan Amerika’ya sabah-öğlen kalkılır, Amerika’dan Avrupa’ya gece uçulur (jet stream’den yararlanarak).</div>`},
   {h:'Raporlama ve haberleşme', b:`<ul><li>Okyanus izni (oceanic clearance) <b>zorunlu</b>; girişten önce alınır.</li><li>Pozisyon raporu: 70°N güneyinde her <b>10°</b> boylamda, kuzeyinde her <b>20°</b>.</li><li>Sonraki noktanın tahmini <b>≥ 3 dk</b> değişirse revize edilir.</li><li>SELCAL kontrolü girişten önce/girişte. HF: 2,8–18 MHz.</li><li>Pilotlar arası: <b>123,45 MHz</b>; acil: 121,5.</li><li>Girişten 30 dk sonra transponder <b>2000</b> (eski kural).</li></ul>`},
   {h:'SLOP', b:`<p><b>Strategic Lateral Offset Procedure</b>: centreline’da veya centreline’ın <b>sağına 1 ya da 2 NM</b>. Sola offset yok. Amaç: çok hassas GNSS’in uçakları tam aynı çizgiye koymasını önleyip çarpışma riskini dağıtmak.</p>`},
-  {h:'Olağan dışı durumlar (contingency)', b:`<p><b>Güncel (PANS-ATM)</b>:</p><ol><li>Track’ten en az <b>30°</b> dönerek <b>5 NM</b> offset kur.</li><li>Mümkünse FL290 altına in; değilse kullanılan seviyelerden <b>500 ft</b> farklı seviyeye geç.</li><li>121,5 ve 123,45’te yayın yap, ışıkları aç, ATC’ye bildir.</li></ol><p><b>Eski NAT (JAR sorularında)</b>: 90° dönüş, <b>30 NM</b> offset; FL410 ve altında ±500 ft; FL410’da tırmanırsa 1000, inerse 500 ft; FL410 üstünde ±1000 ft.</p>`},
+  {h:'Olağan dışı durumlar (contingency)', b:`<p><b>Güncel (PANS-ATM)</b>:</p><ol><li>Track’ten en az <b>30°</b> dönerek <b>5 NM</b> offset kur.</li><li>Mümkünse FL290 altına in; değilse kullanılan seviyelerden <b>500 ft</b> farklı seviyeye geç.</li><li>121,5 ve 123,45’te yayın yap, ışıkları aç, ATC’ye bildir.</li></ol><p><b>Eski NAT (JAR sorularında)</b>: 90° dönüş, <b>30 NM</b> offset. <b>Ara sürüm</b> (bazı banka sorularında): en az 45° dönüş, <b>15 NM</b> offset. İkisinde de seviye kuralı aynı: FL410 altında ±500 ft; FL410’da tırmanırsa +1000, inerse −500 ft; FL410 üstünde ±1000 ft.</p><p><b>Seviyesini koruyamayan uçak</b>: dönerken alçalmaya başlar, offset’e oturana kadar <b>alçalma hızını en aza indirir</b>.</p>`},
   {h:'Hava sapması (weather deviation)', b:`<ul><li>5 NM’den fazla sapma gerekirse ve izin alınamıyorsa:</li><li><b>Kuzeye</b> sapıyorsan <b>300 ft in</b>, <b>güneye</b> sapıyorsan <b>300 ft tırman</b>.</li></ul><div class="why"><b>Kuralın kaynağı:</b> Doğuya giderken sola (kuzeye) sapma → in; batıya giderken sağa (yine kuzeye) sapma → in. NAT’ta sonuç hep “kuzey = in”.</div>`}
  ],
  traps:[
-  'Contingency: eski JAR şıklarında <mark>90° / 30 NM</mark>, güncel kuralda <mark>30° / 5 NM</mark>. Soru hangi rakamları sunuyorsa ona göre seç.',
+  'Contingency’nin üç sürümü var: eski <mark>90° / 30 NM</mark>, ara <mark>45° / 15 NM</mark>, güncel <mark>30° / 5 NM</mark>. Soru hangi rakamları sunuyorsa ona göre seç; seviye kuralı (±500 / FL410’da +1000 −500 / üstünde ±1000) üçünde de aynı.',
   'Gündüz track’leri <b>batıya</b> (Shanwick), gece track’leri <b>doğuya</b> (Gander). “Day = West” diye ezberle.',
   'Son LRNS da arızalanırsa ATC’ye bildir ve talimat bekle. İki LRNS arızası + ATC yok → 121,5’te yayın, ±500 ft seviye değişikliği düşün.'
  ],
@@ -690,7 +717,7 @@ T.push({
   {q:'Under SLOP, an aircraft may fly:',o:['on the centreline or 1 or 2 NM right of centreline','1 or 2 NM left or right','up to 5 NM right','only on the centreline'],e:'Sola offset yok: karşı yönden gelen trafikle ayrım.'},
   {q:'An aircraft deviating more than 5 NM to the north of its track for weather without ATC clearance should:',o:['descend 300 ft','climb 300 ft','descend 500 ft','maintain level'],e:'NAT’ta kuzey = in, güney = tırman.'},
   {q:'An aircraft deviating to the south of track for weather without clearance should:',o:['climb 300 ft','descend 300 ft','climb 1 000 ft','descend 500 ft'],e:'Güney = tırman.'},
-  {q:'Under current contingency procedures, an aircraft unable to continue in accordance with its clearance should initially turn at least:',o:['30° to establish a 5 NM offset','90° to establish a 30 NM offset','45° to establish a 15 NM offset','180°'],e:'Güncel: 30° / 5 NM. Eski JAR: 90° / 30 NM.'},
+  {q:'Under NAT contingency procedures, an aircraft unable to continue in accordance with its clearance should initially turn at least:',o:['30° to establish a 5 NM offset','90° to establish a 30 NM offset','45° to establish a 15 NM offset','180°'],e:'Güncel: 30° / 5 NM. Eski JAR: 90° / 30 NM (gerçek sınav modunda “JAR” anahtarı seçilirse doğru kabul edilir).'},
   {q:'(Older NAT procedure) Having offset 30 NM, an aircraft at FL410 or below should:',o:['climb or descend 500 ft','climb or descend 1 000 ft','descend 2 000 ft','maintain its flight level'],e:'FL410 ve altı ±500 ft; FL410 üstü ±1000 ft.'},
   {q:'An oceanic clearance for flight in the NAT HLA is:',o:['mandatory and must be obtained before entry','required only on OTS tracks','optional when flying random routes','issued automatically by the domestic controller'],e:'Okyanus izni zorunludur.'},
   {q:'An altitude deviation that must be reported to ATC in RVSM airspace is one of:',o:['300 ft or more','200 ft or more','500 ft or more','100 ft or more'],e:'Altimetre karşılaştırması 200 ft, raporlanacak sapma 300 ft.'},
@@ -843,6 +870,111 @@ T.push({
  ]
 });
 
+/* ---------- ETOPS konusu (NAT'tan sonra) ---------- */
+T.splice(T.findIndex(t => t.id === 'nat') + 1, 0, {
+ id:'etops', n:0, title:'ETOPS ve uzun menzil', sub:'ETOPS eşikleri, diversion süresi, en-route alternate, planlama minimaları, OEI hızı, rota seçimi',
+ learn:[
+  {h:'ETOPS ne zaman gerekir?', b:`<p>İki motorlu uçak, uygun (adequate) bir meydana tek motorla belirli bir süreden daha uzağa gidecekse <b>ETOPS onayı</b> (Part-SPA) gerekir.</p><table><tr><th>Uçak</th><th>Onaysız sınır (OEI seyir, durgun hava)</th></tr><tr><td>Class A, ≥ 20 koltuk <b>veya</b> ≥ 45 360 kg</td><td><b>60 dk</b></td></tr><tr><td>Class B / C ikiz motor</td><td><b>120 dk veya 300 NM</b> (az olan)</td></tr></table><div class="why"><b>Mantık:</b> Tek motorla uçarken risk süreyle artar. Eşiği aşmak için motor güvenilirliği, bakım ve ekip eğitimiyle onay alınır.</div>`},
+  {h:'Diversion süresi: kısa olan kazanır', b:`<p>ETOPS uçuşundan önce operatör, <b>ETOPS en-route alternate</b> meydanının şu sürelerden <b>kısa olanı</b> içinde bulunduğunu doğrular:</p><ul><li>Operatörün onaylı maksimum diversion süresi</li><li>Uçağın o günkü MEL durumuna göre çıkan diversion süresi</li></ul><div class="why"><b>Örnek:</b> Onay 180 dk ama MEL’deki bir arıza nedeniyle 120 dk ile sınırlıysan, plan 120 dk’ya göre yapılır.</div>`},
+  {h:'Mesafe = süre × OEI hızı', b:`<ul><li>Diversion mesafesi = diversion süresi × <b>tek motorla seyir TAS’ı</b> (durgun hava, ISA).</li><li>Örnek: 105 dk × 420 kt = <b>735 NM</b>.</li><li>AFM’de OEI seyir hızı yoksa: kalan motor(lar) <b>maximum continuous power</b>’da iken ulaşılan hız kullanılır.</li></ul>`},
+  {h:'Planlama minimaları', b:`<table><tr><th>Yedekteki yaklaşma</th><th>ETOPS en-route alternate planlaması</th></tr><tr><td>Precision</td><td>DA/H <b>+200 ft</b>, RVR/VIS <b>+800 m</b></td></tr><tr><td>Non-precision veya circling</td><td>MDA/H <b>+400 ft</b>, RVR/VIS <b>+1500 m</b></td></tr></table><p>Bu marjlar <b>planlama</b> içindir. Uçuş başladıktan sonra (post-dispatch) en-route alternate havasının <b>normal iniş minimalarında veya üstünde</b> olması yeterlidir.</p>`},
+  {h:'Take-off alternate (ETOPS onaylı ikiz)', b:`<ul><li>Normal ikiz: OEI seyirde <b>1 saat</b>.</li><li>ETOPS onaylı ikiz: onaylı diversion süresi kadar (MEL kısıtlarıyla) ama <b>en fazla 2 saat</b>.</li><li>Örnek: onay 180 dk → take-off alternate yine en fazla <b>120 dk</b>.</li></ul>`},
+  {h:'Rota seçimi: en kısa değil, kapsanan en kısa', b:`<p>Okyanus geçişinde birkaç track varsa, her noktası en az bir yedek meydanın diversion çemberi içinde kalan track’ler arasından <b>en kısası</b> seçilir. En kısa rota çemberlerin dışına çıkıyorsa kullanılamaz.</p><div class="why"><b>Bankadaki soru:</b> Paris–Washington, 105 dk × 420 kt. A ve B daha kısa ama çember dışına çıkıyor; C (8 sa 15 dk) kapsanan en kısa track → cevap <b>C</b>. Araçlar sekmesinde bunu kendin dene.</div>`}
+ ],
+ traps:[
+  'Class B/C ikiz motor: <mark>120 dk veya 300 NM</mark>, hangisi azsa. Şıklarda “200 NM” ve “60 dk” çeldiricidir.',
+  'ETOPS en-route alternate planlaması <mark>+400 ft / +1500 m</mark> (NPA/circling); normal destination alternate planlamasında NPA için <mark>+200 ft / +1000 m</mark>. İkisi karıştırılmak için sorulur.',
+  'En-route alternate şartında “operatörün onaylı süresi” tek başına yanlış şıktır. Doğrusu: onaylı süre <b>veya MEL’e göre süre, hangisi kısaysa</b>. AFM süresi bu kurala dahil değil.'
+ ],
+ cards:[
+  ['Onaysız Class A ikiz (≥20 koltuk / ≥45 360 kg)','Adequate meydana OEI seyirde 60 dk.'],
+  ['Onaysız Class B/C ikiz','120 dk veya 300 NM (az olan).'],
+  ['ETOPS en-route alternate hangi süre içinde?','Onaylı diversion süresi veya MEL’e göre süre, hangisi kısaysa.'],
+  ['Diversion mesafesi','Süre × OEI seyir TAS’ı (durgun hava).'],
+  ['105 dk × 420 kt','735 NM.'],
+  ['AFM’de OEI hızı yoksa','Kalan motor maximum continuous power’dayken ulaşılan hız.'],
+  ['ETOPS planlama: precision','DA/H +200 ft, RVR +800 m.'],
+  ['ETOPS planlama: NPA/circling','MDA/H +400 ft, VIS +1500 m.'],
+  ['Post-dispatch en-route alternate havası','Normal iniş minimaları veya üstü.'],
+  ['ETOPS onaylı ikiz take-off alternate','Onaylı süre, en fazla 2 saat.'],
+  ['Track seçimi','Tamamı çemberler içinde kalan en kısa track.']
+ ],
+ match:[
+  ['Class A ≥20 koltuk','60 dk'],['Class B/C ikiz','120 dk / 300 NM'],['En-route alternate süresi','Onay veya MEL, kısa olan'],['105 dk × 420 kt','735 NM'],['Precision planlama','+200 ft / +800 m'],['NPA/circling planlama','+400 ft / +1500 m'],['Uçuşta (post-dispatch)','Normal iniş minimaları'],['OEI hızı AFM’de yok','Max continuous power'],['ETOPS take-off alternate','En fazla 2 saat'],['Paris–Washington sorusu','Track C']
+ ],
+ qs:[
+  {q:'Without ETOPS approval, a two-engined Performance Class A aeroplane with a MOPSC of 20 or more shall not be operated over a route containing a point further from an adequate aerodrome than the distance flown in:',o:['60 minutes at the one-engine-inoperative cruise speed','90 minutes at the one-engine-inoperative cruise speed','120 minutes at the one-engine-inoperative cruise speed','30 minutes at the one-engine-inoperative cruise speed'],e:'Koltuk ≥ 20 VEYA kütle ≥ 45 360 kg → 60 dk.'},
+  {q:'Without ETOPS approval, the maximum distance from an adequate aerodrome for a two-engined Class A aeroplane with a maximum take-off mass of 45 360 kg or more is the distance flown in:',o:['60 minutes at the one-engine-inoperative cruise speed','90 minutes','45 minutes','120 minutes'],e:'Aynı 60 dk kuralı; burada tetikleyici kütle.'},
+  {q:'For two-engined aeroplanes in Performance Class B or C without ETOPS approval, the maximum distance from an adequate aerodrome is the distance flown in (i) minutes at OEI cruise speed or (ii) NM, whichever is less:',o:['(i) 120 (ii) 300','(i) 60 (ii) 300','(i) 120 (ii) 200','(i) 60 (ii) 200'],e:'120 dk / 300 NM. Hangisi azsa.'},
+  {q:'Prior to conducting an ETOPS flight, the operator shall ensure that an ETOPS en-route alternate aerodrome is available within:',o:['either the operator’s approved diversion time or a diversion time based on the MEL-generated serviceability status of the aeroplane, whichever is shorter','the operator’s approved diversion time','a minimum of 90 minutes at the one-engine-inoperative cruise speed','the diversion time stated in the Aeroplane Flight Manual'],e:'Onaylı süre ile MEL’den çıkan süreden kısa olanı.'},
+  {q:'You are flying in NAT HLA (MNPS) airspace on an ETOPS flight under EASA rules. The distance to an adequate en-route alternate must be within:',o:['the approved diversion time or the MEL-based diversion time, whichever is shorter','180 minutes at OEI cruise speed','the operator’s approved ETOPS diversion time only','the approved, MEL-based or AFM diversion time, whichever is shorter'],e:'AFM süresi kurala dahil değil; sadece onay ve MEL.'},
+  {q:'An ETOPS sector is planned using an en-route alternate with a circling approach. The required planning minima are:',o:['MDA/H + 400 ft and RVR/VIS + 1 500 m','MDA/H + 200 ft and RVR/VIS + 800 m','MDA/H + 300 ft and RVR/VIS + 1 200 m','MDA/H + 250 ft and RVR/VIS + 1 000 m'],e:'NPA/circling: +400 ft, +1500 m. Precision: +200 ft, +800 m.'},
+  {q:'ETOPS en-route alternate planning minima for an aerodrome with a precision approach are:',o:['DA/H + 200 ft and RVR/VIS + 800 m','DA/H + 400 ft and RVR/VIS + 1 500 m','CAT I minima','DA/H + 100 ft and RVR + 400 m'],e:'Precision için daha küçük marj: 200 ft / 800 m.'},
+  {q:'Once airborne (post-dispatch), the weather at an ETOPS en-route alternate should be:',o:['equal to or better than the normal landing minima for the available approach','the same as the ETOPS alternate planning minima','normal landing minima + 25%','normal landing minima + 50%'],e:'Planlama marjları dispatch içindir. Uçuşta normal minimalar yeterli.'},
+  {q:'If the Aeroplane Flight Manual does not contain a one-engine-inoperative cruise speed, the speed to be used is that achieved with the remaining engine(s) set at:',o:['maximum continuous power','maximum power available','cruise power','take-off power'],e:'MCT: sürekli kullanılabilecek en yüksek güç.'},
+  {q:'A two-engined aeroplane has an approved ETOPS diversion time of 180 minutes and no MEL restrictions. The departure aerodrome cannot be used as a take-off alternate. The maximum time used to locate the take-off alternate is:',o:['120 minutes','60 minutes','90 minutes','180 minutes'],e:'ETOPS onaylı ikizde take-off alternate onaylı süreye kadar, ama en fazla 2 saat.'},
+  {q:'An ETOPS diversion time of 105 minutes is approved at a one-engine-inoperative TAS of 420 kt. The maximum still-air distance to the en-route alternate is:',o:['735 NM','420 NM','630 NM','840 NM'],e:'105/60 × 420 = 1,75 × 420 = 735 NM.'},
+  {q:'Twin-engine flight PARIS–WASHINGTON, ETOPS authorisation 105 minutes at 420 kt. Alternates: SHANNON, SANTA MARIA, ST JOHN’S. Track A 08h03, B 08h10, C 08h15, D 08h20. Only tracks C and D stay within 105 minutes of an alternate along their whole length. The track to choose is:',o:['Track C','Track A','Track B','Track D'],e:'A ve B daha kısa ama kapsama dışına çıkıyor. Kapsananlar içinde en kısası C.'},
+  {q:'The purpose of ETOPS approval is to allow a two-engined aeroplane to:',o:['operate beyond the threshold time from an adequate aerodrome at one-engine-inoperative cruise speed','fly above FL410','operate without a destination alternate','operate with only one long range navigation system'],e:'ETOPS = eşik süreden daha uzak operasyon.'}
+ ]
+});
+
+/* ---------- NAT: bankadan ek sorular ---------- */
+T.find(t => t.id === 'nat').qs.push(
+  {q:'A check of the SELCAL equipment during a transatlantic flight must be done:',o:['at or prior to entering the oceanic airspace','as soon as possible after entering the NAT region','on ATC request only','within 15 minutes after crossing the oceanic boundary'],e:'HF’de sürekli dinleme yapılmaz; SELCAL’ın çalıştığı girişten önce/girişte doğrulanır.'},
+  {q:'A flight via the SHANNON–GANDER great circle by an aircraft without NAT HLA (MNPS) approval can be planned:',o:['at FL280 or below','at FL290','at a Mach number of 0.70 or less','outside OTS validity hours'],e:'Onaysız uçak HLA bloğunun (FL285–420) altında kalmalı.'},
+  {q:'The climb or descent through NAT HLA (MNPS) airspace of a non-approved aircraft:',o:['can be authorised under radar control if the pilot is in VHF contact with the controller','is forbidden in all circumstances','can be authorised if the aircraft has two LRNS','can be authorised only if in contact with the conflicting aircraft'],e:'Radar ve VHF teması varsa geçişe izin verilebilir.'},
+  {q:'Aircraft may operate in NAT HLA (MNPS) airspace along certain special routes if equipped with at least:',o:['one Long Range Navigation System','two independent LRNS','three INS','two INS'],e:'Kısa özel rotalar (ör. Tango 9) için tek LRNS yeterli.'},
+  {q:'The minimum navigation equipment for unrestricted operation in NAT HLA (MNPS) airspace can be, at the very least:',o:['two inertial navigation systems','one inertial navigation system','one GNSS receiver','three INS'],e:'İki bağımsız LRNS; bankadaki şık: iki INS.'},
+  {q:'In NAT HLA (MNPS) airspace, the speed reference for turbojet aircraft is the:',o:['Mach number','true airspeed','indicated airspeed','ground speed'],e:'Mach number technique ile boylamsal ayrım korunur.'},
+  {q:'Two aircraft on the same track and level in NAT HLA airspace; the leading aircraft is faster. The minimum longitudinal separation is:',o:['5 minutes','10 minutes','15 minutes','20 minutes'],e:'Aynı Mach’ta 10 dk; öndeki hızlıysa ayrım açılacağı için 5 dk.'},
+  {q:'With RVSM in NAT HLA (MNPS) airspace, the separation provided is:',o:['60 NM lateral and 1 000 ft vertical','90 NM lateral and 1 000 ft vertical','60 NM lateral and 500 ft vertical','90 NM lateral and 500 ft vertical'],e:'Yanal 60 NM (eski standart), dikey 1000 ft.'},
+  {q:'Flights within the NAT region shall be conducted under IFR when:',o:['at or above FL60 or 2 000 ft above ground, whichever is higher','above 3 000 ft above ground','more than 100 NM from the shoreline in controlled airspace','above FL195 only'],e:'FL60 / 2000 ft, yüksek olan.'},
+  {q:'A flight from Europe expects to cross 30°W at 1330 UTC. It will normally be:',o:['in the day-time organised track system','in the night-time organised track system','outside the validity period of the OTS','in a polar track system'],e:'Gündüz (batıya) OTS: 11:30–19:00 UTC.'},
+  {q:'A flight to Europe expects to cross 30°W at 0300 UTC. It will normally be:',o:['in the night-time organised track system','in the day-time organised track system','outside the validity period of the OTS','in a polar track system'],e:'Gece (doğuya) OTS: 01:00–08:00 UTC.'},
+  {q:'A flight to Europe expects to cross 30°W at 0030 UTC. It will normally be:',o:['outside the validity period of the organised track system','in the night-time OTS','in the day-time OTS','in a polar track system'],e:'00:30 changeover döneminde (19:01–00:59).'},
+  {q:'A flight to Europe expects to cross 30°W at 1100 UTC. It will normally be:',o:['outside the validity period of the organised track system','in the day-time OTS','in the night-time OTS','in a polar track system'],e:'11:00 changeover döneminde (08:01–11:29). Gündüz sistemi 11:30’da başlar.'},
+  {q:'The validity period of the day-time OTS at 30°W is normally:',o:['1130 to 1900 UTC','0100 to 0800 UTC','1030 to 1900 UTC','0000 to 0800 UTC'],e:'Gündüz 11:30–19:00; gece 01:00–08:00.'},
+  {q:'A flight planned along the whole length of an organised track is shown in the flight plan by:',o:['“NAT” followed by the code letter of the track','“OTS” followed by the code letter','coordinates every 10° of longitude','the track message number'],e:'Örnek: NATC.'},
+  {q:'Arriving at the NAT HLA entry point (except Shanwick) without having received the oceanic clearance, the crew:',o:['continues in accordance with the current flight plan','returns to base','enters a holding pattern','offsets 30 NM from the flight plan route'],e:'Bankadaki cevap: mevcut uçuş planına göre devam.'},
+  {q:'In the event of communication failure in NAT HLA (MNPS) airspace, the pilot must:',o:['continue in compliance with the last oceanic clearance received and acknowledged','return to the flight plan route','change level according to predetermined instructions','join one of the special routes'],e:'Okyanus izni uçuş planının önüne geçer.'},
+  {q:'When leaving the oceanic control area for domestic airspace, the pilot must:',o:['maintain the assigned Mach number up to the last position in the oceanic clearance','take the Mach number in the initial flight plan','take the company Mach number','take any Mach number'],e:'Ayrım okyanus izninin son noktasına kadar Mach’a dayanır.'},
+  {q:'All long range navigation systems fail in NAT HLA airspace and no ATC instructions are received. You must consider:',o:['climbing or descending 500 ft','landing at the nearest airport','descending below the HLA','returning to the departure airport'],e:'Diğer trafikten dikey ayrılmak için ±500 ft.'},
+  {q:'According to the NAT operations manual, the transponder code selected continuously 30 minutes after entry into NAT airspace is:',o:['2000','7500','7000','the last assigned domestic code'],e:'Bankadaki kural: 30 dk sonra 2000.'},
+  {q:'(Older procedure) An aircraft above FL410 that cannot continue in accordance with its clearance turns 90° and offsets 30 NM. It should then:',o:['climb or descend 1 000 ft','climb or descend 500 ft','climb 1 000 ft or descend 500 ft','descend 2 000 ft'],e:'FL410 üstünde dikey ayrım 2000 ft; ortasına girmek için ±1000 ft.'},
+  {q:'(Older procedure) After turning and offsetting from track, an aircraft climbs 1 000 ft or descends 500 ft if it is:',o:['at FL410','below FL410','above FL410','at FL430'],e:'FL410 üstünde seviyeler 2000 ft aralıklı (410, 430…): tırmanınca ortası FL420 (+1000). Altında 1000 ft aralıklı: inince ortası FL405 (−500).'},
+  {q:'(Intermediate procedure) An aircraft at FL370 turns at least 45° and offsets 15 NM from its track. It should then:',o:['climb or descend 500 ft','climb or descend 1 000 ft','climb 500 ft or descend 1 000 ft','maintain FL370'],e:'Offset mesafesi değişse de (30 → 15 → 5 NM) FL410 altında ±500 ft kuralı aynı.'},
+  {q:'An aircraft diverting across the NAT traffic flow at FL410 without prior clearance, able to maintain its level, should:',o:['climb 1 000 ft or descend 500 ft while turning towards the alternate','climb or descend 500 ft','descend 1 000 ft','climb 500 ft'],e:'FL410 özel durum: +1000 / −500.'},
+  {q:'An aircraft diverting across the NAT traffic flow without prior clearance and unable to maintain its assigned level should:',o:['minimise its rate of descent while acquiring the offset track','descend immediately below FL280 and then offset','maintain track and descend at maximum rate','turn back towards the departure aerodrome'],e:'Önce offset’e otur, alçalma hızını en aza indir: track üstündeki trafiğin içinden hızla geçme.'}
+);
+
+/* ---------- Kutup seyrüseferi: bankadan ek sorular ---------- */
+T.find(t => t.id === 'nav').qs.push(
+  {q:'A polar track is a track part of which lies in an area where the horizontal component of the earth’s magnetic field is less than:',o:['6 microtesla','10 microtesla','17 microtesla','38 microtesla'],e:'6 µT altında manyetik pusula kullanılamaz.'},
+  {q:'Astronomic precession:',o:['causes an apparent wander of the gyro axis to the left in the southern hemisphere','causes an apparent wander to the right in the southern hemisphere','is zero at the North pole','is zero at the South pole'],e:'Kuzeyde sağa, güneyde sola. Kutuplarda maksimum.'},
+  {q:'Astronomic precession:',o:['exists whether the aircraft is on the ground or flying','is zero when the aircraft is on the ground','depends on the chart used','is independent of latitude'],e:'Dünya dönüyor; uçağın hareket etmesine gerek yok.'},
+  {q:'Transport precession is the rotation of gyro north with respect to:',o:['true north','grid north','magnetic north','compass north'],e:'Meridyen değiştikçe gerçek kuzey yön değiştirir.'},
+  {q:'Chart precession is the rotation of gyro north, for a moving aircraft, with respect to:',o:['grid north for a given chart','true north for any chart','grid north for any chart','true north for a given chart'],e:'Haritaya bağlı: grid kuzeyine göre.'},
+  {q:'With g the longitude difference and Lm the mean latitude, transport (travel) precession equals:',o:['g × sin Lm','15° per hour × sin Lm','g/2 × sin Lm','g × (sin Lm − sin Lo)'],e:'Δboylam × sin(ortalama enlem).'},
+  {q:'In the absence of wind and astronomic precession, an aircraft flying a constant gyro heading follows a:',o:['great circle','rhumb line','straight line on any chart','parallel of latitude'],e:'Gyro uzaya sabit → büyük daire.'},
+  {q:'A polar stereographic chart has a grid parallel to meridian 054°W, grid north towards the North Pole. At 80°N 140°E the true course is 330°. The grid heading is:',o:['136°','164°','276°','316°'],e:'140°E, datum 054°W’nin 166° batısında. Grid = 330 + 166 = 496 → 136°.'},
+  {q:'South polar stereographic chart, grid parallel to the Greenwich meridian. Position 80°S 130°E, true route 110°. The grid route is:',o:['240°','340°','060°','110°'],e:'Kuzeyde doğu boylam “grid least” olurdu; güneyde işaret ters → 110 + 130 = 240°.'},
+  {q:'South polar stereographic chart, grid aligned with meridian 180°. Grid course 280° at 80°S 100°E. The true course is:',o:['360°','080°','260°','100°'],e:'100°E, datum 180’in 80° batısında. Güneyde G = T − 80 → T = 280 + 80 = 360°.'},
+  {q:'A gyro with no rate corrector is set in free mode at 14:00 UTC on the ground at 60°N. Take-off is delayed to 16:30 UTC. The heading error at line-up is:',o:['−32.5°','+32.5°','+13°','+73.5°'],e:'15 × sin60 × 2,5 sa ≈ 32,5°. Kuzey yarımkürede okuma azalır → eksi.'},
+  {q:'From A (60°N 010°E) to B (60°N 020°E) in 1 h 30 min, gyro north aligned with true north at A, no rate corrector. The constant gyro heading to follow is:',o:['076°','066°','080°','085°'],e:'Earth rate 15 × sin60 × 1,5 ≈ 20°, transport wander 10 × sin60 ≈ 8°: toplam −28°. Başta 090, sonda 062 → ortalama 076°.'},
+  {q:'An aircraft leaves 60°N 030°W on true heading 090° with the gyro (no rate corrector) reading 000°. It arrives at 62°N 010°W on true heading 095° after 1 h 30 min. The gyro heading at arrival is:',o:['328°','334°','345°','003°'],e:'Hatasız 005 olurdu. Earth rate 15 × sin61 × 1,5 ≈ 20°, transport 20 × sin61 ≈ 17°: −37° → 005 − 37 = 328°.'},
+  {q:'An INS shows DTK 100° and TK 120°. You can conclude that:',o:['the track angle error is right','the track angle error is left','the aircraft is converging towards its course','the aircraft is on its desired track'],e:'TK > DTK → sağa gidiyor.'}
+);
+
+/* ---------- JAR anahtarı: eski cevap indeksleri ---------- */
+(() => {
+  const setJ = (tid, start, j) => { const q = T.find(t => t.id === tid).qs.find(x => x.q.startsWith(start)); if (q) q.j = j; };
+  setJ('reg', 'A CVR installed', 1);
+  setJ('awo', 'The lowest MDH for an NDB', 1);
+  setJ('nat', 'Under NAT contingency', 1);
+})();
+T.forEach((t, i) => t.n = i + 1);
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app');
@@ -880,6 +1012,8 @@ window.addEventListener('hashchange', route);
 function route() {
   const h = location.hash.slice(1).split('/');
   window.scrollTo(0, 0);
+  if (examTimer && h[0] !== 'real') { clearInterval(examTimer); examTimer = null; }
+  if (h[0] === 'real') return realView();
   if (h[0] === 't' && TBY[h[1]]) return topicView(TBY[h[1]], h[2] || 'learn');
   if (h[0] === 'exam') return examView();
   if (h[0] === 'review') return reviewView();
@@ -895,7 +1029,7 @@ function homeView() {
   app.innerHTML = `
   <section class="hero">
     <h1>Operasyonel Prosedürler: anla, sonra ezberle</h1>
-    <p>Notların ve 070 soru bankası 9 konuya ayrıldı. Bankada tekrar eden sorular birleştirildi. Her konuda önce mantığını gör, araçlarla rakamları dene, kartlar ve eşleştirmeyle pekiştir, sonra quiz çöz. En sonda tüm konulardan karışık bir genel sınav var.</p>
+    <p>Notların ve 070 soru bankası ${T.length} konuya ayrıldı. Bankada tekrar eden sorular birleştirildi. Her konuda önce mantığını gör, araçlarla rakamları dene, kartlar ve eşleştirmeyle pekiştir, sonra quiz çöz. En sonda tüm konulardan karışık bir genel sınav var.</p>
     <div class="stats">
       <div class="stat"><b class="num">${ALLQ.length}</b><span>soru</span></div>
       <div class="stat"><b class="num">${answered}</b><span>en az bir kez çözüldü</span></div>
@@ -915,10 +1049,16 @@ function homeView() {
   </div>
   <div class="section-h"><h2>Bitirirken</h2><span>Konuları çalıştıktan sonra</span></div>
   <div class="grid">
-    <button class="tcard exam" data-go="exam">
-      <span class="tn">Genel sınav</span>
+    <button class="tcard exam" data-go="real">
+      <span class="tn">Gerçek sınav modu</span>
+      <h3>${liveActive() ? 'Devam eden sınavın var' : 'Süreli, sonuçlar sonda'}</h3>
+      <p>${liveActive() ? `${Object.keys(S.live.ans).length} / ${S.live.ids.length} soru cevaplandı. Kaldığın yerden devam et.` : 'Sınav koşulları: süre sayacı, soru haritası, işaretleme, %75 geçme notu, EASA veya JAR cevap anahtarı.'}</p>
+      <div class="tmeta"><span>${liveActive() ? 'Kalan: ' + mmss((S.live.end - Date.now()) / 1000) : (S.realHist && S.realHist.length ? 'Son sonuç: ' + S.realHist[0].p + '%' : 'Henüz girilmedi')}</span><span>20 · 45 · 60 soru</span></div>
+    </button>
+    <button class="tcard" data-go="exam">
+      <span class="tn">Genel sınav (alıştırma)</span>
       <h3>40 soruluk karışık deneme</h3>
-      <p>Tüm konulardan rastgele seçilir; sonuçta hangi konuda zayıf olduğun gösterilir.</p>
+      <p>Tüm konulardan rastgele seçilir; her cevaptan sonra açıklama gelir, sonuçta zayıf konuların gösterilir.</p>
       <div class="tmeta"><span>${S.exam ? 'Son sonuç: ' + S.exam + '%' : 'Henüz girilmedi'}</span><span>≈ 40 dk</span></div>
     </button>
     <button class="tcard" data-go="review">
@@ -1111,7 +1251,7 @@ function pickExam(n) {
 }
 function examView() {
   app.innerHTML = `<div class="crumb"><button data-go="">← Tüm konular</button><span>/ Genel sınav</span></div>
-  <div class="thead"><div><h1>Genel sınav</h1><p>9 konudan dengeli dağıtılmış 40 soru. Her cevaptan sonra açıklama görürsün; sonunda konu bazında karnen çıkar.</p></div></div><div id="pane"></div>`;
+  <div class="thead"><div><h1>Genel sınav</h1><p>${T.length} konudan dengeli dağıtılmış 40 soru. Her cevaptan sonra açıklama görürsün; sonunda konu bazında karnen çıkar.</p></div></div><div id="pane"></div>`;
   $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
   quiz($('#pane'), pickExam(40), { exam: true, showTopic: true, title: 'Genel sınav' });
 }
@@ -1123,6 +1263,134 @@ function reviewView() {
   const c = $('#clr'); if (c) c.onclick = () => { S.wrong = {}; save(); reviewView(); };
   quiz($('#pane'), shuffle(list), { showTopic: true, title: 'Tekrar', emptyMsg: 'Quiz’lerde yanlış yaptığın sorular burada toplanır.' });
 }
+
+/* ---------- gerçek sınav modu ---------- */
+let examTimer = null;
+const QBY = Object.fromEntries(ALLQ.map(q => [q.id, q]));
+const PRESETS = { '20': 30, '45': 60, '60': 80 };
+const correctIdx = (q, key) => key === 'jar' && q.j != null ? q.j : 0;
+const mmss = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const liveActive = () => S.live && S.live.ids && S.live.end > Date.now() - 1000;
+
+function realView() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  if (S.live && !liveActive()) return finishReal(true);
+  if (liveActive()) return realRun();
+  let n = '45', key = 'easa';
+  const hist = S.realHist || [];
+  const draw = () => {
+    app.innerHTML = `<div class="crumb"><button data-go="">← Tüm konular</button><span>/ Gerçek sınav modu</span></div>
+    <div class="thead"><div><h1>Gerçek sınav modu</h1><p>Sınav koşullarında çöz: süre işler, cevaplar ve açıklamalar sadece sonunda gösterilir. Sorular arasında gidip gelebilir, cevabını değiştirebilir, emin olmadıklarını işaretleyebilirsin. Geçme notu %75.</p></div></div>
+    <section class="tool" style="max-width:760px">
+      <div class="row">
+        ${seg('n', 'Uzunluk', [['20', '20 soru · 30 dk'], ['45', '45 soru · 60 dk'], ['60', '60 soru · 80 dk']], n)}
+      </div>
+      <div class="row" style="margin-top:14px">
+        ${seg('key', 'Cevap anahtarı', [['easa', 'Güncel EASA'], ['jar', 'Eski JAR bankası']], key)}
+      </div>
+      <div class="note">${key === 'jar' ? 'JAR anahtarında kuralı değişmiş birkaç soruda eski banka cevabı doğru sayılır (CVR 30 dk, NDB MDH 300 ft, NAT contingency 90° / 30 NM). Sonuç ekranında her birinin güncel karşılığı da gösterilir.' : 'Güncel EASA anahtarı: kuralı değişmiş sorularda güncel değer doğru sayılır. Sınavın eski JAR bankasından geliyorsa diğer seçeneği kullan.'}</div>
+      <div class="btns"><button class="btn accent" id="start">Sınavı başlat</button></div>
+      <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Sorular tüm konulardan dengeli seçilir. Sayfayı kapatırsan sınav kaldığı yerden devam eder; süre işlemeye devam eder.</p>
+    </section>
+    ${hist.length ? `<div class="section-h"><h2>Önceki sınavların</h2><span>Son ${hist.length}</span></div>
+      <div class="bytopic" style="max-width:760px">${hist.map(h => `<div><span>${new Date(h.d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })} · ${h.n} soru · ${h.k === 'jar' ? 'JAR' : 'EASA'}</span><div class="bar"><i style="width:${h.p}%;background:${h.p >= 75 ? 'var(--ok)' : 'var(--bad)'}"></i></div><span class="num">${h.p}%</span></div>`).join('')}</div>` : ''}`;
+    $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+    $$('[data-seg]', app).forEach(g => $$('button', g).forEach(b => b.onclick = () => { if (g.dataset.seg === 'n') n = b.dataset.v; else key = b.dataset.v; draw(); }));
+    $('#start').onclick = () => {
+      const qs = pickExam(+n);
+      S.live = { ids: qs.map(q => q.id), perm: qs.map(q => shuffle(q.o.map((_, i) => i))), ans: {}, flag: {}, cur: 0, key, dur: PRESETS[n] * 60, end: Date.now() + PRESETS[n] * 60000, start: Date.now() };
+      save(); realRun();
+    };
+  };
+  draw();
+}
+
+function realRun() {
+  const L = S.live, N = L.ids.length;
+  document.documentElement.style.setProperty('--toph', ($('.top') ? $('.top').offsetHeight : 60) + 'px');
+  const answered = () => Object.keys(L.ans).length;
+  const render = () => {
+    const i = L.cur, q = QBY[L.ids[i]], perm = L.perm[i];
+    app.innerHTML = `
+    <div class="exambar">
+      <div class="eb-time"><span>Kalan süre</span><b id="tm" class="num">${mmss((L.end - Date.now()) / 1000)}</b></div>
+      <div class="eb-prog"><span>Cevaplanan</span><b class="num">${answered()} / ${N}</b></div>
+      <button class="btn primary" id="fin">Sınavı bitir</button>
+    </div>
+    <div id="confirm"></div>
+    <div class="quiz">
+      <div class="qhead"><span>Soru ${i + 1} / ${N}</span><span>${L.key === 'jar' ? 'JAR anahtarı' : 'EASA anahtarı'}</span></div>
+      <p class="qtext">${q.q}</p>
+      <div class="opts">${perm.map((k, j) => `<button class="opt ${L.ans[i] === k ? 'picked' : ''}" data-k="${k}" aria-pressed="${L.ans[i] === k}"><span class="L">${LET[j]}</span><span>${q.o[k]}</span></button>`).join('')}</div>
+      <div class="exnav">
+        <button class="btn" id="prev" ${i === 0 ? 'disabled' : ''}>← Önceki</button>
+        <button class="btn flagbtn ${L.flag[i] ? 'on' : ''}" id="flag" aria-pressed="${!!L.flag[i]}">${L.flag[i] ? 'İşaretli' : 'İşaretle'}</button>
+        <button class="btn ${i < N - 1 ? 'primary' : ''}" id="next" ${i === N - 1 ? 'disabled' : ''}>Sonraki →</button>
+      </div>
+    </div>
+    <div class="qgrid-h"><span>Soru haritası</span><span><i class="lg ans"></i>cevaplı <i class="lg flag"></i>işaretli</span></div>
+    <div class="qgrid">${L.ids.map((_, k) => `<button class="${L.ans[k] != null ? 'ans' : ''} ${L.flag[k] ? 'flag' : ''} ${k === i ? 'cur' : ''}" data-q="${k}" aria-label="Soru ${k + 1}">${k + 1}</button>`).join('')}</div>`;
+    $$('.opt', app).forEach(b => b.onclick = () => { const k = +b.dataset.k; if (L.ans[i] === k) delete L.ans[i]; else L.ans[i] = k; save(); render(); });
+    $('#prev').onclick = () => { L.cur = Math.max(0, i - 1); save(); render(); window.scrollTo(0, 0); };
+    $('#next').onclick = () => { L.cur = Math.min(N - 1, i + 1); save(); render(); window.scrollTo(0, 0); };
+    $('#flag').onclick = () => { if (L.flag[i]) delete L.flag[i]; else L.flag[i] = 1; save(); render(); };
+    $$('.qgrid button', app).forEach(b => b.onclick = () => { L.cur = +b.dataset.q; save(); render(); window.scrollTo(0, 0); });
+    $('#fin').onclick = () => {
+      const empty = N - answered(), fl = Object.keys(L.flag).length;
+      $('#confirm').innerHTML = `<div class="verdict mid" style="margin:0 0 16px">${empty ? `${empty} soru boş. ` : 'Tüm sorular cevaplandı. '}${fl ? `${fl} soru işaretli. ` : ''}Sınavı bitirmek istiyor musun?
+        <div class="btns"><button class="btn accent" id="yes">Evet, bitir</button><button class="btn" id="no">Devam et</button></div></div>`;
+      $('#yes').onclick = () => finishReal(false); $('#no').onclick = () => { $('#confirm').innerHTML = ''; };
+      $('#confirm').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+  };
+  render();
+  if (examTimer) clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    const left = (S.live ? S.live.end : 0) - Date.now();
+    const tm = $('#tm'); if (tm) { tm.textContent = mmss(left / 1000); tm.parentElement.classList.toggle('low', left < 300000); }
+    if (left <= 0) finishReal(true);
+  }, 1000);
+}
+
+function finishReal(timeout) {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  const L = S.live; if (!L) return realView();
+  const N = L.ids.length; let score = 0; const rows = [], agg = {};
+  L.ids.forEach((id, i) => {
+    const q = QBY[id]; if (!q) return;
+    const c = correctIdx(q, L.key), a = L.ans[i], good = a === c;
+    if (good) { score++; delete S.wrong[q.id]; } else S.wrong[q.id] = 1;
+    S.done[q.id] = 1;
+    const g = agg[q.tid] || (agg[q.tid] = [0, 0]); g[1]++; if (good) g[0]++;
+    if (!good) rows.push({ q, a, c, i });
+  });
+  const pct = Math.round(score / N * 100), used = Math.min(L.dur, Math.round((Date.now() - L.start) / 1000));
+  S.realHist = [{ p: pct, n: N, k: L.key, d: Date.now() }].concat(S.realHist || []).slice(0, 8);
+  const key = L.key; S.live = null; save();
+  if (location.hash !== '#real') history.replaceState(null, '', '#real');
+  app.innerHTML = `<div class="crumb"><button data-go="">← Tüm konular</button><span>/ Gerçek sınav modu</span></div>
+  <div class="result">
+    ${timeout ? '<div class="verdict mid" style="margin:0 0 14px">Süre doldu; sınav otomatik olarak bitirildi.</div>' : ''}
+    <div class="score num">${pct}%<small> · ${score} / ${N}</small></div>
+    ${verdict(pct >= 75 ? 'good' : 'badv', pct >= 75 ? 'Geçtin (geçme notu %75).' : `Kaldın: geçmek için ${Math.ceil(N * 0.75) - score} doğru daha gerekiyordu.`)}
+    <p style="color:var(--muted)">Kullanılan süre ${mmss(used)} / ${mmss(L.dur)} · ${key === 'jar' ? 'Eski JAR' : 'Güncel EASA'} anahtarı · ${N - Object.keys(L.ans).length} boş</p>
+    <h3 style="margin-top:20px;font-size:17px">Konulara göre</h3>
+    <div class="bytopic">${T.filter(t => agg[t.id]).map(t => { const [g, n] = agg[t.id]; const v = Math.round(g / n * 100); return `<div><span>${t.n}. ${t.title}</span><div class="bar"><i style="width:${v}%;background:${v >= 75 ? 'var(--ok)' : v >= 50 ? 'var(--warn)' : 'var(--bad)'}"></i></div><span class="num">${g}/${n}</span></div>`; }).join('')}</div>
+    <div class="btns">${rows.length ? `<button class="btn accent" id="rw">Yanlış ve boşları alıştırma olarak çöz (${rows.length})</button>` : ''}<button class="btn primary" data-go="real">Yeni sınav</button><button class="btn" data-go="">Tüm konular</button></div>
+    ${rows.length ? `<h3 style="margin-top:22px;font-size:17px">Yanlış ve boş bıraktıkların</h3><div class="rlist">${rows.map(r => `<div class="ritem"><div class="q">${r.i + 1}. ${r.q.q}</div><div class="a">✓ ${r.q.o[r.c]}</div><div class="y">${r.a == null ? 'Boş bıraktın' : 'Senin cevabın: ' + r.q.o[r.a]}</div><div class="e">${r.q.e}${key === 'jar' && r.q.j != null ? ` <b>Not:</b> JAR anahtarına göre değerlendirildi; güncel doğru cevap “${r.q.o[0]}”.` : ''}</div></div>`).join('')}</div>` : ''}
+  </div>`;
+  $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+  const rw = $('#rw'); if (rw) rw.onclick = () => { app.innerHTML = '<div class="crumb"><button data-go="">← Tüm konular</button><span>/ Sınav yanlışları</span></div><div id="pane"></div>'; $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go)); quiz($('#pane'), shuffle(rows.map(r => r.q)), { showTopic: true, title: 'Sınav yanlışları' }); };
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('keydown', e => {
+  if (!liveActive() || location.hash !== '#real' || e.target.closest('input,select,textarea')) return;
+  const k = e.key.toUpperCase(), idx = 'ABCD'.indexOf(k);
+  if (idx >= 0) { const b = $$('.opt', app)[idx]; if (b) b.click(); }
+  else if (e.key === 'ArrowRight') { const b = $('#next'); if (b && !b.disabled) b.click(); }
+  else if (e.key === 'ArrowLeft') { const b = $('#prev'); if (b && !b.disabled) b.click(); }
+});
 
 /* ---------- tool helpers ---------- */
 let UID = 0;
@@ -1315,16 +1583,18 @@ TOOLS.equip = [
 
 /* ---------- 6 nav ---------- */
 TOOLS.nav = [
- el => mk(el, 'Grid hesaplayıcı', 'Grid datum Greenwich. Yarımküre, boylam ve konverjans faktörünü seç.',
-  [seg('hem', 'Yarımküre', [['n', 'Kuzey'], ['s', 'Güney']]), num('lon', 'Boylam (°)', 40, 0, 180), seg('ew', 'Doğu/Batı', [['w', 'Batı'], ['e', 'Doğu']]), num('n', 'Konverjans faktörü n', 1, 0, 1, 0.01), num('tt', 'True track (°)', 270, 0, 359), num('var', 'Variation (° doğu +)', -10, -90, 90)],
+ el => mk(el, 'Grid hesaplayıcı', 'Yarımküreyi, uçağın boylamını ve grid datum meridyenini gir. Datum çoğunlukla Greenwich (0°); bankada 054°W veya 180° datumlu sorular da var.',
+  [seg('hem', 'Yarımküre', [['n', 'Kuzey'], ['s', 'Güney']]), num('lon', 'Uçağın boylamı (°)', 40, 0, 180), seg('ew', 'Doğu/Batı', [['w', 'Batı'], ['e', 'Doğu']]), num('dat', 'Datum meridyeni (°)', 0, 0, 180), seg('dew', 'Datum D/B', [['w', 'Batı'], ['e', 'Doğu']]), num('n', 'Konverjans faktörü n', 1, 0, 1, 0.01), num('tt', 'True track (°)', 270, 0, 359), num('var', 'Variation (° doğu +)', -10, -90, 90)],
   v => {
-    const conv = v('lon') * v('n');
-    let sign = v('ew') === 'w' ? 1 : -1; if (v('hem') === 's') sign = -sign;
+    const pos = (v('ew') === 'e' ? 1 : -1) * (v('lon') || 0), dat = (v('dew') === 'e' ? 1 : -1) * (v('dat') || 0);
+    const westOfDatum = ((dat - pos) % 360 + 540) % 360 - 180;
+    const conv = Math.abs(westOfDatum) * v('n');
+    let sign = westOfDatum >= 0 ? 1 : -1; if (v('hem') === 's') sign = -sign;
     const n360 = x => ((Math.round(x) % 360) + 360) % 360;
     const g = n360(v('tt') + sign * conv), mag = n360(v('tt') - v('var'));
     const griv = Math.round(g - mag); const gv = ((griv + 540) % 360) - 180;
     return outg([kv('Konverjans', conv.toFixed(1) + '°'), kv('Grid track', String(g).padStart(3, '0') + '°', 'on'), kv('Magnetic track', String(mag).padStart(3, '0') + '°'), kv('Grivation (G − M)', (gv > 0 ? '+' : '') + gv + '°')])
-     + `<div class="note">Grid = True ${sign > 0 ? '+' : '−'} ${conv.toFixed(1)} → ${v('hem') === 'n' ? (v('ew') === 'w' ? '“West, grid best”' : '“East, grid least”') : 'güney yarımkürede işaret ters'}.</div>`;
+     + `<div class="note">Uçak datumun ${Math.abs(westOfDatum).toFixed(0)}° ${westOfDatum >= 0 ? 'batısında' : 'doğusunda'}. Grid = True ${sign > 0 ? '+' : '−'} ${conv.toFixed(1)} → ${v('hem') === 'n' ? (westOfDatum >= 0 ? '“West, grid best”' : '“East, grid least”') : 'güney yarımkürede işaret ters'}.</div>`;
   }),
  el => mk(el, 'Gyro drift hesaplayıcı', 'Enlem, süre ve boylam değişimini gir.',
   [rng('lat', 'Enlem', 60, -90, 90, 1, '°'), num('t', 'Süre (saat)', 1, 0, 24, 0.5), num('nut', 'Latitude nut ayarı (°K, düzeltme yoksa 0)', 0, -90, 90), num('dl', 'Boylam değişimi (°)', 0, 0, 180)],
@@ -1335,6 +1605,55 @@ TOOLS.nav = [
     const tw = (v('dl') || 0) * Math.sin(r(Math.abs(lat)));
     return outg([kv('Earth rate (°/saat)', Math.abs(er).toFixed(1)), kv('Latitude nut düzeltmesi', Math.abs(corr).toFixed(1) + '°/saat'), kv('Net astronomic drift', Math.abs(net).toFixed(1) + '° ' + (net === 0 ? '' : net > 0 ? '(saat yönü, HDG ↓)' : '(saat yönü tersi, HDG ↑)'), 'on'), kv('Transport wander', tw.toFixed(1) + '°')])
      + `<div class="note">15 × sin(${lat}°) = ${er.toFixed(2)}°/saat. ${lat < 0 ? 'Güney yarımküre: yön ters.' : ''}</div>`;
+  })
+];
+
+/* ---------- ETOPS ---------- */
+const ETA = [['Shannon', 250, -60], ['Santa Maria', 1350, 700], ['St John’s', 2350, 60]];
+const ETR = [['A', -380, '08:03'], ['B', -170, '08:10'], ['C', 170, '08:15'], ['D', 380, '08:20']];
+const ETL = 2900;
+function etopsCover(R) {
+  return ETR.map(([k, amp, t]) => {
+    const pts = []; let worst = 0;
+    for (let x = 0; x <= ETL; x += 20) {
+      const y = amp * Math.sin(Math.PI * x / ETL);
+      const d = Math.min(...ETA.map(a => Math.hypot(x - a[1], y - a[2])));
+      worst = Math.max(worst, d); pts.push([x, y, d <= R]);
+    }
+    return { k, t, pts, worst, ok: worst <= R };
+  });
+}
+TOOLS.etops = [
+ el => mk(el, 'ETOPS kapsama kontrolü (Paris → Washington)', 'Diversion süresini ve OEI hızını değiştir. Çemberler yedek meydanlara olan maksimum diversion mesafesi; kırmızı kısımlar çember dışında kalan bölümler.',
+  [rng('t', 'Diversion süresi', 105, 60, 180, 5, ' dk'), rng('tas', 'OEI seyir TAS', 420, 350, 480, 5, ' kt')],
+  v => {
+    const R = v('t') / 60 * v('tas');
+    const res = etopsCover(R);
+    const best = res.filter(r => r.ok).sort((a, b) => a.t.localeCompare(b.t))[0];
+    const sx = x => 20 + x / ETL * 560, sy = y => 160 + y * 0.2, sr = r => r / ETL * 560;
+    const circles = ETA.map(a => `<circle cx="${sx(a[1])}" cy="${sy(a[2])}" r="${sr(R).toFixed(1)}" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:.75"/><circle cx="${sx(a[1])}" cy="${sy(a[2])}" r="6" style="fill:var(--ink)"/><text x="${sx(a[1])}" y="${sy(a[2]) + 24}" text-anchor="middle" font-size="16" font-weight="600" style="fill:var(--ink)">${a[0]}</text>`).join('');
+    const lines = res.map(r => {
+      let segs = '', cur = null;
+      r.pts.forEach((p, i) => { if (i === 0) return; const q = r.pts[i - 1]; segs += `<line x1="${sx(q[0]).toFixed(1)}" y1="${sy(q[1]).toFixed(1)}" x2="${sx(p[0]).toFixed(1)}" y2="${sy(p[1]).toFixed(1)}" style="stroke:${p[2] && q[2] ? 'var(--ok)' : 'var(--bad)'};stroke-width:4;stroke-linecap:round"/>`; });
+      const mid = r.pts[Math.floor(r.pts.length / 2)];
+      return segs + `<text x="${sx(mid[0]) + 6}" y="${sy(mid[1]) + (mid[1] < 0 ? -10 : 24)}" font-size="18" font-weight="800" style="fill:var(--ink)">${r.k}</text>`;
+    }).join('');
+        return `<svg class="viz" viewBox="0 0 600 320" role="img" aria-label="Track’ler ve diversion çemberleri">
+      ${circles}${lines}
+      <text x="4" y="${sy(0) - 12}" text-anchor="start" font-size="15" style="fill:var(--muted)">Paris</text>
+      <text x="596" y="${sy(0) - 12}" text-anchor="end" font-size="15" style="fill:var(--muted)">Wash.</text></svg>`
+     + outg([kv('Diversion mesafesi', Math.round(R) + ' NM', 'on')].concat(res.map(r => kv(`Track ${r.k} · ${r.t}`, r.ok ? 'Kapsanıyor' : `Boşluk: ${Math.round(r.worst / v('tas') * 60)} dk gerekir`, best && r.k === best.k ? 'on' : ''))))
+     + verdict(best ? 'good' : 'badv', best ? `Seçilecek track: ${best.k} (${best.t}). Kapsanan track’ler içinde en kısası.` : 'Hiçbir track tamamen kapsanmıyor: bu diversion süresiyle uçuş planlanamaz.')
+     + '<div class="note">Şema temsilidir; bankadaki soruyla aynı mantık: 105 dk × 420 kt ile A ve B dışarı taşıyor, C kapsanan en kısa track.</div>';
+  }),
+ el => mk(el, 'Hangi diversion süresi geçerli?', 'Onaylı süreyi ve MEL kısıtını gir.',
+  [num('ap', 'Onaylı diversion süresi (dk)', 180, 60, 370, 5), num('mel', 'MEL’e göre süre (dk, kısıt yoksa boş bırak)', 120, 0, 370, 5), num('tas', 'OEI seyir TAS (kt)', 410, 300, 500, 5)],
+  v => {
+    const ap = v('ap') || 0, mel = typeof v('mel') === 'number' && v('mel') > 0 ? v('mel') : null;
+    const use = mel ? Math.min(ap, mel) : ap;
+    const toa = Math.min(ap, 120);
+    return outg([kv('Planlamada kullanılacak', use + ' dk', 'on'), kv('Maks. mesafe', Math.round(use / 60 * (v('tas') || 0)) + ' NM', 'on'), kv('Take-off alternate için', toa + ' dk (en fazla 2 saat)')])
+     + `<div class="note">${mel ? `Onay ${ap} dk, MEL ${mel} dk → kısa olan ${use} dk.` : 'MEL kısıtı yok → onaylı süre geçerli.'} AFM süresi bu karşılaştırmaya girmez.</div>`;
   })
 ];
 
@@ -1356,12 +1675,13 @@ TOOLS.nat = [
     return outg([kv('Sapma yönü', north ? 'Kuzey' : 'Güney'), kv('Seviye değişimi', north ? '300 ft in' : '300 ft tırman', 'on'), kv('Yeni irtifa', nfl + ' ft')]) + `<div class="note">PANS-ATM: doğuya giden track’te sola sapma → in, sağa → tırman. Batıya giden track’te tersi. NAT’ta sonuç: <b>kuzey = in, güney = tırman</b>.</div>`;
   }),
  el => mk(el, 'Contingency (olağan dışı durum)', 'Kural setini ve mevcut seviyeni seç.',
-  [seg('r', 'Kural', [['new', 'Güncel (PANS-ATM)'], ['old', 'Eski NAT / JAR']]), num('fl', 'Mevcut seviye (FL)', 370, 200, 450, 10)],
+  [seg('r', 'Kural', [['new', 'Güncel'], ['mid', 'Ara (45° / 15 NM)'], ['old', 'Eski (90° / 30 NM)']]), num('fl', 'Mevcut seviye (FL)', 370, 200, 450, 10)],
   v => {
     const fl = v('fl');
     if (v('r') === 'new') return `<div class="steps"><div>Track’ten en az <b>30°</b> sağa veya sola dön.</div><div>Track’e paralel <b>5 NM</b> offset kur.</div><div>Mümkünse <b>FL290 altına</b> in; değilse FL${fl} yerine <b>FL${fl - 5}</b> veya <b>FL${fl + 5}</b> (500 ft fark).</div><div>121,5 ve 123,45’te yayın yap, tüm dış ışıkları aç, ATC’ye bildir.</div></div>`;
     const lv = fl < 410 ? `FL${fl - 5} veya FL${fl + 5} (±500 ft)` : fl === 410 ? 'tırmanırsan FL420 (+1000), inersen FL405 (−500)' : `FL${fl - 10} veya FL${fl + 10} (±1000 ft)`;
-    return `<div class="steps"><div>Track’ten <b>90°</b> dön.</div><div><b>30 NM</b> offset kur.</div><div>Seviye: ${lv}.</div><div>121,5 / 123,45’te yayın, ışıklar açık.</div></div>`;
+    const mid = v('r') === 'mid';
+    return `<div class="steps"><div>Track’ten ${mid ? 'en az <b>45°</b>' : '<b>90°</b>'} dön.</div><div><b>${mid ? 15 : 30} NM</b> offset kur.</div><div>Seviye: ${lv}.</div><div>121,5 / 123,45’te yayın, ışıklar açık.</div></div>`;
   })
 ];
 
