@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<title>ATPL 070 OPS çalışma</title>
+<meta name="claude:search" content="ATPL 070 Operational Procedures interaktif çalışma: konu bazlı quiz, kartlar, eşleştirme, hesaplayıcılar ve genel sınav">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#f2efe8, #111316);
+  --surface: light-dark(#ffffff, #1a1d21);
+  --surface2: light-dark(#e9e5dc, #22262b);
+  --ink: light-dark(#16181b, #ebe8e2);
+  --muted: light-dark(#5b5f66, #9ca1a9);
+  --line: light-dark(#d7d2c7, #2e333a);
+  --accent: light-dark(#c8371e, #ff7c5c);
+  --accent-ink: light-dark(#ffffff, #1a0f0b);
+  --accent-soft: light-dark(#f6ddd5, #3a201a);
+  --ok: light-dark(#1b6b4c, #5fd0a0);
+  --ok-soft: light-dark(#dcefe6, #16322a);
+  --bad: light-dark(#b3261e, #ff8f86);
+  --bad-soft: light-dark(#f7dedb, #3b1b19);
+  --warn: light-dark(#8a5a00, #f2c14e);
+  --warn-soft: light-dark(#f6ecd2, #332a14);
+  --radius: 14px;
+  --font: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Schibsted Grotesk", var(--font);
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-0.01em}
+.num,.tab-num{font-variant-numeric:tabular-nums}
+
+/* layout */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 4px;cursor:pointer;min-height:44px}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px;stroke:var(--bg)}
+.brand b{font-family:var(--display);font-size:18px}
+.brand span{color:var(--muted);font-size:14px}
+.spacer{flex:1}
+.iconbtn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.iconbtn svg{width:20px;height:20px;stroke:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
+
+/* home */
+.hero{display:grid;gap:10px;margin:8px 0 24px}
+.hero h1{font-size:clamp(28px,4.5vw,44px);max-width:22ch}
+.hero p{margin:0;color:var(--muted);max-width:64ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-family:var(--display);font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tcard{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:170px;transition:border-color .15s,transform .15s}
+.tcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tcard .tn{font-family:var(--display);font-weight:800;font-size:15px;color:var(--accent)}
+.tcard h3{font-size:20px}
+.tcard p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.bar{height:6px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.tmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.tcard.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tcard.exam p,.tcard.exam .tmeta{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.tcard.exam .tn{color:var(--accent)}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 12px}
+.section-h h2{font-size:22px}
+.section-h span{color:var(--muted);font-size:14px}
+
+/* topic */
+.crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-bottom:8px}
+.crumb button{background:none;border:0;color:var(--accent);cursor:pointer;padding:8px 0;min-height:44px;font-weight:600}
+.thead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.thead h1{font-size:clamp(26px,4vw,38px)}
+.thead p{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--surface2);border-radius:12px;margin-bottom:20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:none;padding:10px 16px;min-height:44px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+.tab small{font-weight:500;color:var(--muted);margin-left:4px}
+
+/* learn */
+.learn{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.lcard h3{font-size:17px;margin-bottom:8px}
+.lcard p{margin:0 0 8px}
+.lcard ul{margin:0;padding-left:18px}
+.lcard li{margin:3px 0}
+.lcard table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.lcard th,.lcard td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lcard th{color:var(--muted);font-weight:600}
+.why{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.why b{color:var(--accent)}
+.traps{margin-top:18px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:var(--radius);padding:16px 18px}
+.traps h3{font-size:17px;color:var(--warn);margin-bottom:6px}
+.traps ul{margin:0;padding-left:18px}
+.traps li{margin:6px 0}
+mark{background:var(--accent-soft);color:inherit;padding:0 3px;border-radius:4px}
+kbd{font-family:inherit;font-weight:700;background:var(--surface2);border-radius:5px;padding:0 5px}
+
+/* tools */
+.tools{display:grid;gap:16px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.tool h3{font-size:18px}
+.tool .lead{color:var(--muted);margin:4px 0 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:140px;flex:1}
+.field label{font-size:13px;color:var(--muted);font-weight:600}
+.field input[type=number],.field select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+.field input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface2);border-radius:10px;padding:4px}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+.out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kv{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.kv b{font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
+.kv.on{border-color:var(--accent);background:var(--accent-soft)}
+.kv.off{opacity:.55}
+.note{margin-top:12px;font-size:14px;background:var(--surface2);border-radius:10px;padding:10px 12px}
+.verdict{margin-top:14px;border-radius:12px;padding:14px 16px;font-weight:600}
+.verdict.good{background:var(--ok-soft);color:var(--ok)}
+.verdict.badv{background:var(--bad-soft);color:var(--bad)}
+.verdict.mid{background:var(--warn-soft);color:var(--warn)}
+.steps{display:grid;gap:8px;margin-top:12px;counter-reset:s}
+.steps div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 44px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;display:grid;place-items:center}
+svg.viz{width:100%;height:auto;display:block;margin-top:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.pager .btn{max-width:48%;text-align:left}
+.pager .btn.primary{margin-left:auto;text-align:right}
+
+/* flashcards */
+.fc-wrap{max-width:640px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;min-height:260px}
+.fc-in{position:relative;display:grid;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-side{grid-area:1/1;min-height:260px;backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fc-side.back{transform:rotateY(180deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fc-side small{color:var(--muted);font-weight:600;font-size:13px}
+.fc-side.back small{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.fc-side .big{font-family:var(--display);font-size:clamp(19px,3vw,24px);font-weight:700;line-height:1.3}
+.fc-side.back .big{font-family:var(--font);font-weight:600;font-size:clamp(17px,2.6vw,20px)}
+.fc-count{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:8px;align-content:start}
+.mi{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-height:52px;cursor:pointer;font-size:15px;line-height:1.35}
+.mi.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.mi.done{background:var(--ok-soft);border-color:transparent;color:var(--ok);cursor:default}
+.mi.wrong{animation:shake .35s;border-color:var(--bad);background:var(--bad-soft)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* sort */
+.sort-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:18px;font-weight:600;margin:10px 0 14px}
+.sort-cats{display:flex;flex-wrap:wrap;gap:8px}
+.sort-cats .btn{flex:1 1 140px}
+
+/* quiz */
+.quiz{max-width:760px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-bottom:8px}
+.qprog{height:4px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.qprog i{display:block;height:100%;background:var(--accent)}
+.qtext{font-size:clamp(17px,2.4vw,20px);font-weight:600;margin:0 0 6px}
+.qtag{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface2);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer;font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:7px;background:var(--surface2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .L{background:var(--ok);color:var(--surface)}
+.opt.wrongp{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrongp .L{background:var(--bad);color:var(--surface)}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;border-radius:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok)}
+.expl.no{border-left-color:var(--bad)}
+.expl b.h{display:block;margin-bottom:4px}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:760px}
+.result .score{font-family:var(--display);font-size:52px;font-weight:800;line-height:1}
+.result .score small{font-size:20px;color:var(--muted)}
+.rlist{display:grid;gap:10px;margin-top:16px}
+.ritem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.ritem .q{font-weight:600}
+.ritem .a{color:var(--ok);font-weight:600;margin-top:4px}
+.ritem .y{color:var(--bad);margin-top:2px;font-size:14px}
+.ritem .e{color:var(--muted);font-size:14px;margin-top:4px}
+.bytopic{display:grid;gap:6px;margin-top:14px}
+.bytopic div{display:grid;grid-template-columns:minmax(120px,220px) 1fr 52px;gap:10px;align-items:center;font-size:14px}
+.empty{color:var(--muted);padding:20px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* touch + responsive */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tcard:hover{transform:none}
+@media (hover:hover){.tcard:hover{transform:translateY(-2px)}}
+.lcard{overflow-x:auto}
+.top-in{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.out.catrow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.catrow .kv{padding:8px 4px;text-align:center}
+.catrow .kv b{font-size:13px;white-space:nowrap}
+
+/* tablet */
+@media (max-width:900px){
+  .wrap{padding:20px 16px 72px}
+  .thead p{max-width:none}
+  .tool{padding:16px}
+}
+
+/* phone */
+@media (max-width:600px){
+  .wrap{padding:14px max(12px,env(safe-area-inset-left)) calc(64px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right))}
+  .top-in{padding-top:8px;padding-bottom:8px}
+  .brand-text{display:none}
+  .hero{margin:4px 0 18px}
+  .hero p{font-size:15px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{min-width:0;padding:8px 12px}
+  .stat b{font-size:20px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .tcard{min-height:0;padding:14px 16px}
+  .section-h{margin:26px 0 10px}
+  .thead{margin-bottom:12px}
+  .thead p{font-size:15px}
+  /* sekmeler: kaydırma yerine 3 sütunlu ızgara, hepsi görünür */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:visible;margin-bottom:16px}
+  .tab{padding:8px 4px;font-size:14px;text-align:center}
+  .learn{grid-template-columns:1fr;gap:10px}
+  .lcard{padding:14px}
+  .lcard table{font-size:13px}
+  .lcard th,.lcard td{padding:5px 6px}
+  .traps{padding:14px}
+  .tool{padding:14px}
+  .row{gap:10px}
+  .field{min-width:0;flex:1 1 100%}
+  .row > .field{flex:1 1 100% !important;min-width:0 !important}
+  .row > .field:has(input[type=number]){flex:1 1 40% !important}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1 1 auto;padding:8px 8px}
+  .out{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kv{padding:8px 10px}
+  .kv b{font-size:17px;overflow-wrap:anywhere}
+  .catrow .kv b{font-size:12px}
+  .match{grid-template-columns:1fr 1fr;gap:6px}
+  .mi{font-size:14px;padding:8px 9px}
+  .sort-item{font-size:16px;padding:16px}
+  .qtext{font-size:17px}
+  .opt{padding:10px 12px;font-size:15px}
+  .result{padding:16px}
+  .result .score{font-size:40px}
+  .bytopic div{grid-template-columns:minmax(0,1fr) 80px 44px;gap:8px;font-size:13px}
+  .fc-side{padding:20px}
+  .pager .btn{max-width:49%;font-size:14px;padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <button class="brand" id="home" aria-label="Ana sayfa">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-20-6 4 6-4 6z"/></svg></span>
+    <b>OPS 070</b><span class="brand-text">ATPL çalışma alanı</span>
+  </button>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="theme" aria-label="Tema değiştir"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main class="wrap" id="app"></main>
+<script>
+{
+const T = [];
+T.push({
+ id:'reg', n:1, title:'Mevzuat, belgeler ve OM', sub:'ICAO Annex’leri, EU 965/2012, OM bölümleri, MEL/MMEL, kiralama, kayıt saklama',
+ learn:[
+  {h:'Kural zinciri: ICAO → EU → Operatör', b:`<p>Sorular hep “kim yazar, kim onaylar” mantığına dayanır.</p><ul><li><b>ICAO</b> standart koyar (Annex’ler). Bağlayıcılığı devletin kendi mevzuatına aktarmasıyla gelir.</li><li><b>EU 965/2012</b> bu standartları Avrupa’da kurala çevirir.</li><li><b>Operatör</b> bunları kendi <b>Operations Manual</b>’ına (OM) yazar, otorite onaylar.</li></ul><div class="why"><b>Mantık:</b> Bir şeyi kim üretirse o “establish” eder; otorite “approve/accept” eder. MMEL → üretici, MEL → operatör.</div>`},
+  {h:'Hangi Annex neyi anlatır?', b:`<table><tr><th>Annex</th><th>Konu</th></tr><tr><td>2</td><td>Rules of the Air</td></tr><tr><td>6</td><td>Operation of Aircraft (Part I: uluslararası ticari uçak, II: genel havacılık, III: helikopter)</td></tr><tr><td>12</td><td>Search and Rescue</td></tr><tr><td>13</td><td>Kaza/olay soruşturması</td></tr><tr><td>17</td><td>Security (yasa dışı müdahale)</td></tr><tr><td>18</td><td>Dangerous Goods taşıma</td></tr></table><div class="why"><b>İpucu:</b> 17 “güvenlik”, 18 “tehlikeli madde” — sınavda en çok karıştırılan çift.</div>`},
+  {h:'EU 965/2012 ekleri', b:`<table><tr><th>Ek</th><th>Part</th><th>Kimin için</th></tr><tr><td>I</td><td>Definitions</td><td>Tanımlar</td></tr><tr><td>II</td><td>ARO</td><td>Otorite (Authority Requirements)</td></tr><tr><td>III</td><td>ORO</td><td>Operatör organizasyonu (AOC, SMS, FTL, ekip)</td></tr><tr><td>IV</td><td>CAT</td><td>Ticari hava taşımacılığı operasyonu</td></tr><tr><td>V</td><td>SPA</td><td>Özel onaylar: PBN, NAT HLA, RVSM, LVO, ETOPS, DG, EFB</td></tr><tr><td>VI/VII</td><td>NCC/NCO</td><td>Ticari olmayan (kompleks/kompleks olmayan)</td></tr><tr><td>VIII</td><td>SPO</td><td>Özel operasyonlar (ilaçlama, fotoğraf…)</td></tr></table>`},
+  {h:'Operations Manual: A · B · C · D', b:`<table><tr><th>Bölüm</th><th>İçerik</th></tr><tr><td><b>A</b> General</td><td>Tüm filo için ortak politika: organizasyon, FTL, yakıt politikası, de/anti-icing, MEL/CDL kullanım politikası, TCAS, güvenlik, DG, minima hesaplama yöntemi</td></tr><tr><td><b>B</b> Aeroplane</td><td>Tipe özgü: limitler, normal/abnormal/acil prosedürler, performans, M&B, <b>MEL’in kendisi</b>, sistemler</td></tr><tr><td><b>C</b> Route & Aerodrome</td><td>Rota ve meydan talimatları, meydan minimaları, haberleşme</td></tr><tr><td><b>D</b> Training</td><td>Eğitim programları ve kontrolleri</td></tr></table><div class="why"><b>Kural:</b> “Her tipte aynı mı?” → A. “Tipe özel mi?” → B. “Hangi meydan/rota?” → C. “Eğitim?” → D.</div>`},
+  {h:'MMEL ve MEL', b:`<ul><li><b>MMEL</b>: Üretici (type certificate sahibi) hazırlar, tasarım devleti/EASA onaylar.</li><li><b>MEL</b>: Operatör MMEL’e dayanarak hazırlar, <b>operatör devletinin otoritesi</b> onaylar. OM-B’de yer alır.</li><li>MEL MMEL’den <b>daha kısıtlayıcı olabilir, daha gevşek olamaz</b>.</li><li>MEL uçuş başlamadan (park/taksi öncesi) uygulanır. Taksi sırasında arıza → OM’daki abnormal/emergency prosedürleri ve kaptanın kararı.</li></ul>`},
+  {h:'Kiralama (lease)', b:`<ul><li><b>Wet lease</b> (uçak + ekip): uçak <b>kiraya verenin (lessor)</b> AOC’si altında uçar.</li><li><b>Dry lease</b> (sadece uçak): uçak <b>kiralayanın (lessee)</b> AOC’si altında uçar.</li></ul><div class="why"><b>Mantık:</b> Ekibi kim veriyorsa operasyonel kontrol ondadır. Wet = ekip de gelir = lessor sorumlu.</div>`},
+  {h:'Kayıt saklama süreleri', b:`<table><tr><th>Kayıt</th><th>Süre</th></tr><tr><td>OFP, M&B, özel yük bildirimi, uçuş hazırlık belgeleri</td><td class="num">3 ay</td></tr><tr><td>Ekip uçuş/görev/dinlenme kayıtları</td><td class="num">24 ay (JAR: 15 ay)</td></tr><tr><td>Tech log</td><td class="num">son kayıttan 24 ay</td></tr><tr><td>Eğitim ve kontrol kayıtları</td><td class="num">3 yıl</td></tr><tr><td>FDR kaydı</td><td class="num">son 25 saat</td></tr><tr><td>CVR kaydı</td><td class="num">son 2 saat (eski uçaklarda 30 dk)</td></tr><tr><td>Kaza/olay sonrası kayıtlar</td><td class="num">60 gün</td></tr></table>`},
+  {h:'Kaptan ve belgeler', b:`<ul><li>Kaptan otorite istediğinde belgeleri <b>makul süre içinde</b> ibraz eder.</li><li><b>Flight time</b>: uçağın kalkış amacıyla ilk hareket ettiği andan uçuş sonunda durduğu ana kadar (block-to-block).</li><li><b>Tokyo Konvansiyonu (1963)</b>: uçakta işlenen suçlar ve kaptanın yetkileri. <b>Chicago (1944)</b>: ICAO’nun kuruluşu.</li><li>SMS: Accountable manager, safety manager ve Safety Review Board. Kompleks operatör: >20 tam zamanlı çalışan.</li></ul>`}
+ ],
+ traps:[
+  'CVR süresi: eski JAR sorularında <mark>30 dakika</mark>, güncel kuralda (1 Nisan 1998 sonrası sertifikalı) <mark>2 saat</mark>. Şıklarda “2 hours” varsa onu seç; yalnızca 30 dk varsa eski soru.',
+  'Ekip görev kayıtları: JAR-OPS bankasında <mark>15 ay</mark>, EASA ORO.FTL’de <mark>24 ay</mark>. Hangisi şıklarda varsa ona göre karar ver.',
+  'MEL’i <b>operatör</b> hazırlar ama <b>otorite</b> onaylar. “MEL is established by the manufacturer” yanlıştır.'
+ ],
+ sort:{title:'Bu bilgi OM’ın hangi bölümünde?', cats:['Part A','Part B','Part C','Part D'], items:[
+  ['Şirketin yakıt politikası',0,'Tüm filoya uygulanan genel politika → A.'],
+  ['A320’nin MEL’i',1,'MEL tipe özeldir → B.'],
+  ['Kabin ve uçuş ekibinin eğitim programları',3,'Eğitim → D.'],
+  ['İstanbul’a yaklaşma için meydan minimaları ve özel talimatlar',2,'Meydan/rota → C.'],
+  ['Genel de-icing / anti-icing politikası',0,'Genel prosedür → A.'],
+  ['Tipe ait performans verileri ve kontamine pist limitleri',1,'Tip performansı → B.'],
+  ['Uçuş ve görev süresi sınırlamaları (FTL) şeması',0,'Organizasyon geneli → A.'],
+  ['Rota üzerindeki haberleşme frekansları ve seyrüsefer yardımcıları',2,'Rota bilgisi → C.'],
+  ['Tipe özel normal, abnormal ve acil durum checklistleri',1,'Tipe özel → B.'],
+  ['Hat kontrolü ve OPC içerikleri',3,'Kontroller eğitim bölümünde → D.'],
+  ['TCAS kullanım politikası',0,'Genel operasyon politikası → A.'],
+  ['Kütle ve denge (M&B) verileri',1,'Tipe özel → B.']
+ ]},
+ cards:[
+  ['Annex 6','Operation of Aircraft. Part I: uluslararası ticari hava taşımacılığı (uçak).'],
+  ['Annex 17','Security: sivil havacılığı yasa dışı müdahaleye karşı koruma.'],
+  ['Annex 18','Tehlikeli maddelerin (DG) hava yoluyla güvenli taşınması.'],
+  ['Annex 13','Kaza ve olay soruşturması.'],
+  ['Part-ORO kimin için?','Operatör organizasyonu: AOC, yönetim sistemi/SMS, ekip, FTL.'],
+  ['Part-SPA neyi kapsar?','Özel onaylar: PBN, NAT HLA (MNPS), RVSM, LVO, ETOPS, DG, EFB.'],
+  ['MMEL’i kim hazırlar?','Üretici (type certificate sahibi).'],
+  ['MEL’i kim hazırlar, kim onaylar?','Operatör hazırlar, operatör devletinin otoritesi onaylar.'],
+  ['MEL, MMEL’e göre…','Daha kısıtlayıcı olabilir, daha az kısıtlayıcı olamaz.'],
+  ['Wet lease hangi AOC altında?','Kiraya verenin (lessor).'],
+  ['Dry lease hangi AOC altında?','Kiralayanın (lessee).'],
+  ['OFP ne kadar saklanır?','3 ay.'],
+  ['FDR / CVR kayıt süresi','FDR son 25 saat; CVR son 2 saat (eski uçak 30 dk).'],
+  ['Flight time tanımı','Kalkış amacıyla ilk hareketten uçuş sonunda duruşa kadar (block-to-block).'],
+  ['Tokyo Konvansiyonu','Uçakta işlenen suçlar; kaptanın yetkileri.']
+ ],
+ match:[
+  ['Annex 6','Operation of Aircraft'],['Annex 17','Security'],['Annex 18','Dangerous Goods'],['Annex 13','Accident investigation'],['Annex 12','Search and Rescue'],['Annex 2','Rules of the Air'],
+  ['Part-ARO','Otorite gereklilikleri'],['Part-ORO','Operatör organizasyonu'],['Part-CAT','Ticari hava taşımacılığı'],['Part-SPA','Özel onaylar'],['Part-SPO','Özel operasyonlar'],
+  ['OM Part A','Genel politikalar'],['OM Part B','Tipe özel bilgiler'],['OM Part C','Rota ve meydan'],['OM Part D','Eğitim']
+ ],
+ qs:[
+  {q:'Which ICAO Annex contains the Standards and Recommended Practices for the operation of aircraft in international commercial air transport?',o:['Annex 6','Annex 2','Annex 17','Annex 18'],e:'Annex 6 = Operation of Aircraft. Annex 2 uçuş kuralları, 17 güvenlik, 18 tehlikeli madde.'},
+  {q:'Which ICAO Annex deals with security — safeguarding international civil aviation against acts of unlawful interference?',o:['Annex 17','Annex 18','Annex 13','Annex 6'],e:'17 = Security. 18 ile karıştırma: 18 tehlikeli madde.'},
+  {q:'The safe transport of dangerous goods by air is covered by:',o:['ICAO Annex 18','ICAO Annex 17','ICAO Annex 16','ICAO Annex 9'],e:'Annex 18 + ayrıntılar ICAO Technical Instructions (Doc 9284).'},
+  {q:'The Minimum Equipment List (MEL) is established by:',o:['the operator, and approved by the authority of the State of the operator','the manufacturer, and approved by the State of design','the authority of the State of the operator','ICAO'],e:'MMEL üreticinin, MEL operatörün. MEL’i operatör devletinin otoritesi onaylar.'},
+  {q:'The Master Minimum Equipment List (MMEL) is established by:',o:['the manufacturer (type certificate holder)','the operator','the State of the operator','the commander'],e:'MMEL tip seviyesinde, tüm operatörler için ana listedir; üreticiden gelir.'},
+  {q:'Compared with the MMEL, the operator’s MEL:',o:['may be more restrictive but never less restrictive','may be less restrictive if approved by the authority','must be identical','may be less restrictive for short flights'],e:'Operatör kendi koşullarına göre ilave kısıt koyabilir, ama üreticinin sınırını gevşetemez.'},
+  {q:'In which part of the Operations Manual is the MEL found?',o:['Part B','Part A','Part C','Part D'],e:'MEL uçak tipine özeldir → OM-B. MEL’i kullanma <i>politikası</i> ise A’dadır.'},
+  {q:'Route and aerodrome instructions are contained in Operations Manual:',o:['Part C','Part B','Part A','Part D'],e:'C = Route & Aerodrome.'},
+  {q:'An aircraft is wet-leased in. The flight is conducted under the AOC of:',o:['the lessor','the lessee','the State of registry','either, as agreed in the lease'],e:'Wet lease uçak + ekip demektir; operasyonel kontrol ekibi veren lessor’dadır.'},
+  {q:'An aircraft is dry-leased in. It is operated under the AOC of:',o:['the lessee','the lessor','the manufacturer','the State of design'],e:'Dry lease sadece uçaktır; kiralayan (lessee) kendi ekibi ve AOC’si ile uçar.'},
+  {q:'For how long must the operational flight plan be retained?',o:['3 months','24 months','15 months','12 months'],e:'Uçuş hazırlık belgeleri (OFP, M&B, NOTOC…) 3 ay saklanır.'},
+  {q:'A flight data recorder must be able to retain data recorded during at least the last:',o:['25 hours of operation','2 hours of operation','10 hours of operation','30 minutes of operation'],e:'FDR 25 saat; CVR 2 saat (eski uçaklarda 30 dk).'},
+  {q:'A CVR installed in an aeroplane first certificated after 1 April 1998 must retain at least the last:',o:['2 hours','30 minutes','25 hours','1 hour'],e:'Yeni kural 2 saat. 30 dk sadece eski uçaklar için. Ezber tuzağı!'},
+  {q:'When requested by an authorised person of the authority, the commander shall produce the documentation required to be carried:',o:['within a reasonable time','within 24 hours','immediately, otherwise the flight is cancelled','at the end of the day'],e:'Kuralda ifade “within a reasonable time”.'},
+  {q:'Flight time is defined as the total time from the moment an aeroplane:',o:['first moves for the purpose of taking off until it finally comes to rest at the end of the flight','takes off until it lands','starts its engines until the engines are shut down','leaves the gate until the passengers have disembarked'],e:'Block-to-block: kalkış amacıyla ilk hareketten park pozisyonunda tam duruşa kadar.'},
+  {q:'Offences and certain other acts committed on board aircraft, and the powers of the commander, are the subject of the:',o:['Tokyo Convention','Chicago Convention','Warsaw Convention','Montreal Convention'],e:'Tokyo 1963. Chicago 1944 ICAO’yu kurdu; Varşova/Montreal yolcu-taşıyıcı sorumluluğu.'},
+  {q:'Detailed requirements for special approvals such as RVSM, LVO and ETOPS are found in Regulation 965/2012:',o:['Annex V (Part-SPA)','Annex III (Part-ORO)','Annex IV (Part-CAT)','Annex II (Part-ARO)'],e:'SPA = Specific Approvals.'}
+ ]
+});
+
+T.push({
+ id:'crew', n:2, title:'Ekip, eğitim ve FTL', sub:'Recency, iki pilot kuralı, kabin ekibi sayısı, eğitimler, uçuş-görev süreleri, sağlık',
+ learn:[
+  {h:'Recency: 3 – 90', b:`<ul><li>Kalkış/landing yapacak pilot: son <b>90 günde 3 kalkış, yaklaşma ve iniş</b>, aynı tip/sınıf uçakta veya FFS’te.</li><li>Gece yolcu taşıyacak kaptan: son 90 günde en az <b>1 gece</b> kalkış-iniş (IR sahibi değilse).</li><li>Tek pilot IFR: son 90 günde <b>5 IFR uçuş + 3 aletli yaklaşma</b> (veya bir check).</li></ul><div class="why"><b>Hafıza:</b> “3-90” temel kural; tek pilot IFR’da “5 uçuş + 3 yaklaşma”.</div>`},
+  {h:'İki pilot ne zaman zorunlu?', b:`<p>IFR veya gece operasyonlarında:</p><ul><li><b>Tüm turbojet</b> uçaklar</li><li>MOPSC <b>9’dan fazla</b> turboprop uçaklar</li></ul><p>CAT II/III operasyonlarında da iki pilot gerekir.</p>`},
+  {h:'Kabin ekibi sayısı', b:`<ul><li>MOPSC <b>19’dan fazla</b> ve en az 1 yolcu varsa kabin ekibi zorunlu.</li><li>Her güvertede <b>50 koltuk (veya kesri) başına 1</b> kabin memuru.</li><li>Kabin ekibi en az <b>18 yaşında</b>.</li><li>Kabin amiri (SCCM): en az <b>1 yıl</b> kabin deneyimi + SCCM kursu.</li></ul><div class="why"><b>Örnek:</b> 189 koltuk → 189/50 = 3,78 → yukarı yuvarla = <b>4</b> kabin memuru.</div>`},
+  {h:'FTL rakamları (EU ORO.FTL)', b:`<table><tr><th>Sınır</th><th>Değer</th></tr><tr><td>Görev süresi / 7 gün</td><td class="num">60 saat</td></tr><tr><td>Görev süresi / 14 gün</td><td class="num">110 saat</td></tr><tr><td>Görev süresi / 28 gün</td><td class="num">190 saat</td></tr><tr><td>Uçuş süresi / 28 gün</td><td class="num">100 saat</td></tr><tr><td>Uçuş süresi / takvim yılı</td><td class="num">900 saat</td></tr><tr><td>Temel günlük max FDP</td><td class="num">13 saat</td></tr><tr><td>FDP uzatma</td><td class="num">max 1 saat, 7 günde en fazla 2 kez</td></tr><tr><td>Night duty</td><td class="num">02:00–04:59 arasına giren görev</td></tr><tr><td>WOCL</td><td class="num">02:00–05:59</td></tr></table>`},
+  {h:'Minimum dinlenme', b:`<ul><li><b>Home base</b>: önceki görev süresi kadar, <b>en az 12 saat</b> (hangisi büyükse).</li><li><b>Home base dışında</b>: önceki görev süresi kadar, <b>en az 10 saat</b> (hangisi büyükse).</li></ul><div class="why"><b>Örnek:</b> 14 saatlik görev sonrası home base’de en az 14 saat; 9 saatlik görev sonrası en az 12 saat.</div>`},
+  {h:'Eğitim ve kontroller', b:`<ul><li><b>Line check</b>: 12 ayda bir.</li><li><b>OPC</b>: 6 ayda bir (12 ayda iki).</li><li>Acil durum ve güvenlik ekipmanı eğitimi: 12 ayda bir.</li><li>Kaptanlığa yükselme (command course): denetim altında en az <b>10 sektör</b> hat uçuşu.</li><li>ZFTT sonrası denetimli hat uçuşu <b>21 gün</b> içinde başlar.</li></ul>`},
+  {h:'Sağlık kuralları', b:`<ul><li>Alkol: uçuştan <b>8 saat</b> önce içilmez; kanda <b>0,2 ‰</b> üstü yasak.</li><li>Kan bağışı: sonrasında <b>24 saat</b> uçulmaz.</li><li>Tüplü dalış: derin (≈30 ft üstü) dalış sonrası <b>24 saat</b>, sığ dalış sonrası <b>12 saat</b> (notlardaki değerler).</li></ul><div class="why"><b>Neden dalış?</b> Kandaki çözünmüş azot düşük kabin basıncında kabarcık yapar (decompression sickness).</div>`}
+ ],
+ traps:[
+  'FTL soruları JAR (Subpart Q) ve EU (ORO.FTL) arasında farklı rakamlar içerebilir. 60/7 gün ve 190/28 gün iki kuralda da aynıdır, güvenle ezberle.',
+  '“Night duty” (02:00–04:59) ile “WOCL” (02:00–05:59) farklı kavramlar.',
+  'Kabin ekibi hesabında koltuk sayısı (MOPSC) esas alınır, o günkü yolcu sayısı değil. Örn. 150 koltuk, 40 yolcu → yine 3 kabin memuru (otorite başka bir şeye onay vermediyse).'
+ ],
+ cards:[
+  ['Recency (kalkış-iniş)','Son 90 günde 3 kalkış, yaklaşma ve iniş; aynı tip/sınıf ya da FFS.'],
+  ['Tek pilot IFR recency','Son 90 günde 5 IFR uçuş + 3 aletli yaklaşma.'],
+  ['İki pilot zorunluluğu','Tüm turbojetler ve MOPSC > 9 turbopropler (IFR/gece).'],
+  ['Kabin ekibi ne zaman zorunlu?','MOPSC > 19 ve en az 1 yolcu varsa.'],
+  ['Kabin ekibi oranı','Her güvertede 50 koltuk (veya kesri) başına 1.'],
+  ['Kabin ekibi minimum yaş','18'],
+  ['SCCM şartı','En az 1 yıl kabin deneyimi + SCCM kursu.'],
+  ['Görev süresi limiti (7 / 28 gün)','60 saat / 190 saat.'],
+  ['FDP uzatma','En fazla 1 saat; 7 günde en fazla 2 kez.'],
+  ['Home base minimum dinlenme','Önceki görev kadar, en az 12 saat.'],
+  ['Home base dışı minimum dinlenme','Önceki görev kadar, en az 10 saat.'],
+  ['Line check / OPC sıklığı','Line check 12 ay; OPC 6 ay.'],
+  ['Command course hat uçuşu','Denetim altında en az 10 sektör.'],
+  ['Alkol kuralı','8 saat; 0,2 ‰.'],
+  ['Kan bağışı sonrası','24 saat uçuş yok.']
+ ],
+ match:[
+  ['3 kalkış-iniş','90 gün'],['60 saat görev','7 gün'],['190 saat görev','28 gün'],['100 saat uçuş','28 gün'],['Line check','12 ay'],['OPC','6 ay'],['Home base dinlenme','≥ 12 saat'],['Dışarıda dinlenme','≥ 10 saat'],['Alkol','8 saat'],['Kan bağışı','24 saat'],['Kabin ekibi','50 koltuk başına 1'],['Command course','10 sektör']
+ ],
+ qs:[
+  {q:'A pilot shall not operate an aeroplane as pilot flying unless he/she has carried out in the preceding 90 days at least:',o:['three take-offs, approaches and landings in an aeroplane or FFS of the same type/class','three take-offs and landings in any aeroplane','one take-off and landing in the same type','five take-offs and landings in an FFS only'],e:'3 – 90 kuralı; aynı tip/sınıf veya o tipi temsil eden FFS.'},
+  {q:'The minimum flight crew for IFR or night operations shall be two pilots for:',o:['all turbojet aeroplanes and turbo-propeller aeroplanes with a MOPSC of more than 9','all aeroplanes with a MTOM above 5 700 kg','turbojet aeroplanes with more than 19 seats only','all aeroplanes with more than 9 passenger seats'],e:'Turbojetlerde koltuk sayısı fark etmez. Turboproplarda eşik MOPSC > 9.'},
+  {q:'Cabin crew are required on an aeroplane with a MOPSC of more than:',o:['19, when carrying one or more passengers','9, when carrying one or more passengers','19, only when more than 19 passengers are carried','50'],e:'MOPSC > 19 ise, tek yolcu olsa bile kabin ekibi gerekir.'},
+  {q:'An aeroplane has 189 passenger seats on one deck. The minimum number of cabin crew is:',o:['4','3','5','2'],e:'189 / 50 = 3,78 → kesir de sayılır → 4.'},
+  {q:'The minimum age of a cabin crew member is:',o:['18 years','16 years','17 years','21 years'],e:'EU Part-CC: 18 yaş.'},
+  {q:'Total duty periods to which a crew member may be assigned shall not exceed:',o:['60 hours in any 7 consecutive days','50 hours in any 7 consecutive days','190 hours in any 7 consecutive days','100 hours in any 14 consecutive days'],e:'60/7 gün, 110/14 gün, 190/28 gün.'},
+  {q:'Total duty periods shall not exceed ____ in any 28 consecutive days.',o:['190 hours','100 hours','900 hours','60 hours'],e:'190 saat görev / 28 gün. (100 saat ise uçuş süresi limiti.)'},
+  {q:'The maximum basic daily FDP for an acclimatised crew member is:',o:['13 hours','12 hours','14 hours','11 hours'],e:'Temel değer 13 saat; başlangıç saati ve sektör sayısına göre azalır.'},
+  {q:'The maximum daily FDP may be extended by:',o:['up to 1 hour, not more than twice in any 7 consecutive days','up to 2 hours, once in 7 days','up to 1 hour, any number of times','up to 3 hours with commander’s discretion only'],e:'Operatör uzatması: max 1 saat, 7 günde max 2 kez.'},
+  {q:'Minimum rest at home base before an FDP shall be at least as long as the preceding duty period, or:',o:['12 hours, whichever is greater','10 hours, whichever is greater','12 hours, whichever is less','8 hours, whichever is greater'],e:'Home base 12 saat, dışarıda 10 saat; büyük olan geçerli.'},
+  {q:'A crew member completed a 9-hour duty and is away from home base. Minimum rest is:',o:['10 hours','9 hours','12 hours','8 hours'],e:'max(9, 10) = 10 saat.'},
+  {q:'“Night duty” is a duty period encroaching any portion of the period between:',o:['02:00 and 04:59','00:00 and 06:00','02:00 and 05:59','23:00 and 05:00'],e:'02:00–05:59 WOCL’dur; night duty 02:00–04:59.'},
+  {q:'A line check shall be performed every:',o:['12 months','6 months','24 months','3 months'],e:'Line check 12 ay; OPC 6 ay.'},
+  {q:'A pilot upgrading to commander with the same operator shall complete line flying under supervision of at least:',o:['10 sectors','5 sectors','20 sectors','40 hours'],e:'Command course: en az 10 sektör.'},
+  {q:'A crew member shall not consume alcohol less than ____ before reporting for duty.',o:['8 hours','12 hours','24 hours','6 hours'],e:'8 saat kuralı; kan alkol limiti 0,2 ‰.'},
+  {q:'After donating blood, a pilot should not fly for at least:',o:['24 hours','12 hours','48 hours','6 hours'],e:'Kan hacmi ve oksijen taşıma kapasitesi düşer → 24 saat.'},
+  {q:'To be appointed as senior cabin crew member, a person shall have at least:',o:['one year of experience as an operating cabin crew member','three years of experience','six months of experience','500 hours'],e:'1 yıl deneyim + SCCM eğitimi.'}
+ ]
+});
+T.push({
+ id:'fuel', n:3, title:'Yakıt planlama ve yedek meydanlar', sub:'Yakıt bileşenleri, take-off/destination alternate, planlama minimaları, ETOPS, yolcu varken yakıt ikmali',
+ learn:[
+  {h:'Yakıt bir yığındır', b:`<p>Toplam yakıt, alttan üste:</p><table><tr><th>Bileşen</th><th>Ne için?</th></tr><tr><td>Taxi</td><td>Kalkıştan önceki taksi ve APU</td></tr><tr><td>Trip</td><td>Kalkıştan hedefte inişe kadar</td></tr><tr><td>Contingency</td><td>Öngörülemeyen sapmalar: trip’in <b>%5</b>’i (en az hedefte 1500 ft’te 5 dk bekleme)</td></tr><tr><td>Alternate</td><td>Hedefte pas geçme + yedeğe gidip iniş</td></tr><tr><td>Final reserve</td><td>Jet: <b>30 dk</b>, pistonlu: <b>45 dk</b> bekleme, meydanın 1500 ft üstünde, ISA</td></tr><tr><td>Additional</td><td>Tek motor/basınç kaybı senaryosu veya izole meydan için gerekirse</td></tr><tr><td>Extra</td><td>Kaptanın takdiri</td></tr></table><div class="why"><b>Mantık:</b> Final reserve “dokunulmaz”dır. Kullanılacağı öngörülürse MAYDAY FUEL ilan edilir.</div>`},
+  {h:'Take-off alternate', b:`<p>Kalkış meydanına dönüş hava veya başka nedenle mümkün değilse gerekir. Mesafe sınırı:</p><ul><li><b>İki motorlu</b>: tek motorla seyir hızında, durgun havada <b>1 saat</b></li><li><b>Üç-dört motorlu</b>: bir motor arızalı seyir hızında <b>2 saat</b></li></ul><p>Hava ETA ±1 saatte iniş minimalarının üstünde olmalı.</p>`},
+  {h:'Destination alternate gerekmez, eğer…', b:`<ul><li><b>İzole meydan</b>: alternatif yok; bunun yerine ilave yakıt (jet: 2 saat normal seyir, final reserve dahil).</li><li>Ya da hepsi birden: uçuş süresi <b>≤ 6 saat</b> + <b>2 ayrı kullanılabilir pist</b> + ETA ±1 saatte ceiling <b>≥ 2000 ft</b> (veya circling +500 ft) ve görüş <b>≥ 5 km</b>.</li></ul><p><b>İki</b> destination alternate gerekir: hedefin hava durumu ETA ±1 saatte planlama minimalarının altındaysa veya meteoroloji bilgisi yoksa.</p>`},
+  {h:'Planlama minimaları', b:`<p>Yedek meydan için “bir basamak aşağı” mantığı: yedekte kullanacağın yaklaşmanın değil, bir alt kategorinin minimalarını ara.</p><table><tr><th>Yedekteki yaklaşma</th><th>Planlamada aranan</th></tr><tr><td>CAT II / III</td><td>CAT I RVR</td></tr><tr><td>CAT I</td><td>NPA RVR/VIS + ceiling ≥ MDH</td></tr><tr><td>NPA</td><td>NPA RVR/VIS <b>+1000 m</b>, ceiling ≥ MDH <b>+200 ft</b></td></tr><tr><td>Circling</td><td>Circling minimaları</td></tr></table><div class="why"><b>Neden?</b> Yedeğe vardığında ILS bozulmuş olabilir. Bir alt yöntemle de inebilmelisin.</div>`},
+  {h:'ETOPS ve uzak operasyonlar', b:`<ul><li>ETOPS onayı olmayan çift motorlu Performance Class A (≥20 koltuk veya ≥45 360 kg): uygun meydana tek motorla <b>60 dk</b> içinde kalmalı.</li><li>Class B/C çift motorlu: <b>120 dk veya 300 NM</b> (hangisi azsa).</li><li>ETOPS en-route alternate: onaylı diversion süresi ile MEL’den doğan sınırdan <b>kısa olanı</b> içinde.</li><li>ETOPS en-route alternate planlama minimaları: precision → DH+200 ft / RVR+800 m; NPA/circling → MDH+400 ft / VIS+1500 m.</li></ul>`},
+  {h:'Yolcu varken yakıt ikmali', b:`<ul><li><b>Jet A / Jet A-1 (kerosen)</b>: önlemlerle izinli. Çıkışlar ve slide alanları açık, ekip yerinde, uçak-yer haberleşmesi var, sigara yasak ikazı açık.</li><li><b>Jet B (wide-cut) / AVGAS</b>: yolcu binerken, inerken veya içerideyken yapılmaz.</li></ul><div class="why"><b>Neden?</b> Wide-cut yakıtın buharı daha kolay tutuşur.</div>`}
+ ],
+ traps:[
+  'NPA yedek planlamasında “+200 ft / +1000 m” eklenir; ETOPS NPA’da ise “+400 ft / +1500 m”. İki tabloyu karıştırma.',
+  'Take-off alternate süresi motor sayısına bağlı (1 sa / 2 sa) ve <b>bir motor arızalı</b> seyir hızıyla hesaplanır.',
+  'İzole meydan için “ilave yakıt” jet uçakta normal seyirde <mark>2 saat</mark> (final reserve dahil).'
+ ],
+ sort:{title:'Bu yakıt hangi bileşen?', cats:['Taxi','Trip','Contingency','Alternate','Final reserve','Extra'], items:[
+  ['APU ve motor çalıştırmadan kalkışa kadar yakılan yakıt',0,'Taxi fuel.'],
+  ['Kalkıştan hedefte inişe kadar yakılan yakıt',1,'Trip fuel.'],
+  ['Rüzgâr tahminindeki hatayı karşılamak için trip’in %5’i',2,'Contingency: öngörülemeyen sapmalar.'],
+  ['Hedefte pas geçip yedek meydana gitmek için yakıt',3,'Alternate fuel.'],
+  ['Jet uçakta 1500 ft’te 30 dakikalık bekleme yakıtı',4,'Final reserve: dokunulmaz.'],
+  ['Kaptanın hava trafiği yoğunluğu için eklediği yakıt',5,'Extra: kaptanın takdiri.'],
+  ['Pistonlu uçakta 45 dakikalık yakıt',4,'Pistonlu final reserve 45 dk.'],
+  ['ATC’nin beklenmedik rota kısaltması/uzatması için pay',2,'Contingency.']
+ ]},
+ cards:[
+  ['Final reserve (jet)','30 dk, meydan üstü 1500 ft, ISA, bekleme hızında.'],
+  ['Final reserve (piston)','45 dk.'],
+  ['Contingency fuel','Trip’in %5’i; en az hedef üstünde 1500 ft’te 5 dk bekleme.'],
+  ['Take-off alternate (2 motor)','Tek motorla seyirde 1 saat.'],
+  ['Take-off alternate (3-4 motor)','Bir motor arızalı seyirde 2 saat.'],
+  ['Destination alternate gerekmez (2 koşul seti)','İzole meydan, VEYA ≤6 saat + 2 ayrı pist + ETA±1 sa ceiling ≥2000 ft & vis ≥5 km.'],
+  ['İki destination alternate ne zaman?','Hedef hava durumu planlama minimaları altında veya MET bilgisi yok.'],
+  ['İzole meydan ilave yakıt (jet)','Normal seyirde 2 saat (final reserve dahil).'],
+  ['Planlama: yedekte CAT I varsa','NPA RVR + ceiling ≥ MDH.'],
+  ['Planlama: yedekte NPA varsa','NPA +1000 m, MDH +200 ft.'],
+  ['Non-ETOPS çift motor Class A','Uygun meydana 60 dk (tek motorla).'],
+  ['Class B/C çift motor','120 dk veya 300 NM (az olan).'],
+  ['ETOPS planlama (NPA/circling)','MDH +400 ft, vis +1500 m.'],
+  ['Jet B ile yakıt ikmali','Yolcu varken yapılmaz.']
+ ],
+ match:[
+  ['Taxi','Kalkış öncesi yer yakıtı'],['Trip','Kalkıştan hedefe inişe'],['Contingency','Trip’in %5’i'],['Alternate','Pas geçme + yedeğe'],['Final reserve jet','30 dk 1500 ft'],['Extra','Kaptanın takdiri'],['2 motor T/O ALT','1 saat OEI'],['3-4 motor T/O ALT','2 saat OEI'],['Non-ETOPS Class A','60 dk'],['Class B/C ikiz','120 dk / 300 NM'],['İzole meydan','+2 saat yakıt'],['Alternate muafiyeti','≤ 6 saat uçuş']
+ ],
+ qs:[
+  {q:'Final reserve fuel for a turbojet aeroplane is the fuel required to fly for:',o:['30 minutes at holding speed at 1 500 ft above aerodrome elevation in standard conditions','45 minutes at holding speed at 1 500 ft','30 minutes at cruising speed at FL 100','45 minutes at 3 000 ft'],e:'Jet 30 dk; pistonlu 45 dk; 1500 ft, ISA, bekleme hızı.'},
+  {q:'A take-off alternate for a two-engined aeroplane shall be located within a distance equivalent to a flight time of:',o:['1 hour at one-engine-inoperative cruising speed in still air','2 hours at one-engine-inoperative cruising speed','1 hour at normal cruising speed','30 minutes at normal cruising speed'],e:'İkiz 1 saat, 3-4 motorlu 2 saat; hep tek motor arızalı seyir hızında.'},
+  {q:'A take-off alternate for a three- or four-engined aeroplane shall be within:',o:['2 hours at one-engine-inoperative cruising speed','1 hour at all-engines cruising speed','3 hours at one-engine-inoperative cruising speed','1 hour at one-engine-inoperative cruising speed'],e:'Fazla motor = OEI ile daha uzun uçabilir → 2 saat.'},
+  {q:'A take-off alternate aerodrome is required when:',o:['it would not be possible to return to the departure aerodrome for meteorological or performance reasons','the flight is longer than 6 hours','the destination has only one runway','the flight is conducted at night'],e:'Kalkıştan hemen sonra bir sorun olursa inecek yer gerekir.'},
+  {q:'A destination alternate need not be selected if the flight is planned for no more than 6 hours, two separate runways are usable and the weather from 1 hour before to 1 hour after ETA is at least:',o:['ceiling 2 000 ft (or circling height + 500 ft) and visibility 5 km','ceiling 1 000 ft and visibility 3 km','ceiling 1 500 ft and visibility 5 km','ceiling 2 000 ft and visibility 8 km'],e:'2000 ft / 5 km — bu iki rakamı “2-5” diye hatırla.'},
+  {q:'Two destination alternates must be selected when:',o:['the weather at destination is forecast below the applicable planning minima or no meteorological information is available','the flight time exceeds 6 hours','the destination is isolated','a take-off alternate is required'],e:'Hedef belirsizse riski iki yedekle dağıt.'},
+  {q:'For an isolated destination aerodrome, a turbojet aeroplane must carry additional fuel to fly for:',o:['2 hours at normal cruise consumption above the destination, including final reserve','30 minutes holding','1 hour at normal cruise','45 minutes plus 15% of trip time'],e:'Yedek meydan olmadığı için “havada bekleyip hava açılsın” payı.'},
+  {q:'Planning minima for a destination alternate where a CAT I approach is available:',o:['non-precision approach RVR/VIS and ceiling at or above MDH','CAT I RVR','CAT II RVR','circling minima'],e:'Bir basamak aşağı: CAT I → NPA.'},
+  {q:'Planning minima for a destination alternate where only an NPA is available:',o:['NPA RVR/VIS + 1 000 m and ceiling at or above MDH + 200 ft','NPA minima','circling minima','NPA RVR + 500 m and ceiling MDH + 100 ft'],e:'NPA’nın altında basamak yok; marj eklenir.'},
+  {q:'Planning minima for a destination alternate where CAT II/III approaches are available:',o:['CAT I RVR','CAT II RVR','NPA RVR and ceiling at or above MDH','circling minima'],e:'CAT II/III → CAT I.'},
+  {q:'Contingency fuel is normally:',o:['5% of the planned trip fuel','10% of trip fuel','5% of total fuel','30 minutes holding'],e:'Daha düşük oranlar (%3) sadece en-route alternate vb. onaylı yöntemlerle.'},
+  {q:'Without ETOPS approval, a two-engined Performance Class A aeroplane with 20 or more passenger seats shall not be operated further from an adequate aerodrome than:',o:['60 minutes at one-engine-inoperative cruising speed','120 minutes','180 minutes','300 NM'],e:'60 dk kuralı. Class B/C ikiz: 120 dk veya 300 NM.'},
+  {q:'Planning minima for an ETOPS en-route alternate with a non-precision or circling approach:',o:['MDH + 400 ft and visibility + 1 500 m','MDH + 200 ft and visibility + 1 000 m','MDH + 200 ft and RVR + 800 m','DH + 400 ft and RVR + 1 500 m'],e:'ETOPS marjı daha büyük: 400 ft / 1500 m.'},
+  {q:'Refuelling with passengers on board is:',o:['permitted with kerosene (Jet A/A-1) provided precautions are taken, but not with wide-cut fuel','never permitted','permitted with any fuel if the doors are open','permitted only with AVGAS'],e:'Jet B / AVGAS buharı kolay tutuşur → yolcu varken yasak.'},
+  {q:'The fuel to fly from the destination missed approach to the alternate and land is:',o:['alternate fuel','contingency fuel','additional fuel','final reserve fuel'],e:'Alternate fuel; final reserve ayrıca hesaplanır.'}
+ ]
+});
+
+T.push({
+ id:'awo', n:4, title:'Minimalar ve All Weather Ops', sub:'Yaklaşma kategorileri, circling, CAT I/II/III, sistem minimaları, approach ban, LVTO',
+ learn:[
+  {h:'Yaklaşma kategorisi = VAT', b:`<p><b>VAT = 1,3 × VSO</b> (maks. sertifikalı iniş kütlesinde, iniş konfigürasyonunda).</p><table><tr><th>Kat.</th><th>VAT (kt)</th><th>Circling MDH</th><th>Min. VIS</th></tr><tr><td>A</td><td>&lt; 91</td><td>400 ft</td><td>1500 m</td></tr><tr><td>B</td><td>91–120</td><td>500 ft</td><td>1600 m</td></tr><tr><td>C</td><td>121–140</td><td>600 ft</td><td>2400 m</td></tr><tr><td>D</td><td>141–165</td><td>700 ft</td><td>3600 m</td></tr><tr><td>E</td><td>166–210</td><td>—</td><td>—</td></tr></table><div class="why"><b>Mantık:</b> Hızlı uçak circling’de geniş daire çizer → daha yüksek ve daha çok görüş ister. MDH her kategoride 100 ft artar.</div>`},
+  {h:'Precision kategorileri', b:`<table><tr><th>Op.</th><th>DH</th><th>RVR</th></tr><tr><td>CAT I</td><td>≥ 200 ft</td><td>≥ 550 m</td></tr><tr><td>CAT II</td><td>100–200 ft</td><td>≥ 300 m</td></tr><tr><td>CAT IIIA</td><td>&lt; 100 ft</td><td>≥ 200 m</td></tr><tr><td>CAT IIIB</td><td>&lt; 50 ft / DH yok</td><td>≥ 75 m (fail-operational)</td></tr><tr><td>CAT IIIC</td><td>DH yok</td><td>RVR sınırı yok</td></tr></table><p>CAT II/III: operatör onayı (SPA.LVO), eğitimli 2 pilot, meydanda LVP. CAT II DH <b>radyo altimetre</b> ile belirlenir.</p>`},
+  {h:'En düşük sistem minimaları (MDH)', b:`<table><tr><th>Yaklaşma</th><th>Min. DH/MDH</th></tr><tr><td>ILS / MLS / GLS / PAR / LPV</td><td>200 ft</td></tr><tr><td>LOC, VOR/DME, LNAV, SRA (0,5 NM)</td><td>250 ft</td></tr><tr><td>VOR, NDB/DME, SRA (1 NM)</td><td>300 ft</td></tr><tr><td>NDB, VDF, SRA (2 NM)</td><td>350 ft</td></tr></table><div class="why"><b>Mantık:</b> Cihaz ne kadar az hassassa minima o kadar yüksek. DME eklemek bir basamak kazandırır (VOR 300 → VOR/DME 250; NDB 350 → NDB/DME 300).</div>`},
+  {h:'Approach ban', b:`<ul><li>Bildirilen RVR/VIS minimaların altındaysa yaklaşma <b>meydan üstü 1000 ft</b>’in altına (DA/MDA 1000 ft’ten yüksekse final segmentine) devam ettirilemez.</li><li>1000 ft’i geçtikten sonra RVR düşerse DA/MDA’ya kadar devam edilebilir; görsel referans yoksa pas geç.</li><li>Yaklaşmaya <b>başlamak</b> serbesttir; yasak olan belirli noktanın altına inmektir.</li></ul>`},
+  {h:'Kalkış minimaları ve LVTO', b:`<ul><li>LVTO: RVR <b>&lt; 400 m</b> ile kalkış (onay gerekir).</li><li>Pist kenar + centerline ışıkları: A/B/C için <b>150 m</b>, D için <b>200 m</b>.</li><li>Onaylı LVTO + 15 m aralıklı centerline ışıkları: <b>125 m</b>; HUD/onaylı yön kılavuzu ile <b>75 m</b>.</li><li>RVR raporu yoksa kaptan pist boyunca görüşü kendisi belirler.</li><li>LVP: RVR &lt; 400 m veya ceiling &lt; 200 ft civarında meydanda devreye girer.</li></ul>`},
+  {h:'VFR ve Special VFR', b:`<ul><li>VFR: FL100 üstü <b>8 km</b>, altı <b>5 km</b> görüş; buluttan 1500 m yatay, 1000 ft dikey.</li><li>CAT’ta Special VFR: görüş <b>3 km</b>’den azsa başlanmaz, <b>1,5 km</b>’den azsa sürdürülmez.</li><li>Threshold meydan elevasyonundan <b>2 m (7 ft)</b> fazla alçaksa MDH threshold’a göre verilir.</li></ul>`}
+ ],
+ traps:[
+  'NDB MDH: eski JAR bankasında <mark>300 ft</mark>, güncel EASA tablosunda <mark>350 ft</mark>. Şıklarda 350 varsa onu seç.',
+  'CAT II RVR: ICAO eskiden 350 m dedi, güncel <mark>300 m</mark>. Not slaytında 350 görürsen sebebi bu.',
+  'Approach ban “yaklaşmaya başlamayı” değil, 1000 ft altına devam etmeyi yasaklar. VOR/DME yaklaşmasına ceiling ne olursa olsun başlanabilir.'
+ ],
+ sort:{title:'En düşük sistem minimasına göre grupla', cats:['200 ft','250 ft','300 ft','350 ft'], items:[
+  ['ILS',0,'Precision → 200 ft.'],['VOR',2,'VOR tek başına 300 ft.'],['VOR/DME',1,'DME bir basamak kazandırır → 250 ft.'],['NDB',3,'En az hassas → 350 ft (güncel).'],['NDB/DME',2,'NDB + DME → 300 ft.'],['LOC',1,'250 ft.'],['SRA 0,5 NM’de biter',1,'250 ft.'],['SRA 2 NM’de biter',3,'350 ft.'],['VDF',3,'350 ft.'],['GLS / LPV',0,'200 ft.'],['SRA 1 NM’de biter',2,'300 ft.']
+ ]},
+ cards:[
+  ['VAT formülü','1,3 × VSO (maks. iniş kütlesinde).'],
+  ['Kategori sınırları','A <91, B 91–120, C 121–140, D 141–165, E 166–210 kt.'],
+  ['Circling MDH / VIS','A 400/1500 · B 500/1600 · C 600/2400 · D 700/3600.'],
+  ['CAT I','DH ≥ 200 ft, RVR ≥ 550 m.'],
+  ['CAT II','DH 100–200 ft, RVR ≥ 300 m; DH radyo altimetre ile.'],
+  ['CAT IIIA','DH < 100 ft, RVR ≥ 200 m.'],
+  ['CAT IIIB','DH < 50 ft veya yok; RVR ≥ 75 m.'],
+  ['CAT IIIC','DH yok, RVR sınırı yok.'],
+  ['Approach ban noktası','Meydan üstü 1000 ft (veya FAF/final segment).'],
+  ['LVTO tanımı','RVR < 400 m ile kalkış.'],
+  ['LVTO HUD ile','75 m.'],
+  ['Special VFR (CAT)','<3 km başlanmaz, <1,5 km sürdürülmez.'],
+  ['NDB min. MDH','350 ft (eski JAR: 300 ft).'],
+  ['VOR/DME min. MDH','250 ft.']
+ ],
+ match:[
+  ['Kat. A','< 91 kt'],['Kat. B','91–120 kt'],['Kat. C','121–140 kt'],['Kat. D','141–165 kt'],['Circling C','600 ft / 2400 m'],['Circling D','700 ft / 3600 m'],['CAT I','200 ft / 550 m'],['CAT II','100 ft / 300 m'],['CAT IIIA','200 m RVR'],['CAT IIIB','75 m RVR'],['ILS','200 ft'],['VOR/DME','250 ft'],['NDB','350 ft'],['Approach ban','1000 ft']
+ ],
+ qs:[
+  {q:'The aircraft approach category is based on VAT, which is:',o:['1.3 × VSO at the maximum certificated landing mass','1.2 × VS1 at the actual landing mass','1.3 × VS1 at MTOM','VREF + 5 kt'],e:'VAT = 1,3 VSO, maks. sertifikalı iniş kütlesinde. Gerçek kütleye göre değil.'},
+  {q:'An aeroplane has a VAT of 128 kt. Its approach category is:',o:['C','B','D','A'],e:'C = 121–140 kt.'},
+  {q:'Lowest MDH and minimum visibility for a circling approach by a Category C aeroplane:',o:['600 ft and 2 400 m','500 ft and 1 600 m','700 ft and 3 600 m','400 ft and 1 500 m'],e:'A 400/1500, B 500/1600, C 600/2400, D 700/3600.'},
+  {q:'Lowest MDH for a circling approach by a Category D aeroplane:',o:['700 ft','600 ft','500 ft','800 ft'],e:'Her kategori 100 ft ekler: D = 700 ft, 3600 m.'},
+  {q:'Lowest DH and RVR for a CAT I operation:',o:['200 ft and 550 m','100 ft and 300 m','200 ft and 800 m','250 ft and 550 m'],e:'CAT I: 200 ft / 550 m.'},
+  {q:'A CAT II operation is a precision approach with a DH:',o:['below 200 ft but not lower than 100 ft, and RVR not less than 300 m','below 100 ft and RVR not less than 200 m','of 200 ft and RVR 550 m','below 50 ft and RVR 75 m'],e:'CAT II: 100–200 ft, 300 m.'},
+  {q:'In a CAT II operation, the decision height is determined by reference to:',o:['the radio altimeter','the barometric altimeter','the outer marker','DME distance'],e:'Bu kadar alçakta barometrik altimetre hassasiyeti yetmez → radyo altimetre.'},
+  {q:'A CAT IIIB operation with a fail-operational system may be conducted with an RVR not less than:',o:['75 m','200 m','50 m','125 m'],e:'EU tablosu: CAT IIIB 75 m.'},
+  {q:'The lowest MDH for an NDB approach (current EASA table) is:',o:['350 ft','300 ft','250 ft','400 ft'],e:'Eski JAR’da 300 ft yazıyordu; güncel 350 ft.'},
+  {q:'The lowest MDH for a VOR/DME approach is:',o:['250 ft','300 ft','350 ft','200 ft'],e:'DME mesafe bilgisi verir → VOR’dan bir basamak aşağı.'},
+  {q:'If the reported RVR is below the applicable minimum, an instrument approach shall not be continued below:',o:['1 000 ft above the aerodrome or into the final approach segment','the outer marker','500 ft above the aerodrome','the MDA/DA'],e:'Approach ban noktası 1000 ft (DA/MDA 1000 ft’ten yüksekse final segment).'},
+  {q:'After passing 1 000 ft above the aerodrome, the reported RVR falls below minimum. The pilot:',o:['may continue the approach to DA/H or MDA/H','must go around immediately','must climb back to 1 000 ft','may continue below DA/H if the runway is in sight within 100 ft'],e:'Ban noktası geçildiyse DA/MDA’ya kadar devam; görsel referans yoksa pas.'},
+  {q:'Low visibility take-off (LVTO) means a take-off with an RVR less than:',o:['400 m','550 m','800 m','200 m'],e:'LVTO < 400 m.'},
+  {q:'With an approved LVTO and an approved lateral guidance system (e.g. HUD), the lowest take-off RVR is:',o:['75 m','125 m','150 m','200 m'],e:'Kılavuz sistem ile 75 m; centerline ışıkları + LVTO ile 125 m.'},
+  {q:'With runway edge and centreline lights, the minimum take-off RVR for a Category D aeroplane is:',o:['200 m','150 m','125 m','400 m'],e:'A/B/C 150 m, D 200 m.'},
+  {q:'In commercial air transport, a Special VFR flight shall not be commenced when the visibility is less than:',o:['3 km','1.5 km','5 km','800 m'],e:'Başlamak için 3 km; devam için 1,5 km.'},
+  {q:'If no RVR or visibility is reported for the take-off runway:',o:['the commander may take off if he can determine that the visibility along the runway is at or above the minimum','take-off is prohibited','take-off is permitted with 800 m ground visibility','the tower must estimate the RVR'],e:'Kaptan pist boyunca görüşü kendisi belirleyebilir.'}
+ ]
+});
+T.push({
+ id:'equip', n:5, title:'Uçak ekipmanı ve oksijen', sub:'Yangın söndürücü, ilk yardım, balta, megafon, kayıt cihazları, can yeleği/sal, oksijen gereksinimleri',
+ learn:[
+  {h:'Eşik mantığı: 5 700 kg ve koltuk sayısı', b:`<p>Çoğu ekipman kuralı iki eşikten birine bağlı: <b>MCTOM &gt; 5 700 kg</b> veya bir <b>MOPSC</b> değeri.</p><table><tr><th>Ekipman</th><th>Ne zaman?</th></tr><tr><td>Crash axe / crowbar</td><td>&gt; 5 700 kg veya &gt; 9 koltuk: 1 (kokpit); &gt; 200 koltuk: +1 (arka galley)</td></tr><tr><td>TAWS (GPWS)</td><td>Türbinli, &gt; 5 700 kg veya &gt; 9 koltuk</td></tr><tr><td>ACAS II</td><td>Türbinli, &gt; 5 700 kg veya &gt; 19 koltuk</td></tr><tr><td>Hava radarı</td><td>Basınçlı uçaklar; basınçsız &gt; 5 700 kg veya &gt; 9 koltuk</td></tr><tr><td>PBE (15 dk)</td><td>Basınçlı veya &gt; 5 700 kg veya &gt; 19 koltuk</td></tr><tr><td>Silecek</td><td>&gt; 5 700 kg</td></tr><tr><td>PA sistemi</td><td>&gt; 19 koltuk</td></tr><tr><td>Crew interphone</td><td>&gt; 15 000 kg veya &gt; 19 koltuk</td></tr><tr><td>FDM programı</td><td>&gt; 27 000 kg</td></tr></table>`},
+  {h:'Söndürücü ve ilk yardım tablosu', b:`<table><tr><th>Koltuk</th><th>El söndürücü</th><th>İlk yardım</th></tr><tr><td>7–30</td><td>1</td><td>1 (0–100)</td></tr><tr><td>31–60</td><td>2</td><td>1</td></tr><tr><td>61–200</td><td>3</td><td>1–2</td></tr><tr><td>201–300</td><td>4</td><td>3</td></tr><tr><td>301–400</td><td>5</td><td>4</td></tr><tr><td>401–500</td><td>6</td><td>5</td></tr><tr><td>501–600</td><td>7</td><td>6</td></tr><tr><td>601+</td><td>8</td><td>6</td></tr></table><p>İlk yardım: her 100 koltuk için 1 (0–100: 1, 101–200: 2… 501+: 6). Kokpitte ayrıca 1 söndürücü. 61+ koltukta en az 2 söndürücü Halon (eşdeğeri).</p><div class="why"><b>Hafıza:</b> 200’den sonra söndürücü her 100 koltukta +1, ilk yardım baştan beri her 100’de +1.</div>`},
+  {h:'Kayıt cihazları ve diğerleri', b:`<ul><li>FDR <b>25 saat</b>, CVR <b>2 saat</b>. Uçak kendi gücüyle hareket etmeden <b>önce</b> başlar, artık hareket edemez olunca durur.</li><li>Standby attitude indicator: <b>30 dk</b> bağımsız güç.</li><li>ELT: <b>121,5 ve 406 MHz</b> aynı anda.</li><li>Yedek sigorta: her değerden <b>%10 veya 3</b> (büyük olan).</li><li>Megafon: 61–99 koltuk 1, 100+ koltuk 2.</li><li>Tahliye: yolcular <b>90 saniyede</b>, çıkışların <b>%50</b>’si kullanılarak.</li><li>Slide: kapı eşiği yerden <b>1,83 m (6 ft)</b> yüksekse.</li><li>Acil aydınlatma: en az <b>10 dk</b>.</li></ul>`},
+  {h:'Su üstü uçuş', b:`<ul><li><b>Can yeleği</b>: kıyıdan <b>50 NM</b> uzağa gidiliyorsa veya kalkış/yaklaşma yolu suya inişi olası kılıyorsa, herkese.</li><li><b>Can salı</b>: iniş yapılabilecek kıyıdan <b>120 dk veya 400 NM</b> (hangisi azsa) uzak uçuşlarda.</li><li>Sal kapasitesi: <b>en büyük sal kaybedilse bile</b> kalan sallar (aşırı yük kapasitesiyle) herkesi almalı.</li><li>SAR’ın zor olduğu bölgeler: işaret araçları, survival ELT, hayatta kalma ekipmanı.</li></ul>`},
+  {h:'Oksijen: basınçlı uçak', b:`<table><tr><th>Kimin için</th><th>Gereksinim</th></tr><tr><td>Uçuş ekibi</td><td>Kabin irtifası 13 000 ft üstünde tüm süre; 10 000–13 000 ft’te ilk 30 dk’dan sonra. En az 30 dk (≤25 000 ft sertifikalı) / <b>2 saat</b> (&gt;25 000 ft)</td></tr><tr><td>Yolcuların %100’ü</td><td>15 000 ft üstünde tüm süre, en az 10 dk</td></tr><tr><td>Yolcuların %30’u</td><td>14 000–15 000 ft</td></tr><tr><td>Yolcuların %10’u</td><td>10 000–14 000 ft, ilk 30 dk’dan sonra</td></tr></table><ul><li>FL250 üstü: uçuş ekibi için <b>quick-donning</b> maske; maske sayısı koltuk sayısından <b>%10 fazla</b>.</li><li>İlk yardım oksijeni: kabin 8 000 ft üstü, yolcuların <b>%2</b>’si (en az 1).</li></ul>`},
+  {h:'Oksijen: basınçsız uçak', b:`<table><tr><th>Kimin için</th><th>Gereksinim</th></tr><tr><td>Uçuş ekibi</td><td>10 000 ft üstünde tüm süre</td></tr><tr><td>Kabin ekibi</td><td>13 000 ft üstü + 10 000–13 000 ft’te 30 dk’yı aşan süre</td></tr><tr><td>Yolcuların %100’ü</td><td>13 000 ft üstü</td></tr><tr><td>Yolcuların %10’u</td><td>10 000–13 000 ft’te 30 dk’dan sonra</td></tr></table><div class="why"><b>Fizyoloji:</b> FL400’de bilinçli kalma süresi (TUC) ≈ 12–18 sn. Basınç kaybında ilk iş <b>maske</b>.</div>`}
+ ],
+ traps:[
+  'Maske sayısı soruları: <b>koltuk sayısı + %10</b>. 200 koltuk → 220; 180 koltuk → 198. Yolcu sayısı değil, koltuk!',
+  'Sal sorusu: 60 kişi, 30’luk sallar → 2 değil <mark>3</mark> sal. En büyük sal kaybedilince kalanlar herkesi almalı.',
+  'Basınçlı uçakta yolcu eşikleri 10/14/15 bin ft; basınçsızda 10/13 bin ft. İkisini ayrı tablolar olarak düşün.'
+ ],
+ cards:[
+  ['Söndürücü: 61–200 koltuk','3 adet (en az 2’si Halon eşdeğeri).'],
+  ['Söndürücü: 201–300 koltuk','4 adet.'],
+  ['İlk yardım çantası kuralı','Her 100 koltuk başına 1 (501+: 6).'],
+  ['Crash axe','>5700 kg veya >9 koltuk: 1; >200 koltuk: 2.'],
+  ['Megafon','61–99 koltuk: 1; 100+: 2.'],
+  ['ACAS II eşiği','Türbinli, >5700 kg veya >19 koltuk.'],
+  ['TAWS eşiği','Türbinli, >5700 kg veya >9 koltuk.'],
+  ['PBE süresi','15 dk.'],
+  ['ELT frekansları','121,5 ve 406 MHz.'],
+  ['Tahliye demonstrasyonu','90 sn, çıkışların %50’si.'],
+  ['Slide gereken eşik yüksekliği','1,83 m (6 ft).'],
+  ['Can salı mesafesi','120 dk veya 400 NM (az olan).'],
+  ['Can yeleği mesafesi','Kıyıdan 50 NM.'],
+  ['FL250 üstü maske sayısı','Koltuk + %10.'],
+  ['Uçuş ekibi oksijeni (>25 000 ft sertifikalı)','En az 2 saat.'],
+  ['Yolcu %100 oksijen (basınçlı)','15 000 ft üstü, en az 10 dk.'],
+  ['İlk yardım oksijeni','Kabin >8000 ft; yolcuların %2’si, en az 1.']
+ ],
+ match:[
+  ['7–30 koltuk','1 söndürücü'],['31–60 koltuk','2 söndürücü'],['61–200 koltuk','3 söndürücü'],['201–300 koltuk','4 söndürücü'],['FDR','25 saat'],['CVR','2 saat'],['Standby horizon','30 dk'],['PBE','15 dk'],['Acil aydınlatma','10 dk'],['Tahliye','90 saniye'],['Can salı','120 dk / 400 NM'],['Can yeleği','50 NM'],['Quick-donning','FL250 üstü'],['İlk yardım O₂','%2 yolcu']
+ ],
+ qs:[
+  {q:'An aeroplane has 180 passenger seats. The minimum number of hand fire extinguishers in the passenger compartment is:',o:['3','2','4','5'],e:'61–200 koltuk → 3.'},
+  {q:'An aeroplane has 250 passenger seats. The minimum number of hand fire extinguishers in the passenger compartment is:',o:['4','3','5','6'],e:'201–300 → 4.'},
+  {q:'An aeroplane has 320 passenger seats. The minimum number of first-aid kits is:',o:['4','3','5','2'],e:'Her 100 koltuk için 1: 301–400 → 4.'},
+  {q:'A crash axe or crowbar shall be carried on the flight deck of aeroplanes with a MCTOM exceeding 5 700 kg or a MOPSC of more than 9. An additional one is required when MOPSC exceeds:',o:['200','100','150','300'],e:'200 koltuk üstü ikinci balta arka galley’de.'},
+  {q:'ACAS II is required for turbine-powered aeroplanes with a MCTOM of more than 5 700 kg or a MOPSC of more than:',o:['19','9','30','60'],e:'ACAS II: 5700 kg veya 19 koltuk. TAWS: 5700 kg veya 9 koltuk.'},
+  {q:'A public address system is required on aeroplanes with a MOPSC of more than:',o:['19','9','30','60'],e:'Kabin ekibi gerektiren eşik de 19 → PA da 19.'},
+  {q:'The flight recorders must start automatically to record:',o:['prior to the aeroplane being capable of moving under its own power, and stop after it is no longer capable','at take-off power application','when the aeroplane becomes airborne','when the first engine is started and stop at touchdown'],e:'Taksi olayları da kaydedilmeli.'},
+  {q:'An ELT must be capable of transmitting simultaneously on:',o:['121.5 MHz and 406 MHz','121.5 MHz and 243 MHz','243 MHz and 406 MHz','123.45 MHz and 406 MHz'],e:'406 uydu (COSPAS-SARSAT), 121,5 homing için.'},
+  {q:'Escape slides are required at passenger emergency exits where the sill height is more than:',o:['1.83 m (6 ft) above the ground','1.5 m (5 ft)','2 m (6.5 ft)','3 m (10 ft)'],e:'6 ft eşiği.'},
+  {q:'The emergency evacuation demonstration requires full evacuation within:',o:['90 seconds using 50% of the exits','60 seconds using all exits','90 seconds using all exits','120 seconds using 50% of the exits'],e:'90 sn, çıkışların yarısı.'},
+  {q:'Life rafts are required on flights over water at a distance from land suitable for emergency landing greater than:',o:['120 minutes at cruising speed or 400 NM, whichever is the lesser','60 minutes or 200 NM, whichever is the lesser','50 NM','120 minutes or 400 NM, whichever is greater'],e:'Az olanı seç: 120 dk veya 400 NM.'},
+  {q:'60 persons are on board. Life rafts with a rated capacity of 30 persons each are available. The minimum number of rafts to be carried is:',o:['3','2','4','1'],e:'En büyük sal kaybedilince kalanlar herkesi almalı: 2 sal yetmez → 3.'},
+  {q:'A pressurised aeroplane operated above FL 250 has 200 passenger seats. The total number of oxygen dispensing units in the cabin must be at least:',o:['220','200','210','240'],e:'Koltuk + %10 = 220.'},
+  {q:'In a pressurised aeroplane, supplemental oxygen for 100% of passengers is required for the entire flight time at cabin pressure altitudes above:',o:['15 000 ft, but not less than 10 minutes','13 000 ft','14 000 ft','10 000 ft after 30 minutes'],e:'Basınçlı: 15 000 ft → %100; 14–15k → %30; 10–14k (30 dk sonrası) → %10.'},
+  {q:'In a pressurised aeroplane, oxygen for 10% of passengers is required at cabin altitudes between 10 000 ft and 14 000 ft:',o:['for the entire flight time after the first 30 minutes','for 30 minutes','for the entire flight time','for 10 minutes'],e:'İlk 30 dk tolerans tanınır, sonrası %10 yolcu.'},
+  {q:'In an unpressurised aeroplane, the flight crew shall be supplied with oxygen for the entire flight time above:',o:['10 000 ft','13 000 ft','12 000 ft','15 000 ft'],e:'Basınçsızda uçuş ekibi 10 000 ft üstünde sürekli.'},
+  {q:'Flight crew of pressurised aeroplanes operated above 25 000 ft must have:',o:['quick-donning masks','full-face masks only','continuous-flow masks','no additional requirement'],e:'Hızlı basınç kaybında TUC çok kısa.'},
+  {q:'For an aeroplane certificated to fly above 25 000 ft, the minimum flight crew oxygen supply is:',o:['2 hours','30 minutes','1 hour','10 minutes'],e:'≤25 000 ft sertifikalı: 30 dk; üstü: 2 saat.'},
+  {q:'First-aid oxygen (undiluted) shall be carried for:',o:['2% of the passengers, but not less than one person','10% of the passengers','all cabin crew members','5% of the passengers'],e:'Kabin >8000 ft’e çıkan basınç kaybı sonrası tıbbi kullanım.'}
+ ]
+});
+
+T.push({
+ id:'nav', n:6, title:'Kutup seyrüseferi ve gyro', sub:'Grid seyrüsefer, konverjans, earth rate, transport wander, INS track hatası',
+ learn:[
+  {h:'Neden grid?', b:`<p>Kutup yakınında meridyenler hızla birleşir. Doğrusal bir rotada <b>true track</b> sürekli değişir, manyetik pusula ise yatay alan zayıfladığı için güvenilmez olur (yaklaşık 6 µT altı). Çözüm: haritanın üstüne paralel çizgilerden bir <b>grid</b> koymak. Grid kuzeyi Greenwich meridyenine paraleldir.</p>`},
+  {h:'Grid formülü (kuzey yarımküre)', b:`<p><b>Grid = True + konverjans</b> (batı boylam) / <b>Grid = True − konverjans</b> (doğu boylam).</p><p>Konverjans = boylam × konverjans faktörü (n). Polar stereografik haritada n = 1; Lambert’te n = sin(standart paralel).</p><p>Güney yarımkürede işaretler tersine döner.</p><div class="why"><b>Hafıza:</b> “Longitude <b>west</b>, grid is <b>best</b> (büyük); longitude <b>east</b>, grid is <b>least</b> (küçük).”</div><p>Manyetik ile: <b>Grivation = Grid − Magnetic</b> = variation + konverjans.</p>`},
+  {h:'Gyro: earth rate (astronomic precession)', b:`<ul><li>Gyro uzayda sabittir, Dünya altında döner. Görünen sapma = <b>15° × sin(enlem) / saat</b>.</li><li>Kuzey yarımkürede gyro ekseni <b>saat yönünde</b> (sağa) kayıyor görünür; göstergedeki heading <b>azalır</b>. Güneyde tersi.</li><li>Ekvatorda 0, kutupta 15°/saat. Yerde dururken de vardır.</li><li><b>Latitude nut</b> bu etkiyi düzeltir; ayarlandığı enlemden farklı enlemde fark kalır.</li></ul>`},
+  {h:'Transport wander', b:`<ul><li>Uçak doğu-batı yönünde hareket edince yeni meridyenin yönü farklıdır.</li><li>Miktar = <b>Δboylam × sin(ortalama enlem)</b>.</li><li>Earth rate’e göre düzeltilmiş bir gyro heading’i sabit tutmak <b>büyük daire</b> rotası verir; rhumb line (sabit true track) için transport wander kadar düzeltme gerekir.</li></ul>`},
+  {h:'INS track hatası', b:`<ul><li><b>TKE (Track angle error) = TK − DTK</b>. Pozitif ise uçak istenen rotanın <b>sağına</b> gidiyor.</li><li>XTK: istenen rotadan yanal sapma (L/R).</li></ul><div class="why"><b>Örnek:</b> DTK 090, TK 095 → TKE 5R. Düzeltmek için sola dön.</div>`}
+ ],
+ traps:[
+  'Earth rate formülünde <b>sin</b> var, cos değil. 30°N: 15 × 0,5 = 7,5°/saat; 60°N: ≈13°/saat.',
+  'Güney yarımküre soruları “ters işaret” tuzağıdır. Önce kuzeyde çöz, sonra işareti çevir.',
+  'Grid datum her zaman Greenwich değildir; soruda başka bir referans meridyen verilirse konverjans o meridyene göre ölçülür.'
+ ],
+ cards:[
+  ['Earth rate formülü','15° × sin(enlem) / saat.'],
+  ['Earth rate yönü (NH)','Gyro saat yönünde kayar görünür; heading okuması azalır.'],
+  ['Earth rate ekvatorda','0°/saat.'],
+  ['Earth rate kutupta','15°/saat.'],
+  ['Transport wander','Δboylam × sin(ortalama enlem).'],
+  ['Düzeltilmiş gyro heading’i sabit tutmak','Büyük daire rotası verir.'],
+  ['Grid formülü (NH, batı boylam)','Grid = True + boylam × n.'],
+  ['Grid formülü (NH, doğu boylam)','Grid = True − boylam × n.'],
+  ['Grivation','Grid − Magnetic = variation + konverjans.'],
+  ['Polar stereografik n değeri','1.'],
+  ['Manyetik pusula kullanılamaz','Yatay alan ≈ 6 µT altında.'],
+  ['TKE pozitif','Uçak istenen rotanın sağında; TK > DTK.']
+ ],
+ match:[
+  ['Earth rate','15·sin(lat)'],['Transport wander','Δlong·sin(lat)'],['Ekvatorda drift','0°/saat'],['Kutupta drift','15°/saat'],['Grid, batı boylam','True + konv.'],['Grid, doğu boylam','True − konv.'],['Grivation','Var + konv.'],['Sabit gyro HDG','Büyük daire'],['TKE','TK − DTK'],['Zayıf yatay alan','Pusula güvenilmez']
+ ],
+ qs:[
+  {q:'The apparent drift of a directional gyro due to earth rotation (astronomic precession) is:',o:['15° × sin(latitude) per hour','15° × cos(latitude) per hour','15° × tan(latitude) per hour','15° per hour at all latitudes'],e:'Dünya dönüş vektörünün yerel düşey bileşeni sin(enlem) ile orantılı.'},
+  {q:'A DG is uncorrected for earth rate. At 30°N, stationary on the ground, the apparent wander per hour is:',o:['7.5°','15°','13°','0°'],e:'15 × sin30 = 7,5°.'},
+  {q:'In the northern hemisphere, the apparent wander due to earth rotation causes the gyro spin axis to drift:',o:['clockwise (to the right), heading readings decrease','anticlockwise, heading readings increase','clockwise, heading readings increase','not at all when the aircraft is stationary'],e:'Dünya kuzeyden bakınca saat yönü tersine döner → gyro göreli olarak saat yönünde.'},
+  {q:'Astronomic precession of a gyro is maximum:',o:['at the poles','at the equator','at 45° latitude','in the tropics'],e:'sin90 = 1 → 15°/saat.'},
+  {q:'Transport wander is calculated as:',o:['change of longitude × sin(mean latitude)','change of latitude × sin(longitude)','change of longitude × cos(mean latitude)','15° × sin(latitude) × flight time'],e:'Meridyen konverjansı ile aynı formül.'},
+  {q:'If a gyro corrected for earth rate is kept on a constant heading, the aircraft follows (no wind):',o:['a great circle','a rhumb line','a parallel of latitude','a grid line only in the southern hemisphere'],e:'Gyro uzaya sabit → düz bir yol, yani büyük daire.'},
+  {q:'Northern hemisphere, polar stereographic chart, grid datum Greenwich. Position 040°W, true track 270°. Grid track is:',o:['310°','230°','270°','050°'],e:'Batı boylam → Grid = True + 40 = 310°.'},
+  {q:'Northern hemisphere, polar stereographic chart, grid datum Greenwich. Position 060°E, true track 100°. Grid track is:',o:['040°','160°','100°','280°'],e:'Doğu boylam → Grid = True − 60 = 040°.'},
+  {q:'Grivation is:',o:['the angle between grid north and magnetic north','the angle between true north and grid north only','the angle between true north and magnetic north','the change of variation with time'],e:'Grivation = variation + konverjans (grid ↔ manyetik).'},
+  {q:'Near the magnetic poles, the magnetic compass becomes unreliable mainly because:',o:['the horizontal component of the earth’s magnetic field becomes too weak','the vertical component becomes zero','variation is zero','deviation becomes too large to compensate'],e:'Pusula yatay bileşenle çalışır; ≈6 µT altında yön göstermez.'},
+  {q:'An INS shows DTK 090° and TK 096°. The track angle error is:',o:['6° right','6° left','0°','186°'],e:'TKE = TK − DTK = +6 → sağ.'}
+ ]
+});
+T.push({
+ id:'nat', n:7, title:'NAT HLA (MNPS) ve okyanus operasyonu', sub:'Sınırlar, OTS, LRNS, raporlama, SLOP, olağan dışı durumlar, hava sapması',
+ learn:[
+  {h:'NAT HLA nerede?', b:`<ul><li>Dikey: <b>FL285 – FL420</b>.</li><li>Yatay: <b>27°N – Kuzey Kutbu</b>; Shanwick, Gander, Reykjavik, Santa Maria, New York Oceanic East (bir kısmı) bölgeleri.</li><li>Onay: Part-SPA (eski adı MNPS). Onaysız uçak bu blok dışında (≤ FL280 veya ATC izniyle tırmanış/alçalış için geçiş).</li><li>Belgeler: ICAO <b>Doc 7030</b> (bölgesel prosedürler) ve NAT Doc 007.</li></ul>`},
+  {h:'Seyrüsefer ve ayrım', b:`<ul><li>Genel kural: <b>2 bağımsız LRNS</b>. Bazı kısa rotalar (ör. T9 Tango) için 1 LRNS yeterli.</li><li>Yanal ayrım (eski standart): <b>60 NM</b>.</li><li>Dikey: RVSM, FL290–410 arasında <b>1000 ft</b>.</li><li>Boylamsal: aynı Mach sayısında <b>10 dk</b> (<b>Mach number technique</b>); öndeki daha hızlıysa 5 dk’ya kadar.</li><li>Altimetreler giriş öncesi ±200 ft içinde uyuşmalı; ≥ <b>300 ft</b> irtifa sapması raporlanır.</li></ul>`},
+  {h:'Organised Track System (OTS)', b:`<table><tr><th></th><th>Gündüz sistemi</th><th>Gece sistemi</th></tr><tr><td>Yön</td><td>Batıya (Avrupa → Amerika)</td><td>Doğuya (Amerika → Avrupa)</td></tr><tr><td>Yayınlayan</td><td>Shanwick</td><td>Gander</td></tr><tr><td>30°W’de geçerli</td><td>11:30–19:00 UTC</td><td>01:00–08:00 UTC</td></tr></table><p>Arada <b>changeover</b> dönemleri: 08:01–11:29 ve 19:01–00:59 UTC. Uçuş planında rota “NAT” + track harfi (ör. NATC).</p><div class="why"><b>Mantık:</b> Avrupa’dan Amerika’ya sabah-öğlen kalkılır, Amerika’dan Avrupa’ya gece uçulur (jet stream’den yararlanarak).</div>`},
+  {h:'Raporlama ve haberleşme', b:`<ul><li>Okyanus izni (oceanic clearance) <b>zorunlu</b>; girişten önce alınır.</li><li>Pozisyon raporu: 70°N güneyinde her <b>10°</b> boylamda, kuzeyinde her <b>20°</b>.</li><li>Sonraki noktanın tahmini <b>≥ 3 dk</b> değişirse revize edilir.</li><li>SELCAL kontrolü girişten önce/girişte. HF: 2,8–18 MHz.</li><li>Pilotlar arası: <b>123,45 MHz</b>; acil: 121,5.</li><li>Girişten 30 dk sonra transponder <b>2000</b> (eski kural).</li></ul>`},
+  {h:'SLOP', b:`<p><b>Strategic Lateral Offset Procedure</b>: centreline’da veya centreline’ın <b>sağına 1 ya da 2 NM</b>. Sola offset yok. Amaç: çok hassas GNSS’in uçakları tam aynı çizgiye koymasını önleyip çarpışma riskini dağıtmak.</p>`},
+  {h:'Olağan dışı durumlar (contingency)', b:`<p><b>Güncel (PANS-ATM)</b>:</p><ol><li>Track’ten en az <b>30°</b> dönerek <b>5 NM</b> offset kur.</li><li>Mümkünse FL290 altına in; değilse kullanılan seviyelerden <b>500 ft</b> farklı seviyeye geç.</li><li>121,5 ve 123,45’te yayın yap, ışıkları aç, ATC’ye bildir.</li></ol><p><b>Eski NAT (JAR sorularında)</b>: 90° dönüş, <b>30 NM</b> offset; FL410 ve altında ±500 ft; FL410’da tırmanırsa 1000, inerse 500 ft; FL410 üstünde ±1000 ft.</p>`},
+  {h:'Hava sapması (weather deviation)', b:`<ul><li>5 NM’den fazla sapma gerekirse ve izin alınamıyorsa:</li><li><b>Kuzeye</b> sapıyorsan <b>300 ft in</b>, <b>güneye</b> sapıyorsan <b>300 ft tırman</b>.</li></ul><div class="why"><b>Kuralın kaynağı:</b> Doğuya giderken sola (kuzeye) sapma → in; batıya giderken sağa (yine kuzeye) sapma → in. NAT’ta sonuç hep “kuzey = in”.</div>`}
+ ],
+ traps:[
+  'Contingency: eski JAR şıklarında <mark>90° / 30 NM</mark>, güncel kuralda <mark>30° / 5 NM</mark>. Soru hangi rakamları sunuyorsa ona göre seç.',
+  'Gündüz track’leri <b>batıya</b> (Shanwick), gece track’leri <b>doğuya</b> (Gander). “Day = West” diye ezberle.',
+  'Son LRNS da arızalanırsa ATC’ye bildir ve talimat bekle. İki LRNS arızası + ATC yok → 121,5’te yayın, ±500 ft seviye değişikliği düşün.'
+ ],
+ cards:[
+  ['NAT HLA dikey sınırları','FL285 – FL420.'],
+  ['NAT HLA yatay sınırları','27°N – Kuzey Kutbu.'],
+  ['Gerekli seyrüsefer sistemi','2 bağımsız LRNS (bazı rotalarda 1).'],
+  ['Boylamsal ayrım (aynı Mach)','10 dk.'],
+  ['Gündüz OTS','Batıya; Shanwick yayınlar; 30°W’de 11:30–19:00 UTC.'],
+  ['Gece OTS','Doğuya; Gander yayınlar; 30°W’de 01:00–08:00 UTC.'],
+  ['Pozisyon raporu aralığı','70°N güneyi her 10° boylam; kuzeyi her 20°.'],
+  ['Revize tahmin eşiği','≥ 3 dk.'],
+  ['Pilotlar arası frekans','123,45 MHz.'],
+  ['SLOP','Centreline veya sağa 1–2 NM.'],
+  ['Contingency (güncel)','≥30° dönüş, 5 NM offset; FL290 altına in ya da ±500 ft.'],
+  ['Contingency (eski)','90° dönüş, 30 NM offset.'],
+  ['Hava sapması: kuzeye','300 ft in.'],
+  ['Hava sapması: güneye','300 ft tırman.'],
+  ['Raporlanacak irtifa sapması','≥ 300 ft.']
+ ],
+ match:[
+  ['FL285–FL420','Dikey sınır'],['27°N','Güney sınırı'],['Shanwick','Gündüz/batı track'],['Gander','Gece/doğu track'],['123,45 MHz','Pilotlar arası'],['10 dk','Aynı Mach ayrımı'],['60 NM','Yanal ayrım (eski)'],['3 dk','Tahmin revizyonu'],['300 ft','Hava sapması seviye farkı'],['5 NM','Güncel contingency offset'],['30 NM','Eski contingency offset'],['Doc 7030','Bölgesel prosedürler']
+ ],
+ qs:[
+  {q:'The vertical limits of the NAT HLA (formerly MNPS airspace) are:',o:['FL285 to FL420','FL290 to FL410','FL275 to FL400','FL250 to FL450'],e:'FL285–FL420. RVSM bandı (FL290–410) ile karıştırma.'},
+  {q:'The southern boundary of the NAT HLA is:',o:['27°N','30°N','45°N','20°N'],e:'27°N’den kutba kadar.'},
+  {q:'For unrestricted operation in the NAT HLA an aircraft must normally be equipped with:',o:['two fully serviceable independent Long Range Navigation Systems','one LRNS and one VOR','one INS','three IRS units'],e:'2 bağımsız LRNS; T9 gibi belirli rotalarda 1 LRNS.'},
+  {q:'The daytime (westbound) organised track system is published by:',o:['Shanwick','Gander','New York','Reykjavik'],e:'Avrupa çıkışlı batı trafiği → Shanwick.'},
+  {q:'The night-time (eastbound) OTS is valid at 30°W between:',o:['0100 and 0800 UTC','1130 and 1900 UTC','0800 and 1130 UTC','1900 and 0100 UTC'],e:'Gece doğuya: 01–08 UTC. Gündüz batıya: 11:30–19 UTC.'},
+  {q:'In the NAT region, the longitudinal separation between aircraft flying at the same Mach number on the same track is:',o:['10 minutes','15 minutes','5 minutes','20 minutes'],e:'Mach number technique ile 10 dk.'},
+  {q:'South of 70°N, position reports on a predominantly east–west flight are made at each:',o:['10° of longitude','20° of longitude','5° of longitude','30 minutes'],e:'70°N kuzeyinde meridyenler sıklaştığı için 20°.'},
+  {q:'A revised estimate must be passed to ATC if the estimate for the next reporting point is in error by:',o:['3 minutes or more','5 minutes or more','2 minutes or more','10 minutes or more'],e:'Banka cevabı: 3 dk.'},
+  {q:'The air-to-air VHF frequency used in the NAT region is:',o:['123.45 MHz','121.5 MHz','131.8 MHz','122.8 MHz'],e:'123,45 pilotlar arası; 121,5 acil.'},
+  {q:'Under SLOP, an aircraft may fly:',o:['on the centreline or 1 or 2 NM right of centreline','1 or 2 NM left or right','up to 5 NM right','only on the centreline'],e:'Sola offset yok: karşı yönden gelen trafikle ayrım.'},
+  {q:'An aircraft deviating more than 5 NM to the north of its track for weather without ATC clearance should:',o:['descend 300 ft','climb 300 ft','descend 500 ft','maintain level'],e:'NAT’ta kuzey = in, güney = tırman.'},
+  {q:'An aircraft deviating to the south of track for weather without clearance should:',o:['climb 300 ft','descend 300 ft','climb 1 000 ft','descend 500 ft'],e:'Güney = tırman.'},
+  {q:'Under current contingency procedures, an aircraft unable to continue in accordance with its clearance should initially turn at least:',o:['30° to establish a 5 NM offset','90° to establish a 30 NM offset','45° to establish a 15 NM offset','180°'],e:'Güncel: 30° / 5 NM. Eski JAR: 90° / 30 NM.'},
+  {q:'(Older NAT procedure) Having offset 30 NM, an aircraft at FL410 or below should:',o:['climb or descend 500 ft','climb or descend 1 000 ft','descend 2 000 ft','maintain its flight level'],e:'FL410 ve altı ±500 ft; FL410 üstü ±1000 ft.'},
+  {q:'An oceanic clearance for flight in the NAT HLA is:',o:['mandatory and must be obtained before entry','required only on OTS tracks','optional when flying random routes','issued automatically by the domestic controller'],e:'Okyanus izni zorunludur.'},
+  {q:'An altitude deviation that must be reported to ATC in RVSM airspace is one of:',o:['300 ft or more','200 ft or more','500 ft or more','100 ft or more'],e:'Altimetre karşılaştırması 200 ft, raporlanacak sapma 300 ft.'},
+  {q:'The regional supplementary procedures for the NAT region are published in ICAO:',o:['Doc 7030','Doc 4444','Doc 8168','Doc 9284'],e:'Doc 4444 PANS-ATM, 8168 PANS-OPS, 9284 DG Technical Instructions.'}
+ ]
+});
+
+T.push({
+ id:'env', n:8, title:'Hava tehlikeleri ve pist koşulları', sub:'Buzlanma, windshear, wake turbulence, kontamine pist, hydroplaning, kuş çarpması',
+ learn:[
+  {h:'Buzlanma: temiz uçak kavramı', b:`<ul><li>Kanat, kuyruk ve kumanda yüzeylerinde buz/kar/kırağı varken kalkış yapılmaz. Gövdede ince kırağı kabul edilebilir.</li><li>Kirlenme etkisi: stall hızı ↑, kaldırma ↓, sürükleme ↑, kalkış mesafesi ↑, tırmanış gradyanı ↓.</li><li><b>Holdover time (HOT)</b>: iki adımlı işlemde <b>ikinci adımın (anti-icing) başında</b>, tek adımlıda uygulama başında başlar.</li><li>En kısa HOT: <b>freezing rain</b>; en uzun: <b>frost</b>.</li><li>HOT aşılırsa → yeniden de-icing + anti-icing.</li><li>Anti-icing kodu: sıvı tipi / karışım oranı / başlama saati (ör. “Type II/75/1430”).</li><li>Type I: koyulaştırılmamış, kısa HOT. Type II/IV: koyulaştırılmış, uzun HOT, kalkışta akıp gitmesi için yeterli hız gerekir.</li></ul>`},
+  {h:'Windshear: rüzgâr değişince ne olur?', b:`<p>Uçağın ataleti yere göre hızını korur, havaya göre hız (IAS) anlık değişir:</p><ul><li><b>Karşı rüzgâr artarsa</b> → IAS ↑, uçak kaldırmayla <b>süzülüş yolunun üstüne</b> çıkar.</li><li><b>Karşı rüzgâr azalır / kuyruk rüzgârı artarsa</b> → IAS ↓, uçak <b>yolun altına</b> düşer. En tehlikelisi.</li></ul><p><b>Microburst</b>: çap &lt; 4 km, ömrü 1–5 dk. 40 kt karşı rüzgârdan 40 kt kuyruk rüzgârına = 80 kt kesme.</p><p><b>Kurtarma</b>: TOGA, pitch’i stick shaker’a kadar artır, konfigürasyonu değiştirme, hızı kovalama.</p>`},
+  {h:'Wake turbulence', b:`<ul><li>Kategoriler (MTOM): <b>L ≤ 7 000 kg</b>, <b>M</b> 7 000–136 000, <b>H ≥ 136 000 kg</b>.</li><li>Vorteks rotasyonda başlar, burun tekerleği yere değince biter.</li><li>En güçlüsü: <b>ağır, temiz konfigürasyon, yavaş</b>.</li><li>Vorteksler alçalır (≈ 400–500 ft/dk) ve dışa yayılır; <b>hafif yan rüzgâr</b> (1–5 kt) rüzgâr üstü vorteksi pistte tutar → en tehlikeli durum.</li><li>Arkadan inerken: ağır uçağın teker koyduğu noktanın <b>ötesine</b> in. Kalkışta: onun rotasyon noktasından <b>önce</b> kalk ve üstünde kal.</li><li>Paralel pistler 760 m’den yakınsa tek pist sayılır.</li></ul>`},
+  {h:'Wake ayrım minimaları', b:`<table><tr><th>Önde</th><th>Arkada</th><th>Radar</th><th>Zaman (yaklaşma)</th></tr><tr><td>H</td><td>H</td><td>4 NM</td><td>—</td></tr><tr><td>H</td><td>M</td><td>5 NM</td><td>2 dk</td></tr><tr><td>H</td><td>L</td><td>6 NM</td><td>3 dk</td></tr><tr><td>M</td><td>L</td><td>5 NM</td><td>3 dk</td></tr></table><p>Kalkış: L/M ağırın arkasından <b>2 dk</b>; pistin ortasından (intermediate) kalkışta <b>3 dk</b>.</p>`},
+  {h:'Pist yüzeyi ve hydroplaning', b:`<ul><li><b>Wet</b>: 3 mm’ye kadar su. <b>Contaminated</b>: pist alanının <b>%25</b>’inden fazlası 3 mm’den derin su/slush/kar veya buz.</li><li>Islak pist iniş mesafesi = kuru × <b>1,15</b>. Kuru pistte jet için gerekli mesafe = iniş mesafesi / 0,6.</li><li><b>Dinamik hydroplaning hızı: V (kt) = 9 × √P (psi)</b>. 1 bar = 14,5 psi.</li><li><b>Viscous</b> hydroplaning: ince su filmi, pürüzsüz/lastik kaplı yüzey (touchdown bölgesi).</li><li><b>Reverted rubber</b>: kilitli teker, buhar.</li><li>SNOWTAM (eski) frenleme katsayısı: ≥0,40 good; 0,39–0,36 medium/good; 0,35–0,30 medium; 0,29–0,26 medium/poor; ≤0,25 poor.</li></ul>`},
+  {h:'Kuş çarpması', b:`<ul><li>Çarpmaların çoğu alçak irtifada (&lt; 500 m / 3 000 ft), kalkış ve yaklaşmada.</li><li>Tehlike görülürse ATS’ye <b>hemen</b> bildir; hasar varsa yazılı rapor.</li><li>ICAO veri tabanı: <b>IBIS</b>.</li><li>Uzun çim kuşları <b>caydırır</b> (yırtıcıyı göremezler); çöplükler <b>çeker</b>. En etkili kovma yöntemi: kayıtlı <b>distress call</b> sesleri.</li></ul>`}
+ ],
+ traps:[
+  'HOT “de-icing başladığında” değil, <b>anti-icing (2. adım) başladığında</b> başlar.',
+  'Windshear’da “IAS artıyor” görmek her zaman iyi haber değildir: sonra gelen kuyruk rüzgârı bölümü için hazırlık yap (microburst’ün ilk evresi).',
+  'Hydroplaning hesabında basıncı bar verirlerse önce psi’ye çevir: bar × 14,5.'
+ ],
+ sort:{title:'Bu rüzgâr değişimi performansı artırır mı, azaltır mı?', cats:['Performans artar (IAS ↑, yolun üstü)','Performans azalır (IAS ↓, yolun altı)'], items:[
+  ['Yaklaşmada karşı rüzgâr 10 kt’tan 30 kt’a çıkıyor',0,'Karşı rüzgâr artışı → IAS ↑.'],
+  ['Yaklaşmada karşı rüzgâr 30 kt’tan 5 kt’a düşüyor',1,'Karşı rüzgâr kaybı → IAS ↓.'],
+  ['Kalkıştan sonra kuyruk rüzgârı artıyor',1,'Kuyruk rüzgârı artışı → IAS ↓.'],
+  ['Microburst’e girerken ilk karşılaşılan outflow',0,'İlk bölüm karşı rüzgâr: önce performans artar.'],
+  ['Microburst’ten çıkarken',1,'Son bölüm kuyruk rüzgârı + aşağı akış.'],
+  ['Kuyruk rüzgârı azalıp sakin hale geliyor',0,'Kuyruk rüzgârı kaybı = karşı rüzgâr kazanmak gibi.'],
+  ['İnversiyon altına inerken güçlü karşı rüzgârın kesilmesi',1,'Karşı rüzgâr kaybı.']
+ ]},
+ cards:[
+  ['HOT ne zaman başlar?','Anti-icing (2. adım) uygulamasının başında.'],
+  ['En kısa HOT','Freezing rain.'],
+  ['En uzun HOT','Frost.'],
+  ['HOT aşıldı','Yeniden de-icing + anti-icing.'],
+  ['Anti-icing kodu','Sıvı tipi / karışım / başlama saati.'],
+  ['Karşı rüzgâr artışı','IAS ↑, yolun üstü.'],
+  ['Karşı rüzgâr kaybı','IAS ↓, yolun altı.'],
+  ['Microburst boyutu/süresi','< 4 km, 1–5 dk.'],
+  ['Windshear kurtarma','TOGA, pitch stick shaker’a, konfigürasyon sabit.'],
+  ['Wake kategorileri','L ≤ 7 t, M, H ≥ 136 t.'],
+  ['En güçlü vorteks','Ağır, temiz, yavaş.'],
+  ['En tehlikeli rüzgâr (wake)','Hafif yan rüzgâr: vorteks pistte kalır.'],
+  ['H arkasında L (radar)','6 NM.'],
+  ['Hydroplaning formülü','V(kt) = 9√P(psi).'],
+  ['Contaminated pist','>%25 alan, >3 mm.'],
+  ['Islak pist iniş mesafesi','Kuru × 1,15.'],
+  ['Kuşları caydıran','Uzun çim, distress call sesleri.']
+ ],
+ match:[
+  ['Freezing rain','En kısa HOT'],['Frost','En uzun HOT'],['Type I sıvı','Koyulaştırılmamış'],['Type IV sıvı','Uzun HOT'],['H → H','4 NM'],['H → M','5 NM'],['H → L','6 NM'],['M → L','5 NM'],['L kategori','≤ 7 000 kg'],['H kategori','≥ 136 000 kg'],['9√P','Hydroplaning hızı'],['1,15','Islak pist faktörü'],['IBIS','Kuş çarpma veri tabanı'],['%25 / 3 mm','Contaminated']
+ ],
+ qs:[
+  {q:'In a two-step de-icing/anti-icing procedure, the holdover time begins:',o:['at the start of the second (anti-icing) step','at the start of the first (de-icing) step','at the end of the second step','when the aircraft starts to taxi'],e:'HOT koruma süresidir; koruma anti-icing sıvısıyla başlar.'},
+  {q:'Holdover times are shortest in:',o:['freezing rain','frost','snow','freezing fog'],e:'Sıvı su sürekli seyreltir → en kısa. En uzun: frost.'},
+  {q:'If the holdover time has been exceeded before take-off:',o:['the aircraft must be de-iced and anti-iced again','take-off is permitted if the wings look clean from the cabin','the commander may extend it by 15 minutes','only the tail needs to be treated'],e:'HOT aşıldıysa yeniden işlem.'},
+  {q:'Contamination of the wings with ice or frost will:',o:['increase stall speed and take-off distance and reduce climb gradient','reduce stall speed','have no effect if the de-icing fluid is still on','increase lift but increase drag'],e:'Profil bozulur: CLmax ↓ → VS ↑.'},
+  {q:'On the approach, a sudden increase in headwind will initially cause:',o:['an increase in IAS and the aircraft to go above the glide path','a decrease in IAS and the aircraft to go below the glide path','an increase in IAS and the aircraft to go below the glide path','no change in IAS'],e:'Atalet: yer hızı aynı kalır, hava hızı artar → fazla kaldırma.'},
+  {q:'On the approach, a sudden decrease in headwind will initially cause:',o:['a decrease in IAS and the aircraft to go below the glide path','an increase in IAS and the aircraft to go above the glide path','a decrease in IAS and the aircraft to go above the glide path','an increase in ground speed only'],e:'Performans azaltan kesme: en tehlikeli.'},
+  {q:'A typical microburst has a horizontal extent of:',o:['less than 4 km and lasts 1 to 5 minutes','10 to 20 km and lasts 30 minutes','about 1 NM and lasts 10 seconds','more than 10 km and lasts several hours'],e:'Küçük ve kısa ömürlü: <4 km, 1–5 dk.'},
+  {q:'The recommended windshear recovery technique is:',o:['apply maximum thrust, increase pitch towards stick shaker, do not change configuration','reduce pitch to regain speed and retract the gear','extend flaps fully and apply maximum thrust','maintain glide path at all costs'],e:'Yükseklik hızdan önemlidir; konfigürasyon değişikliği geçici kaldırma kaybı yaratır.'},
+  {q:'Wake turbulence category H (heavy) includes aircraft with MTOM of:',o:['136 000 kg or more','7 000 kg or more','100 000 kg or more','5 700 kg or more'],e:'L ≤ 7 t, M arası, H ≥ 136 t.'},
+  {q:'Wake vortices are most dangerous when generated by an aircraft that is:',o:['heavy, clean and slow','light, dirty and fast','heavy, dirty and fast','light, clean and slow'],e:'Vorteks şiddeti ağırlıkla ↑, hızla ↓, flap’ler dağıtır.'},
+  {q:'The wind condition most likely to keep a wake vortex over the runway is:',o:['a light crosswind of about 3 to 5 kt','a strong crosswind of 20 kt','a strong headwind','calm wind with strong turbulence'],e:'Hafif yan rüzgâr rüzgâr üstü vorteksin dışa yayılmasını dengeler.'},
+  {q:'When landing behind a heavy aircraft, you should:',o:['stay above its flight path and land beyond its touchdown point','stay below its flight path and land before its touchdown point','land on the same point','stay below and land beyond'],e:'Vorteksler alçalır → üstte kal; teker koyduğu yerden sonra vorteks yok.'},
+  {q:'Radar wake separation for a LIGHT aircraft behind a HEAVY on approach:',o:['6 NM','5 NM','4 NM','3 NM'],e:'H-H 4, H-M 5, H-L 6, M-L 5.'},
+  {q:'A light or medium aircraft taking off from an intermediate part of the runway behind a heavy aircraft requires a separation of:',o:['3 minutes','2 minutes','1 minute','4 minutes'],e:'Tam pist başından 2 dk; ortadan kalkışta vorteks ile karşılaşma riski ↑ → 3 dk.'},
+  {q:'Tyre pressure is 200 psi. The minimum dynamic hydroplaning speed is approximately:',o:['127 kt','90 kt','180 kt','200 kt'],e:'9 × √200 = 9 × 14,14 ≈ 127 kt.'},
+  {q:'Tyre pressure is 9 bar. The dynamic hydroplaning speed is approximately:',o:['103 kt','27 kt','81 kt','130 kt'],e:'9 × 14,5 = 130,5 psi; √130,5 ≈ 11,4; × 9 ≈ 103 kt.'},
+  {q:'Viscous hydroplaning is most likely:',o:['on a smooth or rubber-contaminated surface with a thin film of water, e.g. touchdown zones','with deep standing water only','with a locked wheel generating steam','on grooved runways'],e:'İnce film + kaygan yüzey.'},
+  {q:'A runway is “contaminated” when more than ____ of the surface area is covered by water or slush deeper than 3 mm.',o:['25%','10%','50%','75%'],e:'%25 / 3 mm.'},
+  {q:'The required landing distance on a wet runway is the dry-runway required distance multiplied by:',o:['1.15','1.67','1.43','1.25'],e:'%15 fazla.'},
+  {q:'Which measure is effective in reducing bird concentrations on an aerodrome?',o:['keeping the grass long','keeping the grass short','creating ponds','placing refuse tips near the aerodrome'],e:'Uzun çimde kuşlar yırtıcıları göremez, rahatsız olur.'},
+  {q:'A bird strike hazard observed in flight should be reported:',o:['immediately to the ATS unit','in writing after landing only','to the operator within 72 hours only','to ICAO directly'],e:'Diğer uçakları uyarmak için hemen ATS’ye.'}
+ ]
+});
+T.push({
+ id:'emer', n:9, title:'Acil durumlar, DG, güvenlik ve gürültü', sub:'Yangın sınıfları, duman, basınç kaybı, tehlikeli madde, yasa dışı müdahale, gürültü azaltma, suya iniş',
+ learn:[
+  {h:'Yangın sınıfları ve söndürücüler', b:`<table><tr><th>Sınıf</th><th>Yanan</th><th>Kullan</th></tr><tr><td>A</td><td>Katı: kâğıt, kumaş, ahşap</td><td>Su, Halon</td></tr><tr><td>B</td><td>Yanıcı sıvı: yakıt, yağ</td><td>Halon, CO₂, kuru toz (su <b>yok</b>)</td></tr><tr><td>C</td><td>Elektrik (notlar) / gaz (EU)</td><td>Halon, CO₂ (su <b>yok</b>)</td></tr><tr><td>D</td><td>Metal: magnezyum, teker jantı</td><td>Özel kuru toz</td></tr></table><ul><li>Su yalnızca <b>A sınıfı</b> için.</li><li>Yerde motor egzozunda (tailpipe) yangın → motoru yakıtsız <b>dry crank</b> et.</li><li>Kargo yangını → o bölmenin <b>ventilasyonunu kapat</b>, söndür.</li><li>Teker/fren yangını → kuru toz. Sıcak frenlere <b>önden veya arkadan</b> yaklaş, yandan asla (jant aks hattında patlar). Takoz koyup park frenini bırak.</li><li>PED lityum pil yangını → Halon, ardından soğutmak için su/alkolsüz sıvı.</li></ul>`},
+  {h:'Duman ve basınç kaybı', b:`<ul><li>Kokpitte duman: ilk iş <b>oksijen maskesi + duman gözlüğü</b>, %100.</li><li><b>Hızlı dekompresyon</b>: patlama sesi, sis/buğu (yoğuşma), sıcaklık ve basınçta ani düşüş, toz.</li><li><b>Yavaş dekompresyon</b>: sızıntı veya basınçlandırma arızası; kulak rahatsızlığı, 10 000 ft kabin irtifası uyarısı.</li><li>İlk iş her zaman <b>maske</b>, sonra acil alçalma.</li><li>Yolcu maskeleri kabin irtifası 15 000 ft’e varmadan düşer.</li><li>TUC: FL400 ≈ 12–18 sn; FL250 ≈ 3–5 dk.</li></ul>`},
+  {h:'Tehlikeli maddeler (DG)', b:`<ul><li>Kaynak: <b>Annex 18</b> + <b>ICAO Technical Instructions (Doc 9284)</b>.</li><li>Sınıflandırma, ambalaj, etiket ve shipper’s declaration: <b>gönderici (shipper)</b> sorumlu.</li><li>Operatör DG taşıyacaksa AOC’de <b>onay</b> (SPA.DG) gerekir.</li><li>Kaptana yazılı bilgi: <b>NOTOC</b>.</li><li>Hasarlı/sızdıran paket yüklenmez; yüklenmişse çıkarılır.</li><li>DG kaza/olay ilk raporu <b>72 saat</b> içinde.</li><li>Belgeler <b>İngilizce</b> (+ menşe devlet dili).</li><li>Yolcu üzerinde: bir küçük paket kibrit veya bir çakmak.</li></ul><table><tr><th>Sınıf</th><th>Madde</th></tr><tr><td>1</td><td>Patlayıcı</td></tr><tr><td>2</td><td>Gaz</td></tr><tr><td>3</td><td>Yanıcı sıvı</td></tr><tr><td>4</td><td>Yanıcı katı</td></tr><tr><td>5</td><td>Oksitleyici / organik peroksit</td></tr><tr><td>6</td><td>Zehirli / bulaşıcı</td></tr><tr><td>7</td><td>Radyoaktif</td></tr><tr><td>8</td><td>Aşındırıcı</td></tr><tr><td>9</td><td>Diğer</td></tr></table>`},
+  {h:'Yasa dışı müdahale', b:`<ul><li>Transponder <b>7500</b>.</li><li>Kaptan raporu: yerel otoriteye ve operatör devletinin otoritesine.</li><li>Uçağın indiği devlet; tescil devletini, operatör devletini ve ICAO’yu bilgilendirir.</li><li>Kokpit kapısı: 19’dan fazla koltukta kilitlenebilir; 60’tan fazla koltuk veya 45,5 t üstünde güçlendirilmiş kapı.</li></ul>`},
+  {h:'Gürültü azaltma (NADP)', b:`<ul><li><b>NADP 1 (close-in)</b>: meydana yakın yerleşimi korur. ≥ 800 ft’te güç azaltılır, V2+10–20 kt ile <b>3000 ft</b>’e tırmanılır, sonra hızlanılır.</li><li><b>NADP 2 (distant)</b>: uzaktaki yerleşimi korur. ≥ 800 ft’te hızlanma ve flap toplama başlar.</li><li>Hiçbiri <b>800 ft</b> altında başlamaz. Operatör tip başına en fazla iki prosedür belirler. Emniyet her zaman önce.</li><li>Gürültü nedeniyle tercihli pist kullanılmaz: yan rüzgâr &gt; <b>15 kt</b>, kuyruk rüzgârı &gt; <b>5 kt</b>, pist kontamine.</li><li>Ters itme (reverse) gürültü için yasaklanamaz (emniyet).</li><li>Bilgi AIP <b>AD 2.21</b>’de.</li></ul>`},
+  {h:'Suya iniş ve yakıt boşaltma', b:`<ul><li>Can yelekleri <b>uçaktan çıkarken / dışarıda</b> şişirilir (içeride şişirilirse kapıdan çıkışı engeller, su dolarsa yukarı sıkıştırır).</li><li>Tahliye uçak <b>tamamen durduktan</b> sonra başlar.</li><li>Yakıt boşaltma sistemi uçağı <b>15 dk</b> içinde maksimum iniş kütlesine indirebilmeli.</li><li>Boşaltma tercihen <b>6 000 ft</b> üstünde, düz uçuşta, yerleşim dışında.</li></ul>`},
+  {h:'Seyir ışıkları', b:`<ul><li>Sol kanat: <b>kırmızı</b>, 110°.</li><li>Sağ kanat: <b>yeşil</b>, 110°.</li><li>Kuyruk: <b>beyaz</b>, 140° (70° sağa + 70° sola).</li></ul><div class="why"><b>Toplam:</b> 110 + 110 + 140 = 360°. Karşıdaki uçağın hem kırmızısını hem yeşilini görüyorsan burnu sana dönük.</div>`}
+ ],
+ traps:[
+  'C sınıfı yangın: kurs notlarında “elektrik” (Amerikan sınıflaması), EU’da “gaz”. Soru hangi tanımı kullanıyor, şıklardan anla.',
+  'DG’de sorumluluk ayrımı: paketleme/etiket <b>shipper</b>; kabul kontrolü, yükleme ve NOTOC <b>operatör</b>.',
+  'NADP 1 = <b>close-in</b> (yakın). Sınavda “close-in noise” görürsen 1, “distant” görürsen 2.'
+ ],
+ sort:{title:'Hangi yangın sınıfı?', cats:['A — katı','B — sıvı','C — elektrik/gaz','D — metal'], items:[
+  ['Tuvalet çöp kutusunda kâğıt havlu',0,'Katı yanıcı → A. Su kullanılabilir.'],
+  ['Yerde dökülmüş jet yakıtı',1,'Yanıcı sıvı → B. Su yok.'],
+  ['Galley fırın kablolaması',2,'Elektrik → C (Amerikan sınıflaması). Önce elektriği kes.'],
+  ['Magnezyum teker jantı',3,'Metal → D. Özel kuru toz.'],
+  ['Koltuk minderi',0,'Katı → A.'],
+  ['Hidrolik sıvısı',1,'Sıvı → B.'],
+  ['Yemek yağı',1,'Sıvı → B.'],
+  ['Kabin içinde bir battaniye',0,'Katı → A.']
+ ]},
+ cards:[
+  ['Su hangi yangında?','Sadece A sınıfı (katı).'],
+  ['Tailpipe yangını (yerde)','Dry crank: motoru yakıtsız çevir.'],
+  ['Kargo yangını','Ventilasyonu kapat, Halon ile söndür.'],
+  ['Sıcak frene yaklaşma','Önden veya arkadan; yandan asla.'],
+  ['Kokpitte duman: ilk iş','Maske + gözlük, %100 oksijen.'],
+  ['Hızlı dekompresyon belirtileri','Patlama, sis, sıcaklık/basınç düşüşü, toz.'],
+  ['DG kaynak belgeleri','Annex 18 + Doc 9284 Technical Instructions.'],
+  ['DG sınıflandırma sorumlusu','Gönderici (shipper).'],
+  ['NOTOC','Kaptana DG ve özel yük bildirimi.'],
+  ['DG olay ilk raporu','72 saat.'],
+  ['Yasa dışı müdahale kodu','7500.'],
+  ['NADP 1','Close-in: 800 ft’te güç azalt, V2+10–20 ile 3000 ft.'],
+  ['NADP 2','Distant: 800 ft’te hızlan, flap topla.'],
+  ['Tercihli pist kullanılmaz','Yan rüzgâr >15 kt, kuyruk >5 kt, kontamine.'],
+  ['Can yeleği ne zaman şişirilir?','Uçaktan çıkarken.'],
+  ['Yakıt boşaltma süresi','15 dk içinde MLM’ye.'],
+  ['Seyir ışıkları','Sol kırmızı 110°, sağ yeşil 110°, kuyruk beyaz 140°.']
+ ],
+ match:[
+  ['A sınıfı','Katı'],['B sınıfı','Yanıcı sıvı'],['D sınıfı','Metal'],['DG sınıf 1','Patlayıcı'],['DG sınıf 3','Yanıcı sıvı'],['DG sınıf 7','Radyoaktif'],['DG sınıf 8','Aşındırıcı'],['7500','Yasa dışı müdahale'],['Doc 9284','DG Technical Instructions'],['NADP 1','Close-in'],['NADP 2','Distant'],['AD 2.21','Gürültü prosedürleri'],['Kırmızı ışık','Sol, 110°'],['Beyaz ışık','Kuyruk, 140°']
+ ],
+ qs:[
+  {q:'Water extinguishers should be used only on:',o:['class A fires (solid combustible materials)','electrical fires','flammable liquid fires','all types of fire'],e:'Su elektriği iletir ve yanan sıvıyı yayar.'},
+  {q:'A fire involving flammable liquids is a class:',o:['B fire','A fire','C fire','D fire'],e:'B = liquids.'},
+  {q:'An engine tailpipe fire occurs on the ground during start. The correct action is to:',o:['dry crank (motor) the engine with fuel and ignition off','discharge the engine fire extinguisher immediately','increase power to blow out the fire','evacuate the aircraft immediately'],e:'Hava akımıyla birikmiş yakıtı ve alevi dışarı at.'},
+  {q:'In case of a cargo compartment fire, the crew should:',o:['shut off the ventilation to the affected compartment and discharge the extinguishing agent','increase ventilation to remove smoke','depressurise the aircraft immediately','open the cargo door'],e:'Oksijeni kes, Halon konsantrasyonu düşmesin.'},
+  {q:'Personnel should approach an aircraft with overheated brakes:',o:['from the front or the rear, never from the side','from the side, in line with the axle','only from the side of the landing gear','at any angle if wearing protective clothing'],e:'Teker patlarsa parçalar aks hattında yana fırlar.'},
+  {q:'The first action of the flight crew when smoke appears in the cockpit is to:',o:['don oxygen masks and smoke goggles','start an emergency descent','open the cockpit window','switch off all electrical power'],e:'Kendini koru, sonra sorunu çöz.'},
+  {q:'Signs of a rapid decompression include:',o:['a loud noise, mist in the cabin and a drop in temperature','a slow increase in cabin altitude only','ear discomfort only','an increase in cabin temperature'],e:'Ani basınç düşüşü → adyabatik soğuma → yoğuşma (sis).'},
+  {q:'The time of useful consciousness at FL400 after a rapid decompression is approximately:',o:['12 to 18 seconds','3 to 5 minutes','1 to 2 minutes','30 to 60 seconds'],e:'FL350 ≈ 30–60 sn; FL250 ≈ 3–5 dk.'},
+  {q:'The detailed instructions for the safe transport of dangerous goods by air are contained in:',o:['the ICAO Technical Instructions (Doc 9284)','ICAO Doc 4444','ICAO Doc 7030','Annex 17'],e:'Annex 18 genel, Doc 9284 ayrıntı.'},
+  {q:'Responsibility for correct classification, packing, marking and labelling of dangerous goods lies with the:',o:['shipper','operator','commander','handling agent'],e:'Gönderici; operatör kabul kontrolü yapar.'},
+  {q:'A package of dangerous goods found to be damaged or leaking:',o:['must not be loaded, or must be removed if already loaded','may be loaded if wrapped in plastic','may be loaded in the cargo compartment only','may be loaded with the commander’s approval'],e:'Hasarlı DG asla uçmaz.'},
+  {q:'The commander must be informed of dangerous goods on board by means of:',o:['written information (NOTOC)','the load sheet only','a verbal briefing from the handling agent','the flight plan'],e:'Notification to Captain.'},
+  {q:'A dangerous goods accident or incident must be initially reported within:',o:['72 hours','24 hours','48 hours','10 days'],e:'Notlardaki değer 72 saat.'},
+  {q:'Class 7 dangerous goods are:',o:['radioactive material','corrosives','explosives','toxic substances'],e:'1 patlayıcı, 3 yanıcı sıvı, 7 radyoaktif, 8 aşındırıcı.'},
+  {q:'A passenger may carry on his/her person:',o:['one small packet of safety matches or one lighter','any number of lighters in checked baggage','strike-anywhere matches','a lighter fuel refill'],e:'Kişi üzerinde bir kibrit paketi veya bir çakmak.'},
+  {q:'The SSR code for unlawful interference is:',o:['7500','7600','7700','2000'],e:'75 hijack, 76 radyo arızası, 77 acil durum.'},
+  {q:'After an act of unlawful interference, the commander shall submit a report to:',o:['the local authority and the authority of the State of the operator','ICAO only','the State of registry only','the airport police only'],e:'Hem olay yeri otoritesi hem operatör devleti.'},
+  {q:'The noise abatement departure procedure designed to protect areas close to the aerodrome is:',o:['NADP 1','NADP 2','NADP 3','the distant procedure'],e:'NADP 1 = close-in; 3000 ft’e kadar V2+10–20.'},
+  {q:'Noise abatement procedures must not require thrust reduction or configuration changes below:',o:['800 ft above aerodrome elevation','1 500 ft','500 ft','3 000 ft'],e:'800 ft alt sınır.'},
+  {q:'A runway should not be nominated as preferential for noise abatement purposes when the crosswind component (including gusts) exceeds:',o:['15 kt','10 kt','20 kt','25 kt'],e:'Yan rüzgâr 15 kt, kuyruk rüzgârı 5 kt.'},
+  {q:'In a ditching, life jackets should be inflated:',o:['when leaving the aircraft','as soon as the ditching is announced','before touchdown','once inside the life raft'],e:'İçeride şişen yelek çıkışı engeller; su dolarsa kişiyi tavana iter.'},
+  {q:'A fuel jettison system must allow jettisoning down to the maximum landing mass within:',o:['15 minutes','10 minutes','30 minutes','5 minutes'],e:'CS-25 gereği 15 dk.'},
+  {q:'The white navigation (tail) light covers an arc of:',o:['140°','110°','70°','180°'],e:'Kırmızı/yeşil 110°, beyaz 140° = 360°.'}
+ ]
+});
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LET = 'ABCDEF';
+
+/* ---------- storage ---------- */
+const KEY = 'atpl070-ops-v1';
+let S = { best:{}, wrong:{}, done:{}, exam:null };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- question index ---------- */
+const ALLQ = [];
+T.forEach(t => t.qs.forEach((q, i) => { q.id = t.id + '-' + i; q.tid = t.id; ALLQ.push(q); }));
+const TBY = Object.fromEntries(T.map(t => [t.id, t]));
+
+/* ---------- theme ---------- */
+const themeBtn = $('#theme');
+let theme = 'auto';
+try { theme = localStorage.getItem(KEY + '-theme') || 'auto'; } catch (e) {}
+const applyTheme = () => { document.documentElement.dataset.theme = theme; };
+applyTheme();
+themeBtn.onclick = () => {
+  const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  theme = dark ? 'light' : 'dark'; applyTheme();
+  try { localStorage.setItem(KEY + '-theme', theme); } catch (e) {}
+};
+$('#home').onclick = () => go('');
+
+/* ---------- router ---------- */
+function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
+window.addEventListener('hashchange', route);
+function route() {
+  const h = location.hash.slice(1).split('/');
+  window.scrollTo(0, 0);
+  if (h[0] === 't' && TBY[h[1]]) return topicView(TBY[h[1]], h[2] || 'learn');
+  if (h[0] === 'exam') return examView();
+  if (h[0] === 'review') return reviewView();
+  homeView();
+}
+
+/* ---------- home ---------- */
+function homeView() {
+  const answered = Object.keys(S.done).length;
+  const wrongN = Object.keys(S.wrong).length;
+  const bests = T.map(t => S.best[t.id] || 0);
+  const avg = Math.round(bests.reduce((a, b) => a + b, 0) / T.length);
+  app.innerHTML = `
+  <section class="hero">
+    <h1>Operasyonel Prosedürler: anla, sonra ezberle</h1>
+    <p>Notların ve 070 soru bankası 9 konuya ayrıldı. Bankada tekrar eden sorular birleştirildi. Her konuda önce mantığını gör, araçlarla rakamları dene, kartlar ve eşleştirmeyle pekiştir, sonra quiz çöz. En sonda tüm konulardan karışık bir genel sınav var.</p>
+    <div class="stats">
+      <div class="stat"><b class="num">${ALLQ.length}</b><span>soru</span></div>
+      <div class="stat"><b class="num">${answered}</b><span>en az bir kez çözüldü</span></div>
+      <div class="stat"><b class="num">${avg}%</b><span>konu ortalaması</span></div>
+      <div class="stat"><b class="num">${wrongN}</b><span>tekrar listesinde</span></div>
+    </div>
+  </section>
+  <div class="grid">
+    ${T.map(t => { const b = S.best[t.id]; return `
+      <button class="tcard" data-go="t/${t.id}/learn">
+        <span class="tn">Konu ${t.n}</span>
+        <h3>${t.title}</h3>
+        <p>${t.sub}</p>
+        <div class="bar"><i style="width:${b || 0}%"></i></div>
+        <div class="tmeta"><span>${t.qs.length} soru · ${t.cards.length} kart</span><span>${b != null ? 'En iyi: ' + b + '%' : 'Başlanmadı'}</span></div>
+      </button>`; }).join('')}
+  </div>
+  <div class="section-h"><h2>Bitirirken</h2><span>Konuları çalıştıktan sonra</span></div>
+  <div class="grid">
+    <button class="tcard exam" data-go="exam">
+      <span class="tn">Genel sınav</span>
+      <h3>40 soruluk karışık deneme</h3>
+      <p>Tüm konulardan rastgele seçilir; sonuçta hangi konuda zayıf olduğun gösterilir.</p>
+      <div class="tmeta"><span>${S.exam ? 'Son sonuç: ' + S.exam + '%' : 'Henüz girilmedi'}</span><span>≈ 40 dk</span></div>
+    </button>
+    <button class="tcard" data-go="review">
+      <span class="tn">Tekrar listesi</span>
+      <h3>Yanlış yaptıklarım</h3>
+      <p>Yanlış cevapladığın sorular burada birikir. Doğru cevaplayınca listeden düşer.</p>
+      <div class="tmeta"><span>${wrongN} soru</span><span></span></div>
+    </button>
+  </div>`;
+  $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+}
+
+/* ---------- topic ---------- */
+function topicView(t, tab) {
+  const tabs = [['learn', 'Anla'], ['tools', 'Araçlar'], ['cards', 'Kartlar', t.cards.length], ['match', 'Eşleştir']];
+  if (t.sort) tabs.push(['sort', 'Sınıflandır', t.sort.items.length]);
+  tabs.push(['quiz', 'Quiz', t.qs.length]);
+  if (!tabs.some(x => x[0] === tab)) tab = 'learn';
+  const idx = T.indexOf(t);
+  app.innerHTML = `
+  <div class="crumb"><button data-go="">← Tüm konular</button><span>/ Konu ${t.n}</span></div>
+  <div class="thead"><div><h1>${t.title}</h1><p>${t.sub}</p></div></div>
+  <div class="tabs" role="tablist">${tabs.map(([k, l, n]) => `<button class="tab" role="tab" aria-selected="${k === tab}" data-go="t/${t.id}/${k}">${l}${n ? `<small>${n}</small>` : ''}</button>`).join('')}</div>
+  <div id="pane"></div>
+  <div class="pager">${pager()}</div>`;
+  function pager() {
+    const ti = tabs.findIndex(x => x[0] === tab), prevTab = tabs[ti - 1], nextTab = tabs[ti + 1];
+    let left = '<span></span>', right;
+    if (prevTab) left = `<button class="btn" data-go="t/${t.id}/${prevTab[0]}">← ${prevTab[1]}</button>`;
+    else if (idx > 0) left = `<button class="btn" data-go="t/${T[idx - 1].id}/quiz">← Önceki konu: ${T[idx - 1].title}</button>`;
+    if (nextTab) right = `<button class="btn primary" data-go="t/${t.id}/${nextTab[0]}">${nextTab[1]} →</button>`;
+    else if (idx < T.length - 1) right = `<button class="btn primary" data-go="t/${T[idx + 1].id}/learn">Sonraki konu: ${T[idx + 1].title} →</button>`;
+    else right = `<button class="btn primary" data-go="exam">Genel sınava geç →</button>`;
+    return left + right;
+  }
+  $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+  const pane = $('#pane');
+  ({ learn: learnPane, tools: toolsPane, cards: cardsPane, match: matchPane, sort: sortPane, quiz: (p, t) => quiz(p, shuffle(t.qs), { tid: t.id }) })[tab](pane, t);
+}
+
+function learnPane(p, t) {
+  p.innerHTML = `<div class="learn">${t.learn.map(c => `<article class="lcard"><h3>${c.h}</h3>${c.b}</article>`).join('')}</div>
+  <div class="traps"><h3>Ezber tuzakları</h3><ul>${t.traps.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+}
+
+function toolsPane(p, t) {
+  p.innerHTML = '<div class="tools"></div>';
+  const box = $('.tools', p);
+  (TOOLS[t.id] || []).forEach(fn => { const d = document.createElement('section'); d.className = 'tool'; box.appendChild(d); fn(d); });
+}
+
+/* ---------- flashcards ---------- */
+function cardsPane(p, t) {
+  let deck = shuffle(t.cards.map((c, i) => i)), pos = 0, known = 0, again = 0;
+  const draw = () => {
+    if (pos >= deck.length) {
+      p.innerHTML = `<div class="fc-wrap"><div class="result"><div class="score num">${known}<small> / ${t.cards.length} kartı biliyorsun</small></div><p>${again ? again + ' kart tekrar sırasına alındı ve bitene kadar döndü.' : 'Hepsini ilk seferde bildin.'}</p><div class="btns"><button class="btn primary" id="re">Yeniden karıştır</button><button class="btn" data-go="t/${t.id}/match">Eşleştirmeye geç →</button></div></div></div>`;
+      $('#re', p).onclick = () => cardsPane(p, t);
+      $$('[data-go]', p).forEach(b => b.onclick = () => go(b.dataset.go));
+      return;
+    }
+    const [f, b] = t.cards[deck[pos]];
+    p.innerHTML = `<div class="fc-wrap">
+      <div class="fc-count"><span>Kart ${Math.min(pos + 1, deck.length)} / ${deck.length}</span><span>Biliyorum: ${known}</span></div>
+      <div class="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="fc-in">
+        <div class="fc-side"><small>Soru · çevirmek için dokun</small><div class="big">${f}</div></div>
+        <div class="fc-side back"><small>Cevap</small><div class="big">${b}</div></div>
+      </div></div>
+      <div class="btns" style="justify-content:center"><button class="btn" id="ag">Tekrar göster</button><button class="btn primary" id="kn">Biliyorum</button></div>
+    </div>`;
+    const fc = $('.fc', p);
+    const flip = () => fc.classList.toggle('flip');
+    fc.onclick = flip; fc.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+    $('#kn', p).onclick = () => { known++; pos++; draw(); };
+    $('#ag', p).onclick = () => { again++; deck.push(deck[pos]); pos++; draw(); };
+  };
+  draw();
+}
+
+/* ---------- matching ---------- */
+function matchPane(p, t) {
+  const pairs = shuffle(t.match).slice(0, 6);
+  const right = shuffle(pairs.map((x, i) => i));
+  let sel = null, ok = 0, miss = 0;
+  p.innerHTML = `<p class="lead" style="color:var(--muted);margin-top:0">Soldan bir terim seç, sağdan karşılığını bul. ${t.match.length} çiftten her turda 6 tanesi gelir.</p>
+  <div class="match"><div class="col" id="L">${pairs.map((x, i) => `<button class="mi" data-i="${i}">${x[0]}</button>`).join('')}</div>
+  <div class="col" id="R">${right.map(i => `<button class="mi" data-i="${i}">${pairs[i][1]}</button>`).join('')}</div></div>
+  <div class="btns"><span id="mstat" style="align-self:center;color:var(--muted)"></span><span class="spacer"></span><button class="btn" id="mnew">Yeni tur</button></div>`;
+  const stat = () => $('#mstat', p).textContent = `${ok} / ${pairs.length} eşleşti · ${miss} hata`;
+  stat();
+  $('#mnew', p).onclick = () => matchPane(p, t);
+  $$('#L .mi', p).forEach(b => b.onclick = () => { if (b.classList.contains('done')) return; $$('#L .mi', p).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; });
+  $$('#R .mi', p).forEach(b => b.onclick = () => {
+    if (!sel || b.classList.contains('done')) return;
+    if (sel.dataset.i === b.dataset.i) {
+      sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel = null; ok++;
+      if (ok === pairs.length) $('#mstat', p).innerHTML = `<b style="color:var(--ok)">Tamamlandı · ${miss} hata</b>`; else stat();
+    } else {
+      miss++; b.classList.add('wrong'); sel.classList.add('wrong');
+      const s = sel; setTimeout(() => { b.classList.remove('wrong'); s.classList.remove('wrong'); }, 400); stat();
+    }
+  });
+}
+
+/* ---------- sorting ---------- */
+function sortPane(p, t) {
+  const items = shuffle(t.sort.items); let i = 0, ok = 0;
+  const draw = (fb) => {
+    if (i >= items.length && !fb) {
+      p.innerHTML = `<div class="result"><div class="score num">${ok}<small> / ${items.length}</small></div><p>${t.sort.title}</p><div class="btns"><button class="btn primary" id="re">Tekrar</button><button class="btn" data-go="t/${t.id}/quiz">Quiz’e geç →</button></div></div>`;
+      $('#re', p).onclick = () => sortPane(p, t); $$('[data-go]', p).forEach(b => b.onclick = () => go(b.dataset.go)); return;
+    }
+    const it = items[fb ? i - 1 : i];
+    p.innerHTML = `<div class="quiz"><div class="qhead"><span>${t.sort.title}</span><span class="num">${Math.min(i + (fb ? 0 : 1), items.length)} / ${items.length}</span></div>
+      <div class="sort-item">${it[0]}</div>
+      <div class="sort-cats">${t.sort.cats.map((c, k) => `<button class="btn" data-k="${k}">${c}</button>`).join('')}</div>
+      <div id="sfb"></div></div>`;
+    if (fb) {
+      $$('.sort-cats .btn', p).forEach(b => { b.disabled = true; const k = +b.dataset.k; if (k === it[1]) b.classList.add('primary'); if (k === fb.pick && fb.pick !== it[1]) b.style.borderColor = 'var(--bad)'; });
+      $('#sfb', p).innerHTML = `<div class="expl ${fb.good ? '' : 'no'}"><b class="h">${fb.good ? 'Doğru' : 'Doğrusu: ' + t.sort.cats[it[1]]}</b>${it[2] || ''}</div><div class="btns"><button class="btn primary" id="nx">${i >= items.length ? 'Sonucu gör' : 'Sonraki →'}</button></div>`;
+      $('#nx', p).onclick = () => draw(); $('#nx', p).focus();
+    } else {
+      $$('.sort-cats .btn', p).forEach(b => b.onclick = () => { const k = +b.dataset.k, good = k === it[1]; if (good) ok++; i++; draw({ pick: k, good }); });
+    }
+  };
+  draw();
+}
+
+/* ---------- quiz engine ---------- */
+function quiz(p, list, opt = {}) {
+  if (!list.length) { p.innerHTML = `<div class="empty">Burada soru yok. ${opt.emptyMsg || ''}</div>`; return; }
+  const qs = list.map(q => ({ q, perm: shuffle(q.o.map((_, i) => i)) }));
+  let i = 0, score = 0; const log = [];
+  const draw = () => {
+    if (i >= qs.length) return finish();
+    const { q, perm } = qs[i];
+    p.innerHTML = `<div class="quiz">
+      <div class="qhead"><span>${opt.title || 'Quiz'}</span><span class="num">${i + 1} / ${qs.length} · Doğru: ${score}</span></div>
+      <div class="qprog"><i style="width:${(i / qs.length) * 100}%"></i></div>
+      ${opt.showTopic ? `<span class="qtag">Konu ${TBY[q.tid].n} · ${TBY[q.tid].title}</span>` : ''}
+      <p class="qtext">${q.q}</p>
+      <div class="opts">${perm.map((k, j) => `<button class="opt" data-k="${k}"><span class="L">${LET[j]}</span><span>${q.o[k]}</span></button>`).join('')}</div>
+      <div id="fb"></div></div>`;
+    $$('.opt', p).forEach(b => b.onclick = () => answer(+b.dataset.k));
+  };
+  const answer = k => {
+    const { q } = qs[i]; const good = k === 0;
+    if (good) { score++; delete S.wrong[q.id]; } else S.wrong[q.id] = 1;
+    S.done[q.id] = 1; save();
+    log.push({ q, k, good });
+    $$('.opt', p).forEach(b => { b.disabled = true; const bk = +b.dataset.k; if (bk === 0) b.classList.add('right'); else if (bk === k) b.classList.add('wrongp'); });
+    $('#fb', p).innerHTML = `<div class="expl ${good ? '' : 'no'}"><b class="h">${good ? 'Doğru' : 'Yanlış'}</b>${q.e}</div><div class="btns"><button class="btn primary" id="nx">${i + 1 < qs.length ? 'Sonraki soru →' : 'Sonucu gör'}</button></div>`;
+    $('.qhead .num', p).textContent = `${i + 1} / ${qs.length} · Doğru: ${score}`;
+    const nx = $('#nx', p); nx.onclick = () => { i++; draw(); }; nx.focus({ preventScroll: true });
+    nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  const finish = () => {
+    const pct = Math.round(score / qs.length * 100);
+    if (opt.tid) { S.best[opt.tid] = Math.max(S.best[opt.tid] || 0, pct); }
+    if (opt.exam) S.exam = pct;
+    save();
+    const wrong = log.filter(x => !x.good);
+    let byTopic = '';
+    if (opt.showTopic) {
+      const agg = {}; log.forEach(x => { const a = agg[x.q.tid] || (agg[x.q.tid] = [0, 0]); a[1]++; if (x.good) a[0]++; });
+      byTopic = `<h3 style="margin-top:20px;font-size:17px">Konulara göre</h3><div class="bytopic">${T.filter(t => agg[t.id]).map(t => { const [g, n] = agg[t.id]; const v = Math.round(g / n * 100); return `<div><span>${t.n}. ${t.title}</span><div class="bar"><i style="width:${v}%;background:${v >= 75 ? 'var(--ok)' : v >= 50 ? 'var(--warn)' : 'var(--bad)'}"></i></div><span class="num">${g}/${n}</span></div>`; }).join('')}</div>`;
+    }
+    const msg = pct >= 90 ? 'Çok iyi. Bu konu oturmuş.' : pct >= 75 ? 'İyi. Yanlışları bir kez daha oku.' : pct >= 50 ? 'Orta. “Anla” sekmesine dönüp tuzaklara bak.' : 'Önce “Anla” ve “Kartlar” sekmeleriyle temeli kur.';
+    p.innerHTML = `<div class="result">
+      <div class="score num">${pct}%<small> · ${score} / ${qs.length}</small></div>
+      <p>${msg}</p>
+      ${byTopic}
+      <div class="btns">${wrong.length ? `<button class="btn accent" id="rw">Sadece yanlışları tekrar çöz (${wrong.length})</button>` : ''}<button class="btn primary" id="ra">${opt.exam ? 'Yeni genel sınav' : 'Baştan çöz'}</button><button class="btn" data-go="">Tüm konular</button></div>
+      ${wrong.length ? `<h3 style="margin-top:22px;font-size:17px">Yanlışların</h3><div class="rlist">${wrong.map(x => `<div class="ritem"><div class="q">${x.q.q}</div><div class="a">✓ ${x.q.o[0]}</div><div class="y">Senin cevabın: ${x.q.o[x.k]}</div><div class="e">${x.q.e}</div></div>`).join('')}</div>` : ''}
+    </div>`;
+    $$('[data-go]', p).forEach(b => b.onclick = () => go(b.dataset.go));
+    const rw = $('#rw', p); if (rw) rw.onclick = () => quiz(p, shuffle(wrong.map(x => x.q)), Object.assign({}, opt, { tid: null, exam: false, title: 'Yanlışları tekrar' }));
+    $('#ra', p).onclick = () => opt.exam ? examView() : quiz(p, shuffle(list), opt);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  draw();
+}
+
+function pickExam(n) {
+  // her konudan orantılı, en az 3 soru
+  const per = {}; T.forEach(t => per[t.id] = shuffle(t.qs));
+  const out = []; let k = 0;
+  while (out.length < n) { const t = T[k % T.length]; const q = per[t.id].pop(); if (q) out.push(q); k++; if (k > 2000) break; }
+  return shuffle(out);
+}
+function examView() {
+  app.innerHTML = `<div class="crumb"><button data-go="">← Tüm konular</button><span>/ Genel sınav</span></div>
+  <div class="thead"><div><h1>Genel sınav</h1><p>9 konudan dengeli dağıtılmış 40 soru. Her cevaptan sonra açıklama görürsün; sonunda konu bazında karnen çıkar.</p></div></div><div id="pane"></div>`;
+  $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+  quiz($('#pane'), pickExam(40), { exam: true, showTopic: true, title: 'Genel sınav' });
+}
+function reviewView() {
+  const list = ALLQ.filter(q => S.wrong[q.id]);
+  app.innerHTML = `<div class="crumb"><button data-go="">← Tüm konular</button><span>/ Tekrar listesi</span></div>
+  <div class="thead"><div><h1>Yanlış yaptıklarım</h1><p>${list.length} soru. Doğru cevapladığın soru listeden çıkar.</p></div>${list.length ? '<button class="btn" id="clr">Listeyi temizle</button>' : ''}</div><div id="pane"></div>`;
+  $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+  const c = $('#clr'); if (c) c.onclick = () => { S.wrong = {}; save(); reviewView(); };
+  quiz($('#pane'), shuffle(list), { showTopic: true, title: 'Tekrar', emptyMsg: 'Quiz’lerde yanlış yaptığın sorular burada toplanır.' });
+}
+
+/* ---------- tool helpers ---------- */
+let UID = 0;
+const num = (n, l, v, min = 0, max = 99999, step = 1) => `<div class="field"><label for="i-${n}-${UID + 1}">${l}</label><input id="i-${n}-${++UID}" type="number" inputmode="decimal" data-n="${n}" value="${v}" min="${min}" max="${max}" step="${step}"></div>`;
+const rng = (n, l, v, min, max, step = 1, suf = '', fmt = '') => `<div class="field" style="min-width:220px"><label for="i-${n}-${UID + 1}">${l}: <b data-show="${n}" data-suf="${suf}" data-fmt="${fmt}"></b></label><input id="i-${n}-${++UID}" type="range" data-n="${n}" value="${v}" min="${min}" max="${max}" step="${step}"></div>`;
+const seg = (n, l, opts, v) => `<div class="field" style="flex:0 1 auto"><label>${l}</label><div class="seg" data-seg="${n}" data-v="${v ?? opts[0][0]}">${opts.map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === (v ?? opts[0][0])}">${t}</button>`).join('')}</div></div>`;
+const kv = (l, v, c = '') => `<div class="kv ${c}"><span>${l}</span><b>${v}</b></div>`;
+const outg = a => `<div class="out">${a.join('')}</div>`;
+const verdict = (c, t) => `<div class="verdict ${c}">${t}</div>`;
+const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function mk(el, title, lead, ctrls, render) {
+  el.innerHTML = `<h3>${title}</h3><p class="lead">${lead}</p><div class="row">${ctrls.join('')}</div><div class="res"></div>`;
+  const st = {};
+  const v = n => { if (n in st) return st[n]; const i = $(`[data-n="${n}"]`, el); if (!i) return undefined; if (i.type === 'checkbox') return i.checked; const x = parseFloat(i.value); return isNaN(x) ? i.value : x; };
+  const upd = () => {
+    $$('[data-show]', el).forEach(s => { const x = v(s.dataset.show); s.textContent = s.dataset.fmt === 'time' ? hhmm(x) + ' UTC' : x + s.dataset.suf; });
+    $('.res', el).innerHTML = render(v);
+  };
+  $$('[data-seg]', el).forEach(g => { st[g.dataset.seg] = g.dataset.v; $$('button', g).forEach(b => b.onclick = () => { st[g.dataset.seg] = b.dataset.v; $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); }); });
+  $$('input[data-n],select[data-n]', el).forEach(i => i.addEventListener('input', upd));
+  upd();
+}
+const TOOLS = {};
+
+/* ---------- 1 reg ---------- */
+TOOLS.reg = [
+ el => mk(el, 'Kim hazırlar, kim onaylar?', 'Bir belge seç; sorularda en çok karıştırılan “establish / approve / nerede” üçlüsünü gör.',
+  [seg('d', 'Belge', [['mmel', 'MMEL'], ['mel', 'MEL'], ['om', 'Operations Manual'], ['aoc', 'AOC'], ['ti', 'DG Technical Instructions']])],
+  v => {
+    const D = { mmel: ['Üretici (TC sahibi)', 'Tasarım devleti / EASA', 'Tip için ana liste; tüm operatörler'],
+      mel: ['Operatör', 'Operatör devletinin otoritesi', 'OM Part B; MMEL’den gevşek olamaz'],
+      om: ['Operatör', 'Otorite (bazı bölümler onay, bazıları kabul)', 'A genel · B tip · C rota/meydan · D eğitim'],
+      aoc: ['Otorite verir', 'Operatör devletinin otoritesi', 'Operasyon şartnameleri (ops specs) ekinde; özel onaylar burada'],
+      ti: ['ICAO', 'ICAO Konseyi', 'Doc 9284; Annex 18’in ayrıntısı'] }[v('d')];
+    return outg([kv('Hazırlayan', D[0]), kv('Onaylayan', D[1]), kv('Nerede / not', D[2])]);
+  }),
+ el => mk(el, 'Wet lease mı, dry lease mı?', 'Kiralama türünü seç; kimin AOC’si altında uçulduğunu gör.',
+  [seg('l', 'Kiralama', [['wet', 'Wet lease (uçak + ekip)'], ['dry', 'Dry lease (sadece uçak)']])],
+  v => v('l') === 'wet'
+   ? outg([kv('AOC', 'Lessor (kiraya veren)', 'on'), kv('Ekip', 'Lessor’un'), kv('Operasyonel kontrol', 'Lessor')]) + '<div class="note">Ekibi veren operasyonel kontrolü de taşır. Kiralayan şirket sadece “hizmet” satın alır.</div>'
+   : outg([kv('AOC', 'Lessee (kiralayan)', 'on'), kv('Ekip', 'Lessee’nin'), kv('Operasyonel kontrol', 'Lessee')]) + '<div class="note">Uçak boş gelir; kiralayan kendi ekibi, kendi OM’i ve AOC’si ile uçar.</div>'),
+ el => mk(el, 'Kayıt saklama zaman çizelgesi', 'Uçuştan bu yana geçen süreyi kaydır; hangi kayıtları hâlâ saklaman gerektiğini gör.',
+  [rng('m', 'Uçuştan bu yana', 2, 0, 40, 1, ' ay')],
+  v => {
+    const m = v('m');
+    const R = [['OFP, M&B, NOTOC, hava raporları', 3], ['Ekip görev/dinlenme kayıtları (JAR)', 15], ['Ekip görev/dinlenme kayıtları (EASA)', 24], ['Tech log (son kayıttan)', 24], ['Eğitim ve kontrol kayıtları', 36]];
+    return outg(R.map(([l, n]) => kv(l, m < n ? `sakla (${n} ay)` : 'süresi doldu', m < n ? 'on' : 'off')));
+  })
+];
+
+/* ---------- 2 crew ---------- */
+TOOLS.crew = [
+ el => mk(el, 'Kabin ekibi ve pilot sayısı', 'Koltuk sayısını ve motor türünü değiştir.',
+  [rng('s', 'MOPSC (yolcu koltuğu)', 189, 0, 600, 1, ''), seg('e', 'Motor', [['jet', 'Turbojet'], ['tp', 'Turboprop'], ['pis', 'Pistonlu']]), num('p', 'Yolcu sayısı', 120, 0, 600)],
+  v => {
+    const s = v('s'), p = v('p'), e = v('e');
+    const cc = s > 19 && p > 0 ? Math.ceil(s / 50) : 0;
+    const two = e === 'jet' || (e === 'tp' && s > 9);
+    return outg([kv('Min. kabin ekibi', cc, cc ? 'on' : ''), kv('IFR/gece iki pilot', two ? 'Zorunlu' : 'Gerekmez', two ? 'on' : ''), kv('PA sistemi', s > 19 ? 'Gerekli' : 'Gerekmez', s > 19 ? 'on' : ''), kv('Megafon', s >= 100 ? 2 : s >= 61 ? 1 : 0, s >= 61 ? 'on' : '')])
+     + `<div class="note">${s > 19 ? `${s} / 50 = ${(s / 50).toFixed(2)} → kesir yukarı yuvarlanır → <b>${Math.ceil(s / 50)}</b>. ${p === 0 ? 'Yolcu yoksa kabin ekibi zorunlu değil.' : 'Hesap koltuktan yapılır, yolcudan değil.'}` : 'MOPSC 19 veya altı: kabin ekibi zorunlu değil.'} ${e === 'jet' ? 'Turbojette koltuk sayısı ne olursa olsun iki pilot.' : e === 'tp' ? 'Turbopropta eşik MOPSC > 9.' : ''}</div>`;
+  }),
+ el => mk(el, 'Minimum dinlenme hesaplayıcı', 'Önceki görev süresini gir; home base’de mi dışarıda mı olduğunu seç.',
+  [rng('d', 'Önceki görev', 11, 1, 18, 0.5, ' saat'), seg('w', 'Yer', [['home', 'Home base'], ['away', 'Home base dışı']])],
+  v => {
+    const d = v('d'), floor = v('w') === 'home' ? 12 : 10, r = Math.max(d, floor);
+    return outg([kv('Taban değer', floor + ' saat'), kv('Önceki görev', d + ' saat'), kv('Minimum dinlenme', r + ' saat', 'on')]) + `<div class="note">Kural: ikisinden <b>büyük</b> olan. ${d > floor ? 'Görev tabandan uzun olduğu için görev süresi belirleyici.' : 'Görev kısa olduğu için taban değer belirleyici.'}</div>`;
+  }),
+ el => mk(el, 'Recency kontrolü', 'Son 90 gündeki deneyimini gir.',
+  [rng('n', 'Son 90 günde kalkış-yaklaşma-iniş', 2, 0, 10, 1, ''), seg('ni', 'Bunlardan gece olan var mı?', [['y', 'Evet'], ['n', 'Hayır']], 'n'), seg('ir', 'IR sahibi misin?', [['y', 'Evet'], ['n', 'Hayır']], 'y')],
+  v => {
+    const ok = v('n') >= 3, night = ok && (v('ni') === 'y' || v('ir') === 'y');
+    return verdict(ok ? 'good' : 'badv', ok ? 'PF olarak yolcu taşıyabilirsin.' : `PF olamazsın: ${3 - v('n')} kalkış-iniş daha gerekli (uçak veya o tipin FFS’i).`) + (ok ? verdict(night ? 'good' : 'mid', night ? 'Gece yolcu taşıyabilirsin.' : 'Gece yolcu taşımak için 1 gece kalkış-iniş gerekli (IR yoksa).') : '');
+  })
+];
+
+/* ---------- 3 fuel ---------- */
+TOOLS.fuel = [
+ el => mk(el, 'Yakıt yığını', 'Rakamları değiştir; her bileşenin toplamdaki payını gör.',
+  [num('taxi', 'Taxi (kg)', 200), num('trip', 'Trip (kg)', 8000), num('alt', 'Alternate (kg)', 1800), num('hold', 'Bekleme yakıt akışı (kg/saat)', 2400), seg('t', 'Tip', [['jet', 'Jet'], ['pis', 'Pistonlu']]), num('ex', 'Extra (kg)', 0)],
+  v => {
+    const trip = v('trip') || 0, hold = v('hold') || 0;
+    const c5 = trip * 0.05, c5min = hold * 5 / 60, cont = Math.max(c5, c5min);
+    const fr = hold * (v('t') === 'jet' ? 30 : 45) / 60;
+    const parts = [['Taxi', v('taxi') || 0, '#8b8f96'], ['Trip', trip, '#3a6ea5'], ['Contingency', cont, '#c98a1a'], ['Alternate', v('alt') || 0, '#7a5bb0'], ['Final reserve', fr, '#c8371e'], ['Extra', v('ex') || 0, '#1b6b4c']];
+    const tot = parts.reduce((a, p) => a + p[1], 0) || 1;
+    let x = 0;
+    const bars = parts.map(([l, w, c]) => { const ww = w / tot * 600; const r = `<rect x="${x}" y="0" width="${ww}" height="44" style="fill:${c}"><title>${l}</title></rect>`; x += ww; return r; }).join('');
+    return `<svg class="viz" viewBox="0 0 600 44" preserveAspectRatio="none" role="img" aria-label="Yakıt bileşenleri">${bars}</svg>`
+     + outg(parts.map(([l, w, c]) => `<div class="kv"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:6px"></i>${l}</span><b>${Math.round(w)} kg</b></div>`).concat([kv('Toplam (block)', Math.round(tot) + ' kg', 'on')]))
+     + `<div class="note">Contingency = max(trip × %5 = ${Math.round(c5)} kg, 5 dk bekleme = ${Math.round(c5min)} kg). Final reserve = ${v('t') === 'jet' ? '30' : '45'} dk bekleme.</div>`;
+  }),
+ el => mk(el, 'Destination alternate gerekir mi?', 'Uçuşun koşullarını seç.',
+  [seg('iso', 'Hedef izole meydan mı?', [['n', 'Hayır'], ['y', 'Evet']]), seg('met', 'Hedef hava durumu', [['ok', 'Planlama minimalarının üstünde'], ['bad', 'Altında / bilgi yok']]), seg('dur', 'Uçuş süresi', [['s', '≤ 6 saat'], ['l', '> 6 saat']]), seg('rw', 'Ayrı kullanılabilir pist', [['2', '2 veya fazla'], ['1', '1']]), seg('wx', 'ETA ±1 sa: ceiling ≥2000 ft ve vis ≥5 km', [['y', 'Evet'], ['n', 'Hayır']])],
+  v => {
+    if (v('iso') === 'y') return verdict('mid', 'İzole meydan: alternate seçilmez, ama ilave yakıt gerekir (jet: normal seyirde 2 saat, final reserve dahil). Bir “point of no return” hesaplanır.');
+    if (v('met') === 'bad') return verdict('badv', 'İki destination alternate seçilmeli.');
+    if (v('dur') === 's' && v('rw') === '2' && v('wx') === 'y') return verdict('good', 'Destination alternate gerekmez: ≤6 saat + 2 ayrı pist + 2000 ft / 5 km koşulları sağlanıyor.');
+    const why = [v('dur') === 'l' && 'uçuş 6 saatten uzun', v('rw') === '1' && 'tek pist var', v('wx') === 'n' && 'hava 2000 ft / 5 km altında'].filter(Boolean).join(', ');
+    return verdict('mid', `Bir destination alternate gerekli (${why}).`);
+  }),
+ el => mk(el, 'Yedek meydan planlama minimaları', 'Yedek meydandaki NPA değerlerini gir; her yaklaşma türü için planlamada ne aranacağını gör.',
+  [num('mdh', 'NPA MDH (ft)', 450), num('vis', 'NPA RVR/VIS (m)', 1500), num('c1', 'CAT I RVR (m)', 550)],
+  v => outg([kv('Yedekte CAT II/III var', `RVR ${v('c1')} m (CAT I)`), kv('Yedekte CAT I var', `RVR ${v('vis')} m, ceiling ≥ ${v('mdh')} ft`), kv('Yedekte sadece NPA var', `RVR ${v('vis') + 1000} m, ceiling ≥ ${v('mdh') + 200} ft`, 'on'), kv('ETOPS en-route (NPA)', `VIS ${v('vis') + 1500} m, ceiling ≥ ${v('mdh') + 400} ft`)])),
+ el => mk(el, 'Take-off alternate menzili', 'Tek motor arızalı seyir TAS’ını ve motor sayısını gir.',
+  [num('tas', 'OEI seyir TAS (kt)', 380), seg('en', 'Motor sayısı', [['2', '2 motor'], ['34', '3–4 motor']])],
+  v => { const h = v('en') === '2' ? 1 : 2; return outg([kv('Süre sınırı', h + ' saat (OEI, durgun hava)'), kv('Maks. mesafe', Math.round(v('tas') * h) + ' NM', 'on')]); })
+];
+
+/* ---------- 4 awo ---------- */
+TOOLS.awo = [
+ el => mk(el, 'VSO’dan yaklaşma kategorisine', 'Stall hızını (VSO, maks. iniş kütlesi) kaydır; VAT, kategori ve circling minimaları değişsin.',
+  [rng('vso', 'VSO', 100, 50, 165, 1, ' kt')],
+  v => {
+    const vat = Math.round(v('vso') * 1.3);
+    const C = [['A', 0, 90, 400, 1500], ['B', 91, 120, 500, 1600], ['C', 121, 140, 600, 2400], ['D', 141, 165, 700, 3600], ['E', 166, 210, null, null]];
+    const c = C.find(x => vat >= x[1] && vat <= x[2]) || C[4];
+    return outg([kv('VAT = 1,3 × VSO', vat + ' kt'), kv('Kategori', vat > 210 ? 'E üstü' : c[0], 'on'), kv('Circling MDH', c[3] ? c[3] + ' ft' : '—'), kv('Circling min. VIS', c[4] ? c[4] + ' m' : '—')])
+     + `<div class="out catrow">${C.map(x => `<div class="kv ${x === c ? 'on' : 'off'}"><span>${x[0]}</span><b style="font-size:14px">${x[1] ? x[1] + '–' + x[2] : '< 91'}</b></div>`).join('')}</div>`;
+  }),
+ el => mk(el, 'Approach ban simülatörü', 'Yaklaşmanın minimum RVR’ını, bildirilen RVR’ı ve uçağın meydan üstü yüksekliğini değiştir.',
+  [num('min', 'Yaklaşma için gerekli RVR (m)', 550), rng('rvr', 'Bildirilen RVR', 500, 50, 1500, 25, ' m'), rng('h', 'Meydan üstü yükseklik', 1500, 0, 3000, 50, ' ft')],
+  v => {
+    const below = v('rvr') < v('min'), h = v('h');
+    if (!below) return verdict('good', 'RVR minimaların üstünde: yaklaşmaya devam. DA/MDA’da görsel referans yoksa pas geç.');
+    if (h > 1000) return verdict('mid', 'RVR minimaların altında. Yaklaşmaya başlayabilir ve 1000 ft’e kadar inebilirsin; RVR düzelmezse 1000 ft altına inme.');
+    return verdict('badv', 'RVR minimaların altında ve 1000 ft’in altındasın. Eğer RVR 1000 ft’i geçmeden önce düştüyse burada olmamalıydın → pas geç. Eğer 1000 ft’i geçtikten sonra düştüyse DA/MDA’ya kadar devam edebilirsin.');
+  }),
+ el => mk(el, 'Precision kategorileri', 'Bir operasyon seç.',
+  [seg('c', 'Operasyon', [['1', 'CAT I'], ['2', 'CAT II'], ['3a', 'CAT IIIA'], ['3b', 'CAT IIIB'], ['3c', 'CAT IIIC']])],
+  v => {
+    const D = { '1': ['≥ 200 ft', '≥ 550 m', 'Barometrik altimetre; standart onay'], '2': ['100–200 ft', '≥ 300 m', 'Radyo altimetre; SPA.LVO onayı; 2 pilot; LVP'], '3a': ['< 100 ft', '≥ 200 m', 'Fail-passive autoland; SPA.LVO; LVP'], '3b': ['< 50 ft / yok', '≥ 75 m', 'Fail-operational sistem; roll-out kılavuzu'], '3c': ['Yok', 'Sınır yok', 'Pratikte uygulanmıyor (taksi için de görüş gerekir)'] }[v('c')];
+    return outg([kv('DH', D[0], 'on'), kv('RVR', D[1], 'on'), kv('Gereklilik', D[2])]);
+  })
+];
+
+/* ---------- 5 equip ---------- */
+const extN = s => s < 7 ? 0 : s <= 30 ? 1 : s <= 60 ? 2 : s <= 200 ? 3 : s <= 300 ? 4 : s <= 400 ? 5 : s <= 500 ? 6 : s <= 600 ? 7 : 8;
+const faN = s => s <= 100 ? 1 : s <= 200 ? 2 : s <= 300 ? 3 : s <= 400 ? 4 : s <= 500 ? 5 : 6;
+TOOLS.equip = [
+ el => mk(el, 'Koltuk sayısına göre ekipman', 'MOPSC ve MCTOM’u değiştir; zorunlu ekipman listesi canlı güncellensin.',
+  [rng('s', 'MOPSC', 150, 0, 650, 1, ''), rng('m', 'MCTOM', 70, 2, 400, 1, ' t'), seg('tur', 'Türbinli mi?', [['y', 'Evet'], ['n', 'Hayır']]), seg('pr', 'Basınçlı mı?', [['y', 'Evet'], ['n', 'Hayır']])],
+  v => {
+    const s = v('s'), kg = v('m') * 1000, tur = v('tur') === 'y', pr = v('pr') === 'y';
+    const heavy = kg > 5700;
+    const axes = (heavy || s > 9) ? (s > 200 ? 2 : 1) : 0;
+    const L = [
+      ['El söndürücü (kabin)', extN(s), extN(s) > 0],
+      ['İlk yardım çantası', faN(s), true],
+      ['Crash axe / crowbar', axes, axes > 0],
+      ['Megafon', s >= 100 ? 2 : s >= 61 ? 1 : 0, s >= 61],
+      ['Kabin ekibi', s > 19 ? Math.ceil(s / 50) : 0, s > 19],
+      ['PA sistemi', s > 19 ? 'Gerekli' : '—', s > 19],
+      ['Crew interphone', kg > 15000 || s > 19 ? 'Gerekli' : '—', kg > 15000 || s > 19],
+      ['TAWS', tur && (heavy || s > 9) ? 'Gerekli' : '—', tur && (heavy || s > 9)],
+      ['ACAS II', tur && (heavy || s > 19) ? 'Gerekli' : '—', tur && (heavy || s > 19)],
+      ['Hava radarı', pr || heavy || s > 9 ? 'Gerekli' : '—', pr || heavy || s > 9],
+      ['Crew PBE (15 dk)', pr || heavy || s > 19 ? 'Gerekli' : '—', pr || heavy || s > 19],
+      ['Silecek', heavy ? 'Gerekli' : '—', heavy],
+      ['FDM programı', kg > 27000 ? 'Gerekli' : '—', kg > 27000]
+    ];
+    return outg(L.map(([l, x, on]) => kv(l, x, on ? 'on' : 'off'))) + `<div class="note">Kokpitte ayrıca 1 söndürücü. ${s >= 61 ? '61+ koltukta söndürücülerden en az 2’si Halon (eşdeğeri). ' : ''}${axes === 2 ? '2. balta arka galley’de.' : ''}</div>`;
+  }),
+ el => mk(el, 'Oksijen gereksinimi', 'Kabin basınç irtifasını kaydır; kimin oksijene ihtiyacı olduğunu gör.',
+  [seg('pr', 'Uçak', [['y', 'Basınçlı'], ['n', 'Basınçsız']]), rng('a', 'Kabin basınç irtifası', 12000, 8000, 25000, 500, ' ft'), num('seats', 'Koltuk sayısı', 180), seg('c25', 'FL250 üstünde uçuyor mu?', [['y', 'Evet'], ['n', 'Hayır']])],
+  v => {
+    const a = v('a'), pr = v('pr') === 'y', s = v('seats') || 0; const R = [];
+    if (pr) {
+      R.push(kv('Uçuş ekibi', a > 13000 ? 'Tüm süre' : a > 10000 ? '30 dk sonrası tüm süre' : 'Gerekmez', a > 10000 ? 'on' : 'off'));
+      R.push(kv('Kabin ekibi', a > 13000 ? 'Tüm süre' : a > 10000 ? '30 dk sonrası' : 'Gerekmez', a > 10000 ? 'on' : 'off'));
+      const pct = a > 15000 ? 100 : a > 14000 ? 30 : a > 10000 ? 10 : 0;
+      R.push(kv('Yolcu', pct ? `%${pct} → ${Math.ceil(s * pct / 100)} kişi${pct === 10 ? ' (30 dk sonrası)' : ''}${pct === 100 ? ' (min 10 dk)' : ''}` : 'Gerekmez', pct ? 'on' : 'off'));
+      R.push(kv('İlk yardım O₂ (%2)', a > 8000 ? Math.max(1, Math.ceil(s * 0.02)) + ' kişi' : '—', a > 8000 ? 'on' : 'off'));
+      if (v('c25') === 'y') { R.push(kv('Kabin maske sayısı', Math.ceil(s * 1.1) + ' (koltuk +%10)', 'on')); R.push(kv('Uçuş ekibi maskesi', 'Quick-donning', 'on')); }
+    } else {
+      R.push(kv('Uçuş ekibi', a > 10000 ? 'Tüm süre' : 'Gerekmez', a > 10000 ? 'on' : 'off'));
+      R.push(kv('Kabin ekibi', a > 13000 ? 'Tüm süre' : a > 10000 ? '30 dk’yı aşan süre' : 'Gerekmez', a > 10000 ? 'on' : 'off'));
+      const pct = a > 13000 ? 100 : a > 10000 ? 10 : 0;
+      R.push(kv('Yolcu', pct ? `%${pct} → ${Math.ceil(s * pct / 100)} kişi${pct === 10 ? ' (30 dk sonrası)' : ''}` : 'Gerekmez', pct ? 'on' : 'off'));
+    }
+    return outg(R) + `<div class="note">${pr ? 'Basınçlı eşikler: 10 / 14 / 15 bin ft.' : 'Basınçsız eşikler: 10 / 13 bin ft. Basınçsız uçakta uçuş ekibi 10 000 ft üstünde hemen oksijen kullanır.'}</div>`;
+  }),
+ el => mk(el, 'Can salı hesabı', 'Kişi sayısını ve sal kapasitesini gir. Kural: en büyük sal kaybedilse bile kalan sallar herkesi almalı.',
+  [num('p', 'Kişi sayısı', 60), num('c', 'Salın nominal kapasitesi', 30), num('o', 'Aşırı yük kapasitesi (%)', 0, 0, 100)],
+  v => {
+    const p = v('p') || 0, c = v('c') || 1, o = (v('o') || 0) / 100; let n = 1;
+    while (!(n * c >= p && (n - 1) * c * (1 + o) >= p) && n < 100) n++;
+    return outg([kv('Sadece kapasiteye göre', Math.ceil(p / c) + ' sal', 'off'), kv('Kurala göre minimum', n + ' sal', 'on')]) + `<div class="note">${n} sal: toplam ${n * c} kişi; biri kaybedilince ${n - 1} × ${c}${o ? ` × ${1 + o}` : ''} = ${Math.floor((n - 1) * c * (1 + o))} ≥ ${p}.</div>`;
+  })
+];
+
+/* ---------- 6 nav ---------- */
+TOOLS.nav = [
+ el => mk(el, 'Grid hesaplayıcı', 'Grid datum Greenwich. Yarımküre, boylam ve konverjans faktörünü seç.',
+  [seg('hem', 'Yarımküre', [['n', 'Kuzey'], ['s', 'Güney']]), num('lon', 'Boylam (°)', 40, 0, 180), seg('ew', 'Doğu/Batı', [['w', 'Batı'], ['e', 'Doğu']]), num('n', 'Konverjans faktörü n', 1, 0, 1, 0.01), num('tt', 'True track (°)', 270, 0, 359), num('var', 'Variation (° doğu +)', -10, -90, 90)],
+  v => {
+    const conv = v('lon') * v('n');
+    let sign = v('ew') === 'w' ? 1 : -1; if (v('hem') === 's') sign = -sign;
+    const n360 = x => ((Math.round(x) % 360) + 360) % 360;
+    const g = n360(v('tt') + sign * conv), mag = n360(v('tt') - v('var'));
+    const griv = Math.round(g - mag); const gv = ((griv + 540) % 360) - 180;
+    return outg([kv('Konverjans', conv.toFixed(1) + '°'), kv('Grid track', String(g).padStart(3, '0') + '°', 'on'), kv('Magnetic track', String(mag).padStart(3, '0') + '°'), kv('Grivation (G − M)', (gv > 0 ? '+' : '') + gv + '°')])
+     + `<div class="note">Grid = True ${sign > 0 ? '+' : '−'} ${conv.toFixed(1)} → ${v('hem') === 'n' ? (v('ew') === 'w' ? '“West, grid best”' : '“East, grid least”') : 'güney yarımkürede işaret ters'}.</div>`;
+  }),
+ el => mk(el, 'Gyro drift hesaplayıcı', 'Enlem, süre ve boylam değişimini gir.',
+  [rng('lat', 'Enlem', 60, -90, 90, 1, '°'), num('t', 'Süre (saat)', 1, 0, 24, 0.5), num('nut', 'Latitude nut ayarı (°K, düzeltme yoksa 0)', 0, -90, 90), num('dl', 'Boylam değişimi (°)', 0, 0, 180)],
+  v => {
+    const r = d => d * Math.PI / 180, lat = v('lat');
+    const er = 15 * Math.sin(r(lat)), corr = 15 * Math.sin(r(v('nut') || 0));
+    const net = (er - corr) * (v('t') || 0);
+    const tw = (v('dl') || 0) * Math.sin(r(Math.abs(lat)));
+    return outg([kv('Earth rate (°/saat)', Math.abs(er).toFixed(1)), kv('Latitude nut düzeltmesi', Math.abs(corr).toFixed(1) + '°/saat'), kv('Net astronomic drift', Math.abs(net).toFixed(1) + '° ' + (net === 0 ? '' : net > 0 ? '(saat yönü, HDG ↓)' : '(saat yönü tersi, HDG ↑)'), 'on'), kv('Transport wander', tw.toFixed(1) + '°')])
+     + `<div class="note">15 × sin(${lat}°) = ${er.toFixed(2)}°/saat. ${lat < 0 ? 'Güney yarımküre: yön ters.' : ''}</div>`;
+  })
+];
+
+/* ---------- 7 nat ---------- */
+TOOLS.nat = [
+ el => mk(el, 'OTS saat kontrolü', '30°W’yi geçeceğin UTC saatini kaydır.',
+  [rng('t', '30°W geçiş saati', 720, 0, 1439, 5, '', 'time')],
+  v => {
+    const t = v('t');
+    if (t >= 690 && t <= 1140) return verdict('good', 'Gündüz OTS: batıya giden track’ler (Shanwick yayınlar), 11:30–19:00 UTC.');
+    if (t >= 60 && t <= 480) return verdict('good', 'Gece OTS: doğuya giden track’ler (Gander yayınlar), 01:00–08:00 UTC.');
+    return verdict('mid', t > 480 && t < 690 ? 'Changeover: 08:01–11:29 UTC (gece sisteminden gündüz sistemine geçiş).' : 'Changeover: 19:01–00:59 UTC (gündüz sisteminden gece sistemine geçiş).');
+  }),
+ el => mk(el, 'Hava sapması (weather deviation)', 'Track yönünü ve sapma tarafını seç. ATC izni alınamadıysa ne yaparsın?',
+  [seg('dir', 'Track yönü', [['e', 'Doğuya'], ['w', 'Batıya']]), seg('side', 'Sapma tarafı', [['l', 'Sola'], ['r', 'Sağa']]), num('fl', 'Mevcut seviye (FL)', 350, 0, 450, 10)],
+  v => {
+    const north = (v('dir') === 'e') === (v('side') === 'l');
+    const nfl = v('fl') * 100 + (north ? -300 : 300);
+    return outg([kv('Sapma yönü', north ? 'Kuzey' : 'Güney'), kv('Seviye değişimi', north ? '300 ft in' : '300 ft tırman', 'on'), kv('Yeni irtifa', nfl + ' ft')]) + `<div class="note">PANS-ATM: doğuya giden track’te sola sapma → in, sağa → tırman. Batıya giden track’te tersi. NAT’ta sonuç: <b>kuzey = in, güney = tırman</b>.</div>`;
+  }),
+ el => mk(el, 'Contingency (olağan dışı durum)', 'Kural setini ve mevcut seviyeni seç.',
+  [seg('r', 'Kural', [['new', 'Güncel (PANS-ATM)'], ['old', 'Eski NAT / JAR']]), num('fl', 'Mevcut seviye (FL)', 370, 200, 450, 10)],
+  v => {
+    const fl = v('fl');
+    if (v('r') === 'new') return `<div class="steps"><div>Track’ten en az <b>30°</b> sağa veya sola dön.</div><div>Track’e paralel <b>5 NM</b> offset kur.</div><div>Mümkünse <b>FL290 altına</b> in; değilse FL${fl} yerine <b>FL${fl - 5}</b> veya <b>FL${fl + 5}</b> (500 ft fark).</div><div>121,5 ve 123,45’te yayın yap, tüm dış ışıkları aç, ATC’ye bildir.</div></div>`;
+    const lv = fl < 410 ? `FL${fl - 5} veya FL${fl + 5} (±500 ft)` : fl === 410 ? 'tırmanırsan FL420 (+1000), inersen FL405 (−500)' : `FL${fl - 10} veya FL${fl + 10} (±1000 ft)`;
+    return `<div class="steps"><div>Track’ten <b>90°</b> dön.</div><div><b>30 NM</b> offset kur.</div><div>Seviye: ${lv}.</div><div>121,5 / 123,45’te yayın, ışıklar açık.</div></div>`;
+  })
+];
+
+/* ---------- 8 env ---------- */
+function shearSvg(kind) {
+  const W = 600, H = 200, gp = x => 30 + (x - 20) * (150 / 540);
+  const dev = x => {
+    const s = (a, b, amt) => x < a ? 0 : x > b ? amt : amt * (1 - Math.cos(Math.PI * (x - a) / (b - a))) / 2;
+    if (kind === 'hi') return s(200, 320, -32);
+    if (kind === 'hd' || kind === 'ti') return s(200, 320, 38);
+    return s(150, 260, -26) + s(280, 420, 26 + 44);
+  };
+  let pts = [], gpts = [];
+  for (let x = 20; x <= 560; x += 10) { pts.push(`${x},${(gp(x) + dev(x)).toFixed(1)}`); gpts.push(`${x},${gp(x).toFixed(1)}`); }
+  const zone = kind === 'mb' ? `<ellipse cx="300" cy="60" rx="110" ry="26" style="fill:var(--surface2)"/><text x="300" y="64" text-anchor="middle" font-size="11" style="fill:var(--muted)">microburst</text>` : `<rect x="200" y="8" width="120" height="172" style="fill:var(--surface2)"/><text x="260" y="174" text-anchor="middle" font-size="11" style="fill:var(--muted)">kesme bölgesi</text>`;
+  return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Süzülüş yolu ve uçağın yolu">${zone}
+   <line x1="0" y1="182" x2="600" y2="182" style="stroke:var(--line);stroke-width:2"/><rect x="540" y="179" width="60" height="6" style="fill:var(--ink)"/>
+   <polyline points="${gpts.join(' ')}" style="fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6"/>
+   <polyline points="${pts.join(' ')}" style="fill:none;stroke:var(--accent);stroke-width:3"/></svg><div style="font-size:13px;color:var(--muted);margin-top:6px">Kesikli çizgi: süzülüş yolu · turuncu çizgi: uçağın yolu</div>`;
+}
+TOOLS.env = [
+ el => mk(el, 'Windshear simülatörü', 'Rüzgâr değişimini seç; uçağın süzülüş yoluna göre nereye gittiğini ve IAS’ın ne yaptığını gör.',
+  [seg('k', 'Durum', [['hi', 'Karşı rüzgâr artışı'], ['hd', 'Karşı rüzgâr kaybı'], ['ti', 'Kuyruk rüzgârı artışı'], ['mb', 'Microburst geçişi']])],
+  v => {
+    const k = v('k');
+    const txt = { hi: ['IAS ↑', 'Yolun üstü', 'Performans artırıcı. Gücü azaltma isteği doğar; ama sonra rüzgâr normale dönerse hız düşer.'], hd: ['IAS ↓', 'Yolun altı', 'Performans azaltıcı. Güç ekle, pitch artır.'], ti: ['IAS ↓', 'Yolun altı', 'Karşı rüzgâr kaybıyla aynı etki. Kalkışta en tehlikelisi.'], mb: ['Önce ↑ sonra ↓↓', 'Önce üst, sonra sert alt', 'Girişte karşı rüzgâr (uçak yükselir, pilot gücü azaltır), ortada aşağı akış, çıkışta kuyruk rüzgârı. 40 kt + 40 kt = 80 kt kesme. Kurtarma: TOGA, stick shaker’a kadar pitch, konfigürasyonu değiştirme.'] }[k];
+    return shearSvg(k) + outg([kv('IAS', txt[0], 'on'), kv('Süzülüş yolu', txt[1], 'on')]) + `<div class="note">${txt[2]}</div>`;
+  }),
+ el => mk(el, 'Hydroplaning hız hesabı', 'Lastik basıncını gir. V (kt) = 9 × √P (psi).',
+  [num('p', 'Lastik basıncı', 200, 1, 400, 1), seg('u', 'Birim', [['psi', 'psi'], ['bar', 'bar']])],
+  v => {
+    const psi = v('u') === 'bar' ? v('p') * 14.5 : v('p');
+    return outg([kv('Basınç (psi)', psi.toFixed(1)), kv('√P', Math.sqrt(psi).toFixed(2)), kv('Dinamik hydroplaning', Math.round(9 * Math.sqrt(psi)) + ' kt', 'on')]) + '<div class="note">Hydroplaning başladıktan sonra daha düşük hızlarda da sürebilir. Viscous hydroplaning çok daha düşük hızda, ince su filmi ve kaygan yüzeyde olur.</div>';
+  }),
+ el => mk(el, 'Wake turbulence ayrımı', 'Öndeki ve arkadaki uçağın kategorisini seç.',
+  [seg('a', 'Öndeki', [['H', 'Heavy'], ['M', 'Medium'], ['L', 'Light']]), seg('b', 'Arkadaki', [['H', 'Heavy'], ['M', 'Medium'], ['L', 'Light']], 'M')],
+  v => {
+    const k = v('a') + v('b');
+    const R = { HH: ['4 NM', '—'], HM: ['5 NM', '2 dk'], HL: ['6 NM', '3 dk'], ML: ['5 NM', '3 dk'] }[k];
+    if (!R) return verdict('good', 'Wake turbulence için özel ayrım yok; standart radar ayrımı (3 NM vb.) uygulanır.');
+    const dep = (v('a') === 'H' && v('b') !== 'H') || k === 'ML';
+    return outg([kv('Radar ayrımı (yaklaşma)', R[0], 'on'), kv('Zaman ayrımı (yaklaşma)', R[1]), kv('Kalkış (aynı pist)', dep ? '2 dk' : '—'), kv('Ara noktadan kalkış', dep ? '3 dk' : '—')]) + '<div class="note">Vorteks rotasyonda başlar, touchdown’da biter. Arkadan inerken onun yolunun üstünde kal, teker koyduğu yerin ötesine in.</div>';
+  }),
+ el => mk(el, 'Frenleme katsayısı (eski SNOWTAM)', 'Ölçülen sürtünme katsayısını kaydır.',
+  [rng('mu', 'Katsayı', 0.33, 0.1, 0.5, 0.01, '')],
+  v => {
+    const m = v('mu'); const c = m >= 0.40 ? ['Good', 5, 'good'] : m >= 0.36 ? ['Medium to good', 4, 'good'] : m >= 0.30 ? ['Medium', 3, 'mid'] : m >= 0.26 ? ['Medium to poor', 2, 'mid'] : ['Poor', 1, 'badv'];
+    return verdict(c[2], `${m.toFixed(2)} → ${c[0]} (kod ${c[1]})`) + '<div class="note">≥0,40 good · 0,39–0,36 medium/good · 0,35–0,30 medium · 0,29–0,26 medium/poor · ≤0,25 poor. Kasım 2021’den beri GRF ile RWYCC (0–6) kullanılıyor.</div>';
+  })
+];
+
+/* ---------- 9 emer ---------- */
+function arc(cx, cy, r, a0, a1) {
+  const p = a => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z`;
+}
+TOOLS.emer = [
+ el => mk(el, 'Seyir ışıkları', 'Gözlemcinin uçağın burnuna göre konumunu kaydır (0° = tam önden, 90° = sağ kanattan).',
+  [rng('a', 'Gözlemci konumu', 45, 0, 359, 1, '°')],
+  v => {
+    const a = v('a');
+    const g = a <= 110, r = a >= 250 || a === 0, w = a >= 110 && a <= 250;
+    const [ox, oy] = [150 + 118 * Math.sin(a * Math.PI / 180), 150 - 118 * Math.cos(a * Math.PI / 180)];
+    const seen = [r && 'kırmızı (sol kanat)', g && 'yeşil (sağ kanat)', w && 'beyaz (kuyruk)'].filter(Boolean).join(' + ');
+    return `<svg class="viz" viewBox="0 0 300 300" style="max-width:340px" role="img" aria-label="Seyir ışığı sektörleri">
+      <path d="${arc(150, 150, 100, 0, 110)}" style="fill:#1f9d55;opacity:${g ? .55 : .18}"/>
+      <path d="${arc(150, 150, 100, 250, 360)}" style="fill:#d63a2a;opacity:${r ? .55 : .18}"/>
+      <path d="${arc(150, 150, 100, 110, 250)}" style="fill:#c9c4b8;opacity:${w ? .7 : .25}"/>
+      <path d="M150,118 L156,140 L190,152 L190,158 L156,154 L154,176 L164,184 L164,188 L150,185 L136,188 L136,184 L146,176 L144,154 L110,158 L110,152 L144,140 Z" style="fill:var(--ink)"/>
+      <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="8" style="fill:var(--accent)"/>
+      <text x="150" y="20" text-anchor="middle" font-size="12" style="fill:var(--muted)">burun 0°</text></svg>`
+      + outg([kv('Gözlemcinin gördüğü', seen, 'on')]) + '<div class="note">Kırmızı ve yeşil 110°, beyaz 140°: toplam 360°. İkisini birden görüyorsan uçak tam sana doğru geliyor.</div>';
+  }),
+ el => mk(el, 'NADP 1 ve NADP 2', 'Prosedürü seç; profilin nerede farklılaştığını gör.',
+  [seg('p', 'Prosedür', [['1', 'NADP 1 (close-in)'], ['2', 'NADP 2 (distant)']])],
+  v => {
+    const one = v('p') === '1';
+    const p1 = '20,180 120,140 300,60 560,30', p2 = '20,180 120,140 260,110 560,40';
+    return `<svg class="viz" viewBox="0 0 600 200" role="img" aria-label="Tırmanış profilleri">
+      <line x1="0" y1="140" x2="600" y2="140" style="stroke:var(--line);stroke-dasharray:4 4"/><text x="8" y="134" font-size="11" style="fill:var(--muted)">800 ft</text>
+      <line x1="0" y1="60" x2="600" y2="60" style="stroke:var(--line);stroke-dasharray:4 4"/><text x="8" y="54" font-size="11" style="fill:var(--muted)">3000 ft</text>
+      <polyline points="${one ? p2 : p1}" style="fill:none;stroke:var(--muted);stroke-width:2;opacity:.5"/>
+      <polyline points="${one ? p1 : p2}" style="fill:none;stroke:var(--accent);stroke-width:3"/></svg>`
+     + `<div class="steps">${one ? '<div>800 ft’e kadar kalkış gücü ve V2+10–20.</div><div>800 ft’te gücü tırmanış gücüne azalt, <b>V2+10–20 ile 3000 ft’e</b> tırman (flap açık).</div><div>3000 ft’te hızlan, flap’leri topla.</div>' : '<div>800 ft’e kadar kalkış gücü ve V2+10–20.</div><div>800 ft’te <b>hızlanmaya ve flap toplamaya başla</b>, gücü azalt.</div><div>Temiz konfigürasyonda 3000 ft’e tırman.</div>'}</div>
+     <div class="note">${one ? 'Pist yakınındaki yerleşimin üstünden hızla yükselir: gürültü yakında azalır.' : 'Uçak daha erken temizlenir, daha az yakıt yakar; gürültü uzaktaki bölgelerde azalır.'}</div>`;
+  }),
+ el => mk(el, 'Hangi söndürücü?', 'Yangın türünü seç.',
+  [seg('c', 'Yangın', [['A', 'A katı'], ['B', 'B sıvı'], ['C', 'C elektrik'], ['D', 'D metal']])],
+  v => {
+    const M = { A: { su: 1, halon: 1, co2: 0, toz: 1 }, B: { su: 0, halon: 1, co2: 1, toz: 1 }, C: { su: 0, halon: 1, co2: 1, toz: 1 }, D: { su: 0, halon: 0, co2: 0, toz: 1 } }[v('c')];
+    const lab = { su: 'Su', halon: 'Halon (BCF)', co2: 'CO₂', toz: v('c') === 'D' ? 'Özel kuru toz' : 'Kuru toz' };
+    return outg(Object.keys(M).map(k => kv(lab[k], M[k] ? 'Uygun' : 'Kullanma', M[k] ? 'on' : 'off'))) + `<div class="note">${v('c') === 'A' ? 'Su soğutur ve içten yanan katıyı söndürür.' : v('c') === 'B' ? 'Su yanan sıvıyı yayar.' : v('c') === 'C' ? 'Önce elektrik kaynağını kes. Su iletken.' : 'Metal yangınında su patlamaya yol açabilir.'}</div>`;
+  }),
+ el => mk(el, 'Bilinçli kalma süresi (TUC)', 'Basınç kaybı anındaki irtifayı kaydır.',
+  [rng('fl', 'İrtifa', 350, 180, 430, 10, '', '')],
+  v => {
+    const fl = v('fl'); const T = [[180, '20–30 dk'], [220, '5–10 dk'], [250, '3–5 dk'], [280, '2,5–3 dk'], [300, '1–2 dk'], [350, '30–60 sn'], [400, '12–18 sn'], [430, '9–12 sn']];
+    let t = T[0]; T.forEach(x => { if (fl >= x[0]) t = x; });
+    return outg([kv('İrtifa', 'FL' + fl), kv('Yaklaşık TUC', t[1], 'on')]) + '<div class="note">Hızlı dekompresyonda TUC yaklaşık yarıya iner. İlk iş her zaman kendi maskeni takmak.</div>';
+  })
+];
+
+route();
+}
+</script>
+</body>
+</html>
