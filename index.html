@@ -298,6 +298,68 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .exnav .btn{flex:1;padding:10px 8px;font-size:14px}
   .qgrid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
 }
+/* ---------- son tekrar ---------- */
+.linkbtn{background:none;border:0;padding:8px 2px;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ftools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ftools .seg small{margin-left:5px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.fprog{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:grid;gap:10px;margin-bottom:12px}
+.fprog-t{font-size:15px}.fprog-t b{font-family:var(--display);font-size:20px}.fprog-t span{color:var(--muted)}
+.fprog-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:thin}
+.fchips button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap}
+.fchips button:hover{color:var(--ink);border-color:var(--ink)}
+.fsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 10px;margin-bottom:14px;scroll-margin-top:calc(var(--toph,60px) + 12px)}
+.fsec header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.fsec .tn{font-family:var(--display);font-weight:800;font-size:14px;color:var(--accent)}
+.fsec h2{font-size:20px;margin-top:2px}
+.fsec header .linkbtn{white-space:nowrap;flex:0 0 auto}
+.flist{list-style:none;margin:0;padding:0}
+.fitem{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.fitem:first-child{border-top:0}
+.fstar{color:var(--warn);font-size:14px;line-height:1.6}
+.ftext{line-height:1.6}
+.fitem.is-k .ftext{color:var(--muted)}
+.fitem.is-r{background:linear-gradient(90deg,var(--warn-soft),transparent 70%);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px}
+.hk{font-weight:700;background:var(--accent-soft);color:var(--ink);border-radius:5px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fin.test .hk{color:transparent;background:var(--surface2);cursor:pointer;outline:1px dashed color-mix(in srgb,var(--muted) 50%,transparent);outline-offset:-1px;user-select:none}
+.fin.test .hk.on{color:var(--ink);background:var(--ok-soft);outline:0;user-select:auto}
+.fin.test .hk:focus-visible{outline:2px solid var(--accent)}
+.fmark{display:flex;gap:4px}
+.fmark button{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:17px;font-weight:700;color:var(--muted)}
+.fmark button[data-m="k"][aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.fmark button[data-m="r"][aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.ftrap{margin:8px 0 6px;border-top:1px solid var(--line);padding-top:8px}
+.ftrap summary{cursor:pointer;color:var(--warn);font-weight:700;padding:8px 0;min-height:40px}
+.ftrap ul{margin:4px 0 8px;padding-left:18px}.ftrap li{margin:6px 0}
+.dprog{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:600;margin:6px 0 8px;max-width:760px}
+.dprog + .bar{max-width:760px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;margin:16px 0 14px;max-width:760px;min-height:200px;display:flex;flex-direction:column;gap:12px}
+.dcard .tn{font-family:var(--display);font-weight:800;font-size:14px;color:var(--accent)}
+.dcard .ftext{font-family:var(--display);font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.55;margin:0}
+.dhint{color:var(--muted);margin:auto 0 0;font-size:14px}
+.dbtns{display:flex;gap:10px;max-width:760px}
+.dbtns .btn{flex:1}
+@media (max-width:600px){
+  .ftools .seg button{font-size:14px;padding:8px 6px}
+  #ffilt{display:grid;grid-template-columns:1fr 1fr}
+  .fsec{padding:12px 14px 6px}
+  .fsec h2{font-size:18px}
+  .fitem{grid-template-columns:14px 1fr;gap:6px}
+  .fmark{grid-column:2;justify-content:flex-end;margin-top:-2px}
+  .fmark button{width:44px;height:36px}
+  .fprog-a .btn{flex:1 1 auto}
+  .dcard{padding:18px 16px}
+}
+@media print{
+  html,html[data-theme]{color-scheme:light !important}
+  .top,.crumb,.ftools,.fprog,.fchips,.fmark,.fend,.fsec header .linkbtn{display:none !important}
+  body{background:#fff;color:#000}
+  .fsec{border:0;padding:0;margin:0 0 14px;break-inside:auto}
+  .fitem{break-inside:avoid;padding:5px 0;grid-template-columns:14px 1fr}
+  .fin .hk,.fin.test .hk{color:#000 !important;background:none !important;outline:0 !important;padding:0}
+  .ftrap ul{display:block}
+}
 </style>
 </head>
 <body>
@@ -974,6 +1036,186 @@ T.find(t => t.id === 'nav').qs.push(
   setJ('nat', 'Under NAT contingency', 1);
 })();
 T.forEach((t, i) => t.n = i + 1);
+/* ---------- son tekrar verisi ----------
+   "!" ile başlayan madde = en sık sorulan (kritik).
+   [[...]] = ezberlenecek değer; test modunda gizlenir. */
+const FINAL = {
+reg: [
+  '!Annex [[17]] = Security, Annex [[18]] = Dangerous Goods',
+  'Annex 6 = [[Operation of Aircraft]] (Part I ticari, II genel havacılık, III helikopter)',
+  'Annex 2 = [[Rules of the Air]], Annex 12 = [[SAR]], Annex 13 = [[kaza/olay soruşturması]]',
+  'EU 965/2012: ORO = [[operatör organizasyonu]], CAT = [[ticari taşımacılık]], SPA = [[özel onaylar]] (PBN, NAT HLA, RVSM, LVO, ETOPS, DG)',
+  '!OM-A = [[tüm filo için genel politika]] (yakıt politikası, FTL, MEL kullanım politikası)',
+  '!OM-B = [[tipe özgü]] (prosedürler, performans, MEL’in kendisi) · OM-C = [[rota ve meydan]] · OM-D = [[eğitim]]',
+  '!MMEL’i [[üretici]] hazırlar; MEL’i [[operatör]] hazırlar, [[operatör devletinin otoritesi]] onaylar',
+  'MEL, MMEL’den [[daha kısıtlayıcı]] olabilir, daha gevşek olamaz',
+  '!Wet lease: uçak [[kiraya verenin (lessor)]] AOC’si altında · Dry lease: [[kiralayanın (lessee)]] AOC’si altında',
+  'OFP, M&amp;B, uçuş hazırlık belgeleri: [[3 ay]] saklanır',
+  'Ekip uçuş/görev/dinlenme kayıtları: [[24 ay]] (JAR bankası: 15 ay)',
+  'Eğitim ve kontrol kayıtları: [[3 yıl]]',
+  '!FDR: son [[25 saat]] · CVR: son [[2 saat]] (eski JAR: 30 dk)',
+  'Flight time: [[kalkış amacıyla ilk hareketten uçuş sonunda duruşa]] kadar (block-to-block)',
+  'Tokyo Konvansiyonu ([[1963]]): uçakta işlenen suçlar · Chicago ([[1944]]): ICAO’nun kuruluşu'
+],
+crew: [
+  '!Recency: son [[90 günde 3]] kalkış, yaklaşma ve iniş (aynı tip/sınıf veya FFS)',
+  'Tek pilot IFR recency: son 90 günde [[5 IFR uçuş + 3 aletli yaklaşma]]',
+  'İki pilot zorunlu (IFR/gece): [[tüm turbojetler]] ve MOPSC [[9’dan fazla]] turboproplar',
+  '!Kabin ekibi MOPSC [[19’dan fazla]] ise zorunlu; [[50 koltuk]] (veya kesri) başına 1',
+  'Kabin ekibi hesabı [[koltuk sayısıyla]] yapılır, yolcuyla değil: 189 koltuk → [[4]] kabin memuru',
+  'Kabin memuru en az [[18]] yaşında; SCCM için en az [[1 yıl]] deneyim',
+  '!Görev süresi: 7 günde [[60 sa]] · 14 günde [[110 sa]] · 28 günde [[190 sa]]',
+  '!Uçuş süresi: 28 günde [[100 sa]] · takvim yılında [[900 sa]]',
+  'Temel max FDP [[13 saat]]; uzatma en fazla [[1 saat]], 7 günde en fazla [[2 kez]]',
+  '!Min. dinlenme: home base’de [[önceki görev kadar, en az 12 sa]] · dışarıda [[önceki görev kadar, en az 10 sa]]',
+  'Night duty: [[02:00–04:59]] · WOCL: [[02:00–05:59]]',
+  'Line check [[12 ayda]] bir · OPC [[6 ayda]] bir',
+  'Command course: denetim altında en az [[10 sektör]] · ZFTT sonrası hat uçuşu [[21 gün]] içinde',
+  '!Alkol: uçuştan [[8 saat]] önce içilmez, kanda sınır [[0,2 ‰]]',
+  'Kan bağışından sonra [[24 saat]] uçulmaz'
+],
+fuel: [
+  '!Contingency: trip’in [[%5’i]], en az hedefte 1500 ft’te [[5 dk]] bekleme',
+  '!Final reserve: jet [[30 dk]], pistonlu [[45 dk]], meydanın [[1500 ft]] üstünde',
+  'Final reserve’e inileceği öngörülürse: [[MAYDAY FUEL]]',
+  '!Take-off alternate: ikiz motor [[OEI seyirde 1 saat]] · 3–4 motor [[bir motor arızalı 2 saat]]',
+  'Take-off alternate havası [[ETA ±1 saatte]] iniş minimalarının üstünde olmalı',
+  '!İzole meydan ilave yakıtı (jet): [[normal seyirde 2 saat]], final reserve dahil',
+  'Destination alternate gerekmez: uçuş [[≤ 6 saat]] + [[2 ayrı pist]] + ETA ±1 sa ceiling [[≥ 2000 ft]], görüş [[≥ 5 km]]',
+  'İki destination alternate: hedef havası [[planlama minimalarının altında]] veya [[meteoroloji bilgisi yok]]',
+  '!Yedek planlama, CAT II/III yaklaşma: [[CAT I RVR]] aranır',
+  '!Yedek planlama, NPA: [[RVR/VIS +1000 m, ceiling ≥ MDH +200 ft]]',
+  'Yolcu varken yakıt ikmali: Jet A/A-1 [[önlemlerle izinli]] · Jet B / AVGAS [[yapılmaz]]'
+],
+awo: [
+  '!VAT = [[1,3 × VSO]] (max iniş kütlesi, iniş konfigürasyonu)',
+  'Kategori VAT: A [[&lt; 91]] · B [[91–120]] · C [[121–140]] · D [[141–165]] · E [[166–210]] kt',
+  '!Circling MDH: A [[400]] · B [[500]] · C [[600]] · D [[700]] ft',
+  'Circling min. VIS: A [[1500 m]] · B [[1600 m]] · C [[2400 m]] · D [[3600 m]]',
+  '!CAT I: DH [[≥ 200 ft]], RVR [[≥ 550 m]]',
+  '!CAT II: DH [[100–200 ft]], RVR [[≥ 300 m]]; DH [[radyo altimetre]] ile belirlenir',
+  'CAT IIIA: DH [[&lt; 100 ft]], RVR [[≥ 200 m]] · CAT IIIB: DH [[&lt; 50 ft]], RVR [[≥ 75 m]]',
+  '!Sistem minimaları: ILS [[200]] · LOC, VOR/DME [[250]] · VOR [[300]] · NDB [[350]] ft (JAR: NDB 300)',
+  '!Approach ban: RVR minimanın altındaysa [[1000 ft]] altına devam edilemez',
+  '1000 ft geçildikten sonra RVR düşerse: [[DA/MDA’ya kadar devam]] edilir',
+  'LVTO = kalkış RVR [[&lt; 400 m]]',
+  'Kalkış RVR: kenar + centerline ışığıyla A/B/C [[150 m]], D [[200 m]] · onaylı LVTO [[125 m]] · HUD ile [[75 m]]',
+  'VFR görüş: FL100 üstü [[8 km]], altı [[5 km]]; buluttan [[1500 m]] yatay, [[1000 ft]] dikey',
+  'Special VFR (CAT): görüş [[3 km]] altında başlanmaz, [[1,5 km]] altında sürdürülmez'
+],
+equip: [
+  '!TAWS: türbinli, [[&gt; 5700 kg veya &gt; 9 koltuk]] · ACAS II: [[&gt; 5700 kg veya &gt; 19 koltuk]]',
+  'Crash axe: [[&gt; 5700 kg veya &gt; 9 koltuk]] → 1 · [[&gt; 200 koltuk]] → +1',
+  'FDM programı: [[&gt; 27 000 kg]]',
+  'El söndürücü: 7–30 koltuk [[1]] · 31–60 [[2]] · 61–200 [[3]] · sonra her 100’de [[+1]]',
+  'İlk yardım çantası: her [[100 koltuk]] için 1',
+  'Standby attitude: [[30 dk]] bağımsız güç · acil aydınlatma en az [[10 dk]]',
+  'ELT: [[121,5 ve 406 MHz]] · yedek sigorta: [[%10 veya 3]] (büyük olan)',
+  'Megafon: 61–99 koltuk [[1]] · 100+ koltuk [[2]]',
+  '!Tahliye: [[90 saniye]], çıkışların [[%50’si]] ile',
+  'Slide: kapı eşiği yerden [[1,83 m (6 ft)]] yüksekse',
+  '!Can yeleği: kıyıdan [[50 NM]] · can salı: [[120 dk veya 400 NM]] (az olan)',
+  'Sal: [[en büyük sal kaybedilse bile]] kalanlar herkesi almalı (60 kişi, 30’luk sal → [[3 sal]])',
+  '!Basınçlı, yolcu O₂: 15 000 ft üstü [[%100]] · 14–15 bin [[%30]] · 10–14 bin (30 dk sonra) [[%10]]',
+  'Basınçlı, yolcuların %100’ü için O₂ en az [[10 dk]]',
+  'Uçuş ekibi O₂ (basınçlı): 13 000 ft üstü [[tüm süre]] · 10–13 bin ft’te [[30 dk’dan sonra]]',
+  '!FL250 üstü: [[quick-donning]] maske · maske sayısı [[koltuk + %10]]',
+  'İlk yardım O₂: kabin [[8000 ft]] üstü, yolcuların [[%2’si]] (en az 1)',
+  'Basınçsız, yolcu O₂: 13 000 ft üstü [[%100]] · 10–13 bin ft 30 dk sonra [[%10]]'
+],
+nav: [
+  '!Grid kuzeyi: [[datum (genelde Greenwich) meridyenine paralel]]',
+  '!Kuzey yarımküre: Grid = True [[+ konverjans]] (batı boylam) · Grid = True [[− konverjans]] (doğu boylam)',
+  'Konverjans = [[boylam farkı × n]]; polar stereografikte n = [[1]], Lambert’te n = [[sin (standart paralel)]]',
+  'Güney yarımkürede grid işaretleri [[tersine döner]]',
+  'Grivation = Grid − Magnetic = [[variation + konverjans]]',
+  '!Earth rate: [[15° × sin(enlem)]] / saat (30°N → [[7,5°/sa]])',
+  'Kuzey yarımkürede earth rate: gyro [[saat yönünde]] kayar, gösterilen heading [[azalır]]',
+  'Earth rate ekvatorda [[0]], kutupta [[15°/sa]]; [[latitude nut]] düzeltir',
+  'Transport wander = [[Δboylam × sin(ortalama enlem)]]',
+  'TKE = [[TK − DTK]]; pozitifse uçak rotanın [[sağında]]',
+  'Manyetik pusula yatay alan [[≈ 6 µT]] altında güvenilmez'
+],
+nat: [
+  '!NAT HLA: [[FL285–FL420]], [[27°N]]’den kutba',
+  'NAT HLA onayı [[Part-SPA]] (eski adı MNPS) · bölgesel prosedürler [[Doc 7030]] ve [[NAT Doc 007]]',
+  '!Seyrüsefer: [[2 bağımsız LRNS]] (en az 2 INS); bazı özel rotalarda [[1 LRNS]]',
+  'Onaysız uçak: [[FL280 veya altı]]; HLA’dan geçiş [[radar kontrolü + VHF temasıyla]]',
+  '!Boylamsal ayrım: aynı Mach’ta [[10 dk]]; öndeki daha hızlıysa [[5 dk]]',
+  'RVSM ile NAT ayrımı: [[60 NM yanal, 1000 ft dikey]]',
+  'Turbojet hız referansı: [[Mach]]; okyanustan çıkarken [[atanan Mach]] klerensteki son noktaya kadar korunur',
+  'Altimetreler giriş öncesi [[±200 ft]] içinde; [[≥ 300 ft]] sapma raporlanır',
+  '!Gündüz OTS: [[batıya]], [[Shanwick]] yayınlar, 30°W’de [[11:30–19:00 UTC]]',
+  '!Gece OTS: [[doğuya]], [[Gander]] yayınlar, 30°W’de [[01:00–08:00 UTC]]',
+  'Uçuş planında OTS: [[“NAT” + track harfi]] (ör. NATC)',
+  'Okyanus izni: [[zorunlu, girişten önce]] alınır · SELCAL kontrolü [[girişte veya öncesinde]]',
+  'İzin gelmeden giriş noktasına varıldı (Shanwick hariç): [[uçuş planına göre devam]]',
+  'Haberleşme arızası: [[son alınan ve teyit edilen okyanus iznine]] göre devam',
+  'Pozisyon raporu: 70°N güneyinde her [[10°]], kuzeyinde her [[20°]] boylam · tahmin [[≥ 3 dk]] değişirse revize',
+  'Pilotlar arası VHF [[123,45 MHz]] · acil [[121,5]] · HF [[2,8–18 MHz]]',
+  'Girişten 30 dk sonra transponder: [[2000]]',
+  'NAT’ta IFR zorunlu: [[FL60 veya 2000 ft AGL]] (yüksek olan) ve üstü',
+  '!SLOP: centreline’da veya [[sağa 1 ya da 2 NM]]; sola yok',
+  '!Contingency: güncel [[30° dön / 5 NM]] · ara [[45° / 15 NM]] · eski [[90° / 30 NM]]',
+  '!Contingency seviyesi: FL410 altı [[±500 ft]] · FL410’da [[+1000 / −500]] · FL410 üstü [[±1000 ft]]',
+  'Seviyesini koruyamayan uçak: [[alçalma hızını en aza indir]], offset’e otur',
+  '!Hava sapması (&gt; 5 NM, izin yok): kuzeye sapma → [[300 ft in]] · güneye → [[300 ft tırman]]',
+  'Tüm LRNS arızası, ATC talimatı yok: [[±500 ft seviye değişikliği]] düşün, 121,5’te yayın'
+],
+etops: [
+  '!Onaysız sınır, Class A ikiz (≥ 20 koltuk veya ≥ 45 360 kg): OEI seyirde [[60 dk]]',
+  '!Onaysız sınır, Class B/C ikiz: [[120 dk veya 300 NM]] (az olan)',
+  '!En-route alternate: [[onaylı diversion süresi ile MEL süresinden kısa olanı]] içinde',
+  'Diversion mesafesi = [[süre × OEI TAS]] (durgun hava): 105 dk × 420 kt = [[735 NM]]',
+  'AFM’de OEI hız yoksa: kalan motor [[maximum continuous power]]’dayken ulaşılan hız',
+  '!ETOPS planlama, precision: [[DA/H +200 ft, RVR/VIS +800 m]]',
+  '!ETOPS planlama, NPA/circling: [[MDA/H +400 ft, RVR/VIS +1500 m]]',
+  'Uçuş başladıktan sonra (post-dispatch): alternate havası [[normal iniş minimalarında]] olması yeterli',
+  'ETOPS ikiz take-off alternate: onaylı süre kadar ama [[en fazla 2 saat]] (180 dk onay → [[120 dk]])',
+  'Rota seçimi: [[yedek meydan çemberlerinin içinde kalan en kısa]] track'
+],
+env: [
+  '!Kalkışta kanat, kuyruk ve kumanda yüzeyinde [[buz/kar/kırağı olmaz]]; gövdede ince kırağı kabul',
+  '!HOT [[anti-icing (2. adım) başında]] başlar; tek adımlı işlemde [[uygulama başında]]',
+  'En kısa HOT: [[freezing rain]] · en uzun: [[frost]]; HOT aşılırsa [[yeniden de/anti-icing]]',
+  'Anti-icing kodu: [[sıvı tipi / karışım / başlama saati]] (Type II/75/1430)',
+  'Type I: [[koyulaştırılmamış, kısa HOT]] · Type II/IV: [[koyulaştırılmış, uzun HOT]]',
+  '!Karşı rüzgâr artar → IAS [[↑]], yolun [[üstüne]] · kuyruk rüzgârı artar → IAS [[↓]], yolun [[altına]]',
+  'Microburst: çap [[&lt; 4 km]], ömrü [[1–5 dk]]',
+  'Windshear kurtarma: [[TOGA]], pitch stick shaker’a kadar, [[konfigürasyonu değiştirme]]',
+  '!Wake kategorileri: L [[≤ 7000 kg]] · M [[7000–136 000 kg]] · H [[≥ 136 000 kg]]',
+  'Vorteks [[rotasyonda]] başlar, [[burun tekeri yere değince]] biter; en güçlüsü [[ağır, temiz, yavaş]]',
+  'En tehlikeli rüzgâr: hafif yan rüzgâr [[1–5 kt]] · vorteks alçalması [[400–500 ft/dk]]',
+  '!Wake radar ayrımı: H→H [[4 NM]] · H→M [[5 NM]] · H→L [[6 NM]] · M→L [[5 NM]]',
+  'Wake kalkış: ağırın arkasından [[2 dk]], intermediate kalkışta [[3 dk]]',
+  'Paralel pistler [[760 m]]’den yakınsa tek pist sayılır',
+  '!Contaminated pist: alanın [[%25’inden]] fazlası [[3 mm]]’den derin',
+  'Islak pist iniş mesafesi = [[kuru × 1,15]] · kuru pistte gereken = [[iniş mesafesi / 0,6]]',
+  '!Hydroplaning hızı: [[9 × √P (psi)]] · 1 bar = [[14,5 psi]]',
+  'Frenleme katsayısı: ≥ 0,40 [[good]] · ≤ 0,25 [[poor]]',
+  'Kuş çarpması çoğunlukla [[&lt; 500 m (3000 ft)]] · ICAO veri tabanı [[IBIS]]'
+],
+emer: [
+  '!Yangın sınıfı: A [[katı]] · B [[yanıcı sıvı]] · C [[elektrik (notlar) / gaz (EU)]] · D [[metal]]',
+  'Su yalnızca [[A sınıfı]] yangında · tailpipe yangını (yerde): [[dry crank]]',
+  '!Sıcak frene [[önden veya arkadan]] yaklaş, yandan asla',
+  'Lityum pil (PED) yangını: [[Halon, sonra su/alkolsüz sıvıyla soğut]]',
+  '!Duman veya dekompresyon: ilk iş [[oksijen maskesi]]',
+  'Yolcu maskeleri kabin irtifası [[15 000 ft]]’e varmadan düşer',
+  'TUC: FL400 [[12–18 sn]] · FL250 [[3–5 dk]]',
+  '!DG kaynağı: [[Annex 18]] + [[Doc 9284]] (Technical Instructions)',
+  '!DG paket, etiket, declaration: [[shipper]] · kaptana yazılı bilgi: [[NOTOC]]',
+  'DG kaza/olay ilk raporu: [[72 saat]] içinde',
+  'DG sınıfı: 1 [[patlayıcı]] · 2 [[gaz]] · 3 [[yanıcı sıvı]] · 7 [[radyoaktif]] · 8 [[aşındırıcı]]',
+  '!Squawk: yasa dışı müdahale [[7500]] · haberleşme kaybı [[7600]] · acil durum [[7700]]',
+  'Kokpit kapısı: [[&gt; 19 koltuk]] kilitli · [[&gt; 60 koltuk veya &gt; 45,5 t]] güçlendirilmiş',
+  '!NADP 1 = [[close-in]] · NADP 2 = [[distant]] · hiçbiri [[800 ft]] altında başlamaz',
+  'Gürültü için tercihli pist kullanılmaz: yan rüzgâr [[&gt; 15 kt]], kuyruk rüzgârı [[&gt; 5 kt]]',
+  'Yakıt boşaltma: [[15 dk]] içinde max iniş kütlesine',
+  'Can yeleği [[uçaktan çıkarken]] şişirilir',
+  'Seyir ışıkları: sol [[kırmızı 110°]] · sağ [[yeşil 110°]] · kuyruk [[beyaz 140°]]'
+]
+};
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1017,6 +1259,7 @@ function route() {
   if (h[0] === 't' && TBY[h[1]]) return topicView(TBY[h[1]], h[2] || 'learn');
   if (h[0] === 'exam') return examView();
   if (h[0] === 'review') return reviewView();
+  if (h[0] === 'final') return finalView();
   homeView();
 }
 
@@ -1049,6 +1292,13 @@ function homeView() {
   </div>
   <div class="section-h"><h2>Bitirirken</h2><span>Konuları çalıştıktan sonra</span></div>
   <div class="grid">
+    <button class="tcard" data-go="final">
+      <span class="tn">Son tekrar</span>
+      <h3>Sınav öncesi ezber listesi</h3>
+      <p>Konu konu en önemli ${FIT.length} madde. Değerleri gizleyip kendini test et, bilmediklerini işaretle, tek tek tekrar et.</p>
+      <div class="bar"><i style="width:${Math.round(FIT.filter(x => (S.fin || {})[x.id] === 'k').length / FIT.length * 100)}%"></i></div>
+      <div class="tmeta"><span>${FIT.filter(x => (S.fin || {})[x.id] === 'k').length} / ${FIT.length} biliyorum</span><span>★ ${FIT.filter(x => x.star).length} kritik</span></div>
+    </button>
     <button class="tcard exam" data-go="real">
       <span class="tn">Gerçek sınav modu</span>
       <h3>${liveActive() ? 'Devam eden sınavın var' : 'Süreli, sonuçlar sonda'}</h3>
@@ -1391,6 +1641,144 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight') { const b = $('#next'); if (b && !b.disabled) b.click(); }
   else if (e.key === 'ArrowLeft') { const b = $('#prev'); if (b && !b.disabled) b.click(); }
 });
+/* ---------- son tekrar ---------- */
+const FIT = T.flatMap(t => (FINAL[t.id] || []).map((s, i) => ({ id: t.id + '.' + i, tid: t.id, star: s[0] === '!', s: s.replace(/^!/, '') })));
+const finFmt = s => s.replace(/\[\[(.+?)\]\]/g, '<span class="hk" role="button" tabindex="0">$1</span>');
+let finMode = 'read', finFilter = 'all';
+const finSt = () => (S.fin = S.fin || {});
+
+function finList() {
+  const st = finSt();
+  if (finFilter === 'star') return FIT.filter(x => x.star);
+  if (finFilter === 'again') return FIT.filter(x => st[x.id] === 'r');
+  if (finFilter === 'todo') return FIT.filter(x => st[x.id] !== 'k');
+  return FIT;
+}
+
+function finalView() {
+  const st = finSt();
+  const cnt = { all: FIT.length, star: FIT.filter(x => x.star).length, again: FIT.filter(x => st[x.id] === 'r').length, todo: FIT.filter(x => st[x.id] !== 'k').length };
+  const known = FIT.length - cnt.todo;
+  const list = finList();
+  const pct = Math.round(known / FIT.length * 100);
+  const segB = (v, cur, l) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`;
+  app.innerHTML = `
+  <div class="crumb"><button data-go="">← Tüm konular</button><span>/ Son tekrar</span></div>
+  <div class="thead"><div><h1>Son tekrar</h1><p>Sınavdan önce son bakış: ${T.length} konunun ezberlenmesi gereken ${FIT.length} maddesi. ★ işaretliler bankada en sık sorulanlar. “Kendini test et” modunda vurgulu değerler gizlenir; önce aklından söyle, sonra dokunup kontrol et.</p></div></div>
+  <div class="ftools">
+    <div class="seg" id="fmode">${segB('read', finMode, 'Oku')}${segB('test', finMode, 'Kendini test et')}</div>
+    <div class="seg" id="ffilt">${segB('all', finFilter, `Tümü <small>${cnt.all}</small>`)}${segB('star', finFilter, `★ Kritik <small>${cnt.star}</small>`)}${segB('todo', finFilter, `Bilmediklerim <small>${cnt.todo}</small>`)}${segB('again', finFilter, `Tekrar <small>${cnt.again}</small>`)}</div>
+  </div>
+  <div class="fprog">
+    <div class="fprog-t"><b class="num">${known}</b> / ${FIT.length} maddeyi biliyorum <span>${cnt.again ? `· ${cnt.again} tekrar listesinde` : ''}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="fprog-a">
+      <button class="btn primary" id="fdrill" ${list.length ? '' : 'disabled'}>Tek tek çalış (${list.length}) →</button>
+      <button class="btn" id="frev" ${finMode === 'test' ? '' : 'hidden'}>Tümünü göster</button>
+      <button class="btn" id="fprint">Yazdır</button>
+      ${known + cnt.again ? '<button class="linkbtn" id="freset">İşaretleri sıfırla</button>' : ''}
+    </div>
+  </div>
+  <nav class="fchips" aria-label="Konulara atla">${T.filter(t => list.some(x => x.tid === t.id)).map(t => `<button data-jump="${t.id}">${t.n}. ${t.title}</button>`).join('')}</nav>
+  <div class="fin ${finMode === 'test' ? 'test' : ''}" id="fin">
+    ${list.length ? T.map(t => {
+      const items = list.filter(x => x.tid === t.id);
+      if (!items.length) return '';
+      return `<section class="fsec" id="f-${t.id}">
+        <header><div><span class="tn">Konu ${t.n}</span><h2>${t.title}</h2></div><button class="linkbtn" data-go="t/${t.id}/learn">Konuya git →</button></header>
+        <ol class="flist">${items.map(x => `<li class="fitem ${st[x.id] === 'k' ? 'is-k' : ''} ${st[x.id] === 'r' ? 'is-r' : ''}" data-id="${x.id}">
+          <span class="fstar" aria-label="${x.star ? 'kritik' : ''}">${x.star ? '★' : ''}</span>
+          <div class="ftext">${finFmt(x.s)}</div>
+          <div class="fmark"><button data-m="k" title="Biliyorum" aria-label="Biliyorum" aria-pressed="${st[x.id] === 'k'}">✓</button><button data-m="r" title="Tekrar et" aria-label="Tekrar et" aria-pressed="${st[x.id] === 'r'}">↻</button></div>
+        </li>`).join('')}</ol>
+        ${finFilter === 'all' ? `<details class="ftrap"><summary>Bu konunun tuzakları (${t.traps.length})</summary><ul>${t.traps.map(x => `<li>${x}</li>`).join('')}</ul></details>` : ''}
+      </section>`;
+    }).join('') : `<div class="empty"><p>${finFilter === 'again' ? 'Tekrar listen boş. Maddelerdeki ↻ düğmesiyle eklersin.' : 'Hepsini biliyorsun olarak işaretledin.'}</p></div>`}
+  </div>
+  <div class="section-h fend"><h2>Son adım</h2><span>Ezberi soruyla sına</span></div>
+  <div class="grid fend">
+    <button class="tcard exam" data-go="real"><span class="tn">Gerçek sınav modu</span><h3>Süreli deneme</h3><p>Sonuçlar sonda, %75 geçme notu.</p></button>
+    <button class="tcard" data-go="review"><span class="tn">Tekrar listesi</span><h3>Yanlış yaptığım sorular</h3><p>${Object.keys(S.wrong).length} soru bekliyor.</p></button>
+  </div>`;
+
+  $$('[data-go]', app).forEach(b => b.onclick = () => go(b.dataset.go));
+  const fin = $('#fin');
+  $('#fmode').onclick = e => { const b = e.target.closest('button'); if (!b) return; finMode = b.dataset.v; finalView(); };
+  $('#ffilt').onclick = e => { const b = e.target.closest('button'); if (!b) return; finFilter = b.dataset.v; finalView(); };
+  $$('[data-jump]', app).forEach(b => b.onclick = () => { const s = $('#f-' + b.dataset.jump); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const rev = $('#frev');
+  rev.onclick = () => { const all = $$('.hk', fin), open = all.every(h => h.classList.contains('on')); all.forEach(h => h.classList.toggle('on', !open)); rev.textContent = open ? 'Tümünü göster' : 'Tümünü gizle'; };
+  $('#fprint').onclick = () => { $$('details.ftrap', app).forEach(d => d.open = true); window.print(); };
+  const rs = $('#freset'); if (rs) rs.onclick = () => { if (rs.dataset.sure) { S.fin = {}; save(); finalView(); } else { rs.dataset.sure = 1; rs.textContent = 'Emin misin? Tekrar dokun'; } };
+  $('#fdrill').onclick = () => finDrill(shuffle(list).sort((a, b) => (st[a.id] === 'k') - (st[b.id] === 'k')));
+  fin.onclick = e => {
+    const hk = e.target.closest('.hk');
+    if (hk && fin.classList.contains('test')) { hk.classList.toggle('on'); return; }
+    const m = e.target.closest('[data-m]');
+    if (!m) return;
+    const li = m.closest('.fitem'), id = li.dataset.id;
+    st[id] = st[id] === m.dataset.m ? undefined : m.dataset.m;
+    if (!st[id]) delete st[id];
+    save();
+    li.classList.toggle('is-k', st[id] === 'k'); li.classList.toggle('is-r', st[id] === 'r');
+    $$('[data-m]', li).forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st[id]));
+    finCounts();
+  };
+  fin.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('hk') && fin.classList.contains('test')) { e.preventDefault(); e.target.classList.toggle('on'); } };
+}
+
+/* sayıları yeniden çizmeden güncelle */
+function finCounts() {
+  const st = finSt(), known = FIT.filter(x => st[x.id] === 'k').length, again = FIT.filter(x => st[x.id] === 'r').length;
+  const t = $('.fprog-t'); if (!t) return;
+  t.innerHTML = `<b class="num">${known}</b> / ${FIT.length} maddeyi biliyorum <span>${again ? `· ${again} tekrar listesinde` : ''}</span>`;
+  $('.fprog .bar i').style.width = Math.round(known / FIT.length * 100) + '%';
+  const sm = $$('#ffilt small'); sm[2].textContent = FIT.length - known; sm[3].textContent = again;
+}
+
+/* tek tek çalışma */
+function finDrill(list) {
+  const st = finSt();
+  let pos = 0, k = 0, r = 0;
+  const draw = () => {
+    if (pos >= list.length) {
+      const again = list.filter(x => st[x.id] === 'r');
+      app.innerHTML = `
+      <div class="crumb"><button data-back>← Son tekrar</button><span>/ Tek tek çalış</span></div>
+      <div class="result"><div class="score num">${k}<small> / ${list.length} biliyordum</small></div><p>${r ? `${r} madde tekrar listene eklendi.` : 'Hepsini bildin.'}</p>
+      <div class="row-btns">${again.length ? `<button class="btn primary" id="dagain">Tekrar listesini çalış (${again.length})</button>` : ''}<button class="btn" data-back>Listeye dön</button></div></div>`;
+      $$('[data-back]', app).forEach(b => b.onclick = () => finalView());
+      const a = $('#dagain'); if (a) a.onclick = () => finDrill(shuffle(again));
+      return;
+    }
+    const x = list[pos], t = TBY[x.tid];
+    app.innerHTML = `
+    <div class="crumb"><button data-back>← Son tekrar</button><span>/ Tek tek çalış</span></div>
+    <div class="dprog"><span>${pos + 1} / ${list.length}</span><span>✓ ${k} · ↻ ${r}</span></div>
+    <div class="bar"><i style="width:${pos / list.length * 100}%"></i></div>
+    <article class="dcard fin test" id="dcard">
+      <span class="tn">Konu ${t.n} · ${t.title}${x.star ? ' · ★ kritik' : ''}</span>
+      <p class="ftext">${finFmt(x.s)}</p>
+      <p class="dhint">Gizli değerleri aklından söyle, sonra göster.</p>
+    </article>
+    <div class="dbtns" id="dbtns"><button class="btn primary" id="dshow">Göster</button></div>`;
+    $$('[data-back]', app).forEach(b => b.onclick = () => finalView());
+    const card = $('#dcard');
+    card.onclick = e => { const h = e.target.closest('.hk'); if (h) h.classList.toggle('on'); };
+    const show = () => {
+      $$('.hk', card).forEach(h => h.classList.add('on'));
+      $('.dhint', card).textContent = 'Doğru hatırladın mı?';
+      $('#dbtns').innerHTML = '<button class="btn" id="dr">↻ Tekrar et</button><button class="btn primary" id="dk">✓ Biliyordum</button>';
+      $('#dk').onclick = () => mark('k'); $('#dr').onclick = () => mark('r');
+      $('#dk').focus();
+    };
+    const mark = m => { st[x.id] = m; save(); m === 'k' ? k++ : r++; pos++; draw(); };
+    $('#dshow').onclick = show;
+    $('#dshow').focus();
+  };
+  draw();
+  window.scrollTo(0, 0);
+}
 
 /* ---------- tool helpers ---------- */
 let UID = 0;
